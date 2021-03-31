@@ -1,0 +1,50 @@
+body {
+  background: #181818 !important;
+  direction: rtl;
+  text-align: right;
+}
+
+.nv-dark {
+  background: #202020 !important;
+}
+
+.footer {
+    bottom: 0;
+    position: relative;
+    background: #202020 !important;
+    color: #FFF;
+    width: 100%;
+    text-align: right;
+    padding: 7px;
+    box-shadow: 0 -0.125rem 0.25rem rgb(0 0 0 / 8%) !important;
+}
+
+.box-dark {
+    background: #202020;
+    color: #FFF;
+    margin-top: 10px;
+    position: relative;
+    min-width: 0;
+    word-wrap: break-word;
+    background-clip: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 0.25rem;
+}
+
+.yt-image img  {
+    border-top-right-radius: 0.25rem;
+    border-top-left-radius: 0.25rem;
+}
+
+.yt-text {
+  padding: 5px;
+}
+
+.yt-name {
+  font-size: 0.9rem;
+}
+
+.yt-desc {
+  font-size: 0.7rem;
+  opacity: 0.4;
+}
