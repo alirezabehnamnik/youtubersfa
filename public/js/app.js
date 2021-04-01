@@ -49874,8 +49874,8 @@ var app = new Vue({
 $(function () {
   $('[data-toggle="tooltip"]').tooltip();
 });
-$('ul.pagination').hide();
 $(function () {
+  $('ul.pagination').hide();
   $('.scrolling-pagination').jscroll({
     autoTrigger: true,
     padding: 0,

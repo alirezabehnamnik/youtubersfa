@@ -28,7 +28,7 @@ class HomeController extends Controller
     public function index()
     {
         $top = Youtubers::where('is_top', 1)->get();
-        $data = Youtubers::orderBy('is_top', 'DESC')->paginate(4);
+        $data = Youtubers::where('enabled', 1)->orderBy('is_top', 'DESC')->paginate(4);
         return view('home', ['data' => $data, 'top' => $top]);
     }
 
