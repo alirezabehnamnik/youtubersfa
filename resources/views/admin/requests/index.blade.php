@@ -1,7 +1,23 @@
 @extends('layouts.app')
 
+@section('assets')
+    <style media="screen">
+      .footer {
+        display: none;
+      }
+    </style>
+@endsection
+
 @section('content')
 <div class="container">
+  @if(session()->has('message'))
+    <div class="col-md-12">
+      <div class="alert alert-success">
+          <i class="far fa-check-circle" aria-hidden="true"></i> {{ session()->get('message') }}
+      </div>
+    </div>
+    <br>
+    @endif
     <table class="table table-hover table-bordered table-dark">
       <thead>
         <tr>

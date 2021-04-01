@@ -47,4 +47,10 @@ class AdminController extends Controller
         return redirect('/admin/requests');
       }
     }
+
+    public function rejectRequest($url)
+    {
+      Requests::where('url', $url)->delete();
+      return redirect()->back()->with('message', 'درخواست با موفقیت حذف شد.');
+    }
 }
