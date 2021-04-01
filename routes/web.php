@@ -30,7 +30,7 @@ Route::group(['prefix' => 'admin'] , function() {
       }
     });
     // Requests
-    Route::group(['prefix' => 'requests'] , function() {
+    Route::group(['prefix' => 'requests', 'middleware' => 'auth'] , function() {
         Route::get('/' , 'AdminController@requests')->name('admin_requests');
         Route::get('/a/{url}' , 'AdminController@approveRequest')->name('admin_approve_request');
         Route::post('/a/save' , 'AdminController@approveRequestSave')->name('admin_approve_request_save');
