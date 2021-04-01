@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Auth::routes();
 
 Route::get('/', 'HomeController@index')->name('home');
+Route::get('/request', 'HomeController@request')->name('request');
+Route::post('/request', 'HomeController@requestSave')->name('request_save');
 
 // Admin Route
 Route::group(['prefix' => 'admin'] , function() {
@@ -24,13 +26,9 @@ Route::group(['prefix' => 'admin'] , function() {
       if (Auth::user()) {
         return redirect('admin/panel');
       } else {
-        return redirect('admin/login');
+        return redirect('login');
       }
     });
-    Route::get('/login' , 'AdminController@showLogin')->name('admin_show_login');
-    Route::post('/login' , 'AdminController@login')->name('admin_login');
-    Route::post('/logout' , 'AdminController@logout')->name('admin_logout');
-    Route::get('/panel' , 'AdminController@index')->name('admin_panel')->middleware('admin');
     // Requests
     Route::group(['prefix' => 'requests'] , function() {
         Route::get('/' , 'AdminController@requests')->name('admin_requests');

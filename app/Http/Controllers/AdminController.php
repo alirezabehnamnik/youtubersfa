@@ -43,8 +43,8 @@ class AdminController extends Controller
           'is_top' => $request['is_top']
       ]);
       if ($sql) {
-        // Requests::where('url', $request['url'])->delete();
-        return redirect()->back()->with('message', 'بازی جدید با موفقیت افزوده شد.');
+        Requests::where('url', $request['url'])->delete();
+        return redirect('/admin/requests');
       }
     }
 }

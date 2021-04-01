@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Youtubers;
+use App\Models\Requests;
 use  alchemyguy\YoutubeLaravelApi\ChannelService;
 
 class HomeController extends Controller
@@ -26,28 +27,13 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $s = '';
-        $yt = Youtubers::get('link');
-        foreach ($yt as $v) {
-          $s .= $v->link.',';
-        }
-        $part = 'id,snippet,statistics';
-        $params = array('id'=> $s);
-        $channelServiceObject  = new ChannelService;
-        $channelDetails = $channelServiceObject->channelsListById($part, $params);
-        $data = $channelDetails->items;
-        $array = array();
-        foreach ($data as $v) {
-          $array[$v->snippet->title] = array(
-            'title' => $v->snippet->title,
-            'avatar' => $v->snippet->thumbnails->medium->url,
-            'subs' => $v->statistics->subscriberCount,
-            'views' => $v->statistics->viewCount,
-            'desc' => $v->snippet->description,
-            'url' => $v->id
-          );
-        }
+        $top = Youtubers::where('is_top', 1)->get();
+        $data = Youtubers::orderBy('is_top', 'DESC')->paginate(4);
+        return view('home', ['data' => $data, 'top' => $top]);
+    }
 
-        return view('home', ['data' => $array]);
+    public function request()
+    {
+      return view('request');
     }
 }

@@ -32,8 +32,10 @@
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav mr-auto">
-
+                    <ul class="navbar-nav ml-auto">
+                      <li class="nav-item active">
+                        <a class="nav-link" href="#"><i class="fas fa-plus"></i> ثبت کانال </a>
+                      </li>
                     </ul>
 
                 </div>

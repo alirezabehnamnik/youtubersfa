@@ -28,6 +28,7 @@
         "@fortawesome/fontawesome-free": "^5.14.0",
         "@ttskch/select2-bootstrap4-theme": "^1.4.0",
         "bootstrap-v4-rtl": "^4.5.2-1",
+        "jscroll": "^2.4.1",
         "select2": "^4.0.3"
     }
 }
