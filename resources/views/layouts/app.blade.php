@@ -18,6 +18,9 @@
 
     <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+
+     @yield('assets')
+     
 </head>
 <body>
     <div id="app">
@@ -34,7 +37,7 @@
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav ml-auto">
                       <li class="nav-item active">
-                        <a class="nav-link" href="#"><i class="fas fa-plus"></i> ثبت کانال </a>
+                        <a class="nav-link" href="{{route('request')}}"><i class="fas fa-plus"></i> ثبت کانال </a>
                       </li>
                     </ul>
 

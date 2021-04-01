@@ -36,4 +36,19 @@ class HomeController extends Controller
     {
       return view('request');
     }
+
+    public function requestSave(Request $request)
+    {
+      $sql = Youtubers::where('url', $request["url"])->first();
+      $sqll = Requests::where('url', $request["url"])->first();
+      if ($sql || $sqll) {
+        return redirect()->back()->with('error', 'این کانال قبلا ثبت شده است و وجود دارد یا درحال بررسی می باشد!');
+      } else {
+        unset($request['_token']);
+        $sql = Requests::create([
+            'url' => $request['url']
+        ]);
+        return redirect()->back()->with('message', 'کانال با موفقیت ثبت شد.');
+      }
+    }
 }
