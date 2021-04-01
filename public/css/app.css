@@ -17127,6 +17127,10 @@ body {
   border-radius: 0.25rem;
 }
 
+.yt-image {
+  position: relative;
+}
+
 .yt-image img {
   border-top-right-radius: 0.25rem;
   border-top-left-radius: 0.25rem;
@@ -17143,5 +17147,13 @@ body {
 .yt-desc {
   font-size: 0.7rem;
   opacity: 0.4;
+}
+
+.yt-status {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  padding: 3px;
 }
 

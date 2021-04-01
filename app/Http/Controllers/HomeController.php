@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Youtubers;
+use  alchemyguy\YoutubeLaravelApi\ChannelService;
 
 class HomeController extends Controller
 {
@@ -15,7 +16,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        // $this->middleware('auth');
+
     }
 
     /**
@@ -25,7 +26,11 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $data = Youtubers::where('enabled', 1)->get();
+        $part = 'id,snippet,statistics';
+        $params = array('id'=> 'UCGICgH_kwrD6eMuQKEPJdNg,UCWxlUwW9BgGISaakjGM37aw');
+        $channelServiceObject  = new ChannelService;
+        $channelDetails = $channelServiceObject->channelsListById($part, $params);
+        $data = $channelDetails->items;
         return view('home', ['data' => $data]);
     }
 }
