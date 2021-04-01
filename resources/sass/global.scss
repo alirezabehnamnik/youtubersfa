@@ -29,6 +29,8 @@ body {
     background-clip: border-box;
     border: 1px solid rgba(0, 0, 0, 0.125);
     border-radius: 0.25rem;
+    max-height: 450px;
+    min-height: 450px;
 }
 .yt-image {
   position: relative;
@@ -58,4 +60,11 @@ body {
     background: rgba(0,0,0,0.5);
     width: 100%;
     padding: 3px;
+}
+
+.yt-link {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
 }

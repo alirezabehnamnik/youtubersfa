@@ -15,12 +15,12 @@ class CreateYoutubersTable extends Migration
     {
         Schema::create('youtubers', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('desc');
-            $table->string('link');
-            $table->string('categories');
+            $table->string('title');
             $table->string('avatar');
-            $table->string('tags');
+            $table->Integer('subs')->nullable();
+            $table->Integer('views')->nullable();
+            $table->longText('desc');
+            $table->string('url');
             $table->unsignedSmallInteger('is_top')->default(0);
             $table->unsignedSmallInteger('enabled')->default(1);
             $table->timestamps();

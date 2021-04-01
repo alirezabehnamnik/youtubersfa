@@ -4,34 +4,35 @@
 <div class="container">
     <div class="row justify-content-right">
       @foreach ($data as $v)
+
         <div class="col-md-3">
             <div class="box-dark">
               <div class="yt-image">
-                <img src="{{$v->snippet->thumbnails->medium->url}}" alt="{{$v->snippet->title}}" width="100%">
+                <img src="{{$v["avatar"]}}" alt="{{$v["title"]}}" width="100%">
 
                 <div class="yt-status">
                   <div style="float:right;">
                     <i class="fas fa-user" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="دنبال کنندگان"></i>
-                    @if ($v->statistics->subscriberCount >= 1000 && $v->statistics->subscriberCount < 1000000)
-                      {{number_format($v->statistics->subscriberCount/1000,1)}}K
-                    @elseif ($v->statistics->subscriberCount >= 1000000)
-                      {{number_format($v->statistics->subscriberCount/1000000,1)}}M
-                    @elseif ($v->statistics->subscriberCount >= 1000000000)
-                      {{number_format($v->statistics->subscriberCount/1000000000,1)}}B
+                    @if ($v["subs"] >= 1000 && $v["subs"] < 1000000)
+                      {{number_format($v["subs"]/1000,1)}}K
+                    @elseif ($v["subs"] >= 1000000)
+                      {{number_format($v["subs"]/1000000,1)}}M
+                    @elseif ($v["subs"] >= 1000000000)
+                      {{number_format($v["subs"]/1000000000,1)}}B
                     @else
-                      {{$v->statistics->subscriberCount}}
+                      {{$v["subs"]}}
                     @endif
                   </div>
                   <div style="float:left;">
                     <i class="fas fa-eye" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="کل بازدید ها"></i>
-                    @if ($v->statistics->viewCount >= 10000 && $v->statistics->viewCount < 1000000)
-                      {{number_format($v->statistics->viewCount/10000,1)}}K
-                    @elseif ($v->statistics->viewCount >= 1000000)
-                      {{number_format($v->statistics->viewCount/1000000,1)}}M
-                    @elseif ($v->statistics->viewCount >= 1000000000)
-                      {{number_format($v->statistics->viewCount/1000000000,1)}}B
+                    @if ($v["views"] >= 10000 && $v["views"] < 1000000)
+                      {{number_format($v["views"]/10000,1)}}K
+                    @elseif ($v["views"] >= 1000000)
+                      {{number_format($v["views"]/1000000,1)}}M
+                    @elseif ($v["views"] >= 1000000000)
+                      {{number_format($v["views"]/1000000000,1)}}B
                     @else
-                      {{$v->statistics->viewCount}}
+                      {{$v["views"]}}
                     @endif
                   </div>
                 </div>
@@ -39,17 +40,15 @@
               </div>
               <div class="yt-text">
                 <div class="yt-name">
-                  {{$v->snippet->title}}
+                  {{$v["title"]}}
                 </div>
                 <div class="yt-desc">
-                  {{$v->snippet->description}}
+                  {{$v["desc"]}}
                 </div>
               </div>
-              <hr>
               <div class="yt-link text-center">
-                <a href="https://youtube.com/channel/{{$v->id}}" target="_blank"> <button type="button" class="btn btn-md btn-danger" name="button"> مشاهده کانال </button> </a>
+                <a href="https://youtube.com/channel/{{$v["url"]}}" target="_blank"> <button type="button" class="btn btn-md btn-danger" name="button"> مشاهده کانال </button> </a>
               </div>
-              <br>
             </div>
         </div>
       @endforeach

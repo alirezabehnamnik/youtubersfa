@@ -15,9 +15,7 @@ class CreateRequestsTable extends Migration
     {
         Schema::create('requests', function (Blueprint $table) {
             $table->id();
-            $table->string('desc');
-            $table->string('link');
-            $table->unsignedSmallInteger('enabled');
+            $table->string('url');
             $table->timestamps();
         });
     }

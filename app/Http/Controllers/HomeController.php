@@ -26,11 +26,28 @@ class HomeController extends Controller
      */
     public function index()
     {
+        $s = '';
+        $yt = Youtubers::get('link');
+        foreach ($yt as $v) {
+          $s .= $v->link.',';
+        }
         $part = 'id,snippet,statistics';
-        $params = array('id'=> 'UCGICgH_kwrD6eMuQKEPJdNg,UCWxlUwW9BgGISaakjGM37aw');
+        $params = array('id'=> $s);
         $channelServiceObject  = new ChannelService;
         $channelDetails = $channelServiceObject->channelsListById($part, $params);
         $data = $channelDetails->items;
-        return view('home', ['data' => $data]);
+        $array = array();
+        foreach ($data as $v) {
+          $array[$v->snippet->title] = array(
+            'title' => $v->snippet->title,
+            'avatar' => $v->snippet->thumbnails->medium->url,
+            'subs' => $v->statistics->subscriberCount,
+            'views' => $v->statistics->viewCount,
+            'desc' => $v->snippet->description,
+            'url' => $v->id
+          );
+        }
+
+        return view('home', ['data' => $array]);
     }
 }
