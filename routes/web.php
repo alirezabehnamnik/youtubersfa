@@ -24,7 +24,7 @@ Route::post('/request', 'HomeController@requestSave')->name('request_save');
 Route::group(['prefix' => 'admin'] , function() {
     Route::get('/', function () {
       if (Auth::user()) {
-        return redirect('admin/panel');
+        return redirect('admin/youtubers');
       } else {
         return redirect('login');
       }
