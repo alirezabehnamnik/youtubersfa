@@ -57,6 +57,11 @@
       @endforeach
     </div>
     <br>
+    @if (request()->get('search'))
+    <div class="col-md-12" style="color:#FFF;"> <h3> <i class="fas fa-search" aria-hidden="true"></i> نتیجه جستجو </h3> </div>
+    @else
+    asd
+    @endif
     <hr>
     <br>
     <div class="row scrolling-pagination">

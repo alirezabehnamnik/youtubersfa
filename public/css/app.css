@@ -17160,6 +17160,7 @@ body {
 .jscroll-inner {
   display: flex;
   flex-wrap: wrap;
+  width: 100%;
 }
 
 .jscroll-added {

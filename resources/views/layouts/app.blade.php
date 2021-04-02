@@ -20,7 +20,7 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 
      @yield('assets')
-     
+
 </head>
 <body>
     <div id="app">
@@ -40,8 +40,18 @@
                         <a class="nav-link" href="{{route('request')}}"><i class="fas fa-plus"></i> ثبت کانال </a>
                       </li>
                     </ul>
-
                 </div>
+                <form class="form-inline" method="GET" action="{{ route('search')}}">
+                  <input class="form-control ml-sm-2" name="search" type="جستجو" placeholder="جستجو" aria-label="جستجو"
+                  @if (request()->get('search'))
+                  @php
+                  $req = request()->get('search');
+                  @endphp
+                  value="{{$req}}"
+                  @endif
+                  >
+                  <button class="btn btn-outline-success my-2 my-sm-2" type="submit">جستجو</button>
+                </form>
             </div>
         </nav>
 

@@ -51,4 +51,15 @@ class HomeController extends Controller
         return redirect()->back()->with('message', 'کانال با موفقیت ثبت شد.');
       }
     }
+
+    public function search(Request $request)
+    {
+      if (empty($request->all())) {
+        return index();
+      } else {
+        $top = Youtubers::where('is_top', 1)->orderBy('subs', 'DESC')->get();
+        $data = Youtubers::where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(4);
+        return view('home', ['data' => $data, 'top' => $top]);
+      }
+    }
 }
