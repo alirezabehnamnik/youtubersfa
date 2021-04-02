@@ -49,9 +49,8 @@
               </div>
               <hr>
               <div class="yt-link text-center">
-                <a href="https://youtube.com/channel/{{$v->url}}" target="_blank"> <button type="button" class="btn btn-md btn-danger" name="button"> مشاهده کانال </button> </a>
+                <a href="https://youtube.com/channel/{{$v->url}}" target="_blank"> <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> مشاهده کانال </button> </a>
               </div>
-              <br>
             </div>
         </div>
       @endforeach
@@ -107,11 +106,11 @@
                     {{ Str::limit($v->desc, 155) }}
                   </div>
                 </div>
-                <hr>
-                <div class="yt-link text-center">
-                  <a href="https://youtube.com/channel/{{$v->url}}" target="_blank"> <button type="button" class="btn btn-md btn-danger" name="button"> مشاهده کانال </button> </a>
-                </div>
                 <br>
+                <br>
+                <div class="yt-link text-center">
+                  <a href="https://youtube.com/channel/{{$v->url}}" target="_blank"> <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> مشاهده کانال </button> </a>
+                </div>
               </div>
           </div>
         @endforeach
