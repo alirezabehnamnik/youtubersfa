@@ -44,4 +44,9 @@ Route::group(['prefix' => 'admin'] , function() {
         Route::get('/r/{id}' , 'AdminController@youtubersDelete')->name('admin_yt_delete');
         Route::get('/a/{id}' , 'AdminController@youtubersActive')->name('admin_yt_active');
     });
+    // Synchronize
+    Route::group(['prefix' => 'sync', 'middleware' => 'auth'] , function() {
+        Route::get('/' , 'AdminController@sync')->name('admin_sync');
+        Route::get('/s' , 'AdminController@syncStart')->name('admin_sync_start');
+    });
 });

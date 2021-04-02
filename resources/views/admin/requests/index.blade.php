@@ -1,13 +1,5 @@
 @extends('layouts.admin')
 
-@section('assets')
-    <style media="screen">
-      .footer {
-        display: none;
-      }
-    </style>
-@endsection
-
 @section('content')
 <div class="container">
   @if(session()->has('message'))

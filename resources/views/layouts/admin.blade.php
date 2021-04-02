@@ -42,6 +42,9 @@
                       <li class="nav-item active">
                         <a class="nav-link" href="{{route('admin_yt')}}"> لیست </a>
                       </li>
+                      <li class="nav-item active">
+                        <a class="nav-link" href="{{route('admin_sync')}}"> همگامسازی </a>
+                      </li>
                     </ul>
 
                 </div>

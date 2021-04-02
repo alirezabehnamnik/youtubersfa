@@ -91,4 +91,33 @@ class AdminController extends Controller
       ]);
       return redirect()->back();
     }
+
+    public function sync()
+    {
+      return view('admin/sync/index');
+    }
+
+    public function syncStart()
+    {
+      $part = 'id,snippet,statistics';
+      $data = Youtubers::get('url');
+      foreach ($data as $v) {
+        $params = array('id'=> $v->url);
+        $channelServiceObject  = new ChannelService;
+        $channelDetails = $channelServiceObject->channelsListById($part, $params);
+        $d = $channelDetails->items[0];
+        $sql = Youtubers::where('url', $v->url)->update([
+            'title' => $d->snippet->title,
+            'avatar' => $d->snippet->thumbnails->medium->url,
+            'subs' => $d->statistics->subscriberCount,
+            'views' => $d->statistics->viewCount,
+            'desc' => $d->snippet->description
+        ]);
+        if ($sql) {
+          return redirect()->back()->with('message', 'همگامسازی با موفقیت انجام شد.');
+        } else {
+          return redirect()->back()->with('error', 'همگامسازی با مشکل مواجه شد!');
+        }
+      }
+    }
 }
