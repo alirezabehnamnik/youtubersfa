@@ -19,7 +19,8 @@ Auth::routes();
 Route::get('/', 'HomeController@index')->name('home');
 Route::get('/request', 'HomeController@request')->name('request');
 Route::post('/request', 'HomeController@requestSave')->name('request_save');
-Route::GET('/s/', 'HomeController@search')->name('search');
+Route::get('/s/', 'HomeController@search')->name('search');
+Route::get('/r/{url}', 'HomeController@redirect')->name('redirect');
 
 // Admin Route
 Route::group(['prefix' => 'admin'] , function() {

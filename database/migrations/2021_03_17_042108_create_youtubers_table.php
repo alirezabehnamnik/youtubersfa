@@ -21,6 +21,7 @@ class CreateYoutubersTable extends Migration
             $table->Integer('views')->nullable();
             $table->longText('desc');
             $table->string('url');
+            $table->Integer('clicks')->default(0);
             $table->unsignedSmallInteger('is_top')->default(0);
             $table->unsignedSmallInteger('enabled')->default(1);
             $table->timestamps();

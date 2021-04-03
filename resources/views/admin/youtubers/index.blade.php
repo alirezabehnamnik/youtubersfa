@@ -19,6 +19,7 @@
           <th> لینک </th>
           <th> پرطرفدار </th>
           <th> تاریخ ثبت </th>
+          <th> کلیک ها </th>
           <th> عملیات </th>
         </tr>
       </thead>
@@ -57,6 +58,7 @@
                 @endif
               </td>
               <td> {{$v->created_at}} </td>
+              <td> {{$v->clicks}} </td>
               <td class="text-center">
                 @if ($v->is_top == 1)
                   <a href="{{route('admin_yt_utop', ['id' => $v->id])}}" class="btn btn-md btn-warning"> <i class="fas fa-caret-down" aria-hidden="true"></i> </a>

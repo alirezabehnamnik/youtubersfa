@@ -49,7 +49,7 @@
               </div>
               <hr>
               <div class="yt-link text-center">
-                <a href="https://youtube.com/channel/{{$v->url}}" target="_blank"> <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> مشاهده کانال </button> </a>
+                <a href="{{route('redirect', ['url' => $v->url])}}" target="_blank"> <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> مشاهده کانال </button> </a>
               </div>
             </div>
         </div>
@@ -109,7 +109,7 @@
                 <br>
                 <br>
                 <div class="yt-link text-center">
-                  <a href="https://youtube.com/channel/{{$v->url}}" target="_blank"> <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> مشاهده کانال </button> </a>
+                  <a href="{{route('redirect', ['url' => $v->url])}}" target="_blank"> <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> مشاهده کانال </button> </a>
                 </div>
               </div>
           </div>

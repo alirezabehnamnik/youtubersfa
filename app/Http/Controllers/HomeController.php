@@ -62,4 +62,18 @@ class HomeController extends Controller
         return view('home', ['data' => $data, 'top' => $top]);
       }
     }
+
+    public function redirect($url)
+    {
+      $data = Youtubers::where('url', $url)->first('clicks');
+      $cnt = $data->clicks;
+      $cnt++;
+      $sql = Youtubers::where('url', $url)->update([
+          'clicks' => $cnt,
+      ]);
+      if (!$sql) {
+        abort(500);
+      }
+      return redirect('https://youtube.com/channel/'.$url);
+    }
 }
