@@ -8,6 +8,7 @@ use  alchemyguy\YoutubeLaravelApi\ChannelService;
 
 use App\Models\Requests;
 use App\Models\Youtubers;
+use Intervention\Image\ImageManagerStatic as Image;
 
 class AdminController extends Controller
 {
@@ -43,6 +44,9 @@ class AdminController extends Controller
           'is_top' => $request['is_top']
       ]);
       if ($sql) {
+        $path = $request['avatar'];
+        $filename = $request['url'];
+        $i = Image::make($path)->save(public_path('images/' . $filename . '.jpg'));
         Requests::where('url', $request['url'])->delete();
         return redirect('/admin/requests');
       }
@@ -113,11 +117,13 @@ class AdminController extends Controller
             'views' => $d->statistics->viewCount,
             'desc' => $d->snippet->description
         ]);
-        if ($sql) {
-          return redirect()->back()->with('message', 'همگامسازی با موفقیت انجام شد.');
-        } else {
+        if (!$sql) {
           return redirect()->back()->with('error', 'همگامسازی با مشکل مواجه شد!');
         }
+        $path = $d->snippet->thumbnails->medium->url;
+        $filename = $v->url;
+        $i = Image::make($path)->save(public_path('images/' . $filename . '.jpg'));
       }
+      return redirect()->back()->with('message', 'همگامسازی با موفقیت انجام شد.');
     }
 }

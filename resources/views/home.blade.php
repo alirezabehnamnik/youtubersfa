@@ -9,7 +9,7 @@
         <div class="col-3">
             <div class="box-dark">
               <div class="yt-image">
-                <img src="{{$v->avatar}}" alt="{{$v->title}}" width="100%">
+                <img src="/images/{{$v->url}}.jpg" alt="{{$v->title}}" width="100%">
 
                 <div class="yt-status">
                   <div style="float:right;">
@@ -68,7 +68,7 @@
           <div class="col-3">
               <div class="box-dark">
                 <div class="yt-image">
-                  <img src="{{$v->avatar}}" alt="{{$v->title}}" width="100%">
+                  <img src="/images/{{$v->url}}.jpg" alt="{{$v->title}}" width="100%">
 
                   <div class="yt-status">
                     <div style="float:right;">
