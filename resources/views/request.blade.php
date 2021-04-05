@@ -10,6 +10,12 @@
 
 @section('content')
 <div class="container">
+  <div class="col-md-12">
+    <div class="alert alert-info">
+        <i class="fas fa-exclamation-circle" aria-hidden="true"></i>  کانال هایی که محتوای آنها مطابق قوانین جمهوری اسلامی ایران نباشد , تایید نخواهند شد.
+    </div>
+  </div>
+  <br>
   @if(session()->has('message'))
     <div class="col-md-12">
       <div class="alert alert-success">
@@ -32,7 +38,7 @@
     @csrf
     <br>
     <div class="form-group row c-form">
-        <label for="url">{{ __('لینک کانال:') }}</label>
+        <label for="url">{{ __('آی دی کانال:') }}</label>
         <div class="col-md-6">
             <input id="url" type="text" class="form-control @error('url') is-invalid @enderror" name="url" autocomplete="url">
             <small>
