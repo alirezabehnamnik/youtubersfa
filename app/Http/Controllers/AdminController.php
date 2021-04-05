@@ -50,7 +50,7 @@ class AdminController extends Controller
       if ($sql) {
         $path = $request['avatar'];
         $filename = $request['url'];
-        $i = Image::make($path)->save(public_path('images/' . $filename . '.jpg'));
+        $i = Image::make($path)->save(public_path('images/avatar/' . $filename . '.jpg'));
         Requests::where('url', $request['url'])->delete();
         return redirect('/admin/requests');
       }
