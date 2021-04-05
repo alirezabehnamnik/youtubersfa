@@ -102,7 +102,10 @@
 
             <div class="form-check-inline">
               <label class="form-check-label">
-                <input id="is_top" name="is_top" type="checkbox" class="form-check-input" value="1"> <i class="fas fa-star" aria-hidden="true"></i> ویژه است؟
+                <input id="is_top" name="is_top" type="checkbox" class="form-check-input" value="1"> <i class="fas fa-crown" aria-hidden="true"></i> پرطرفدار است؟
+              </label>
+              <label class="form-check-label">
+                <input id="is_vip" name="is_vip" type="checkbox" class="form-check-input" value="1"> <i class="fas fa-star" aria-hidden="true"></i> ویژه است؟
               </label>
             </div>
 

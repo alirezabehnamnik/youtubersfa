@@ -14,6 +14,6 @@ class Youtubers extends Model
    * @var array
    */
   protected $fillable = [
-    'title', 'avatar', 'subs', 'views', 'desc', 'url', 'is_top'
+    'title', 'avatar', 'subs', 'views', 'desc', 'url', 'is_top', 'is_vip'
   ];
 }

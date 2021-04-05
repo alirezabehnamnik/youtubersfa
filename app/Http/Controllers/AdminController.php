@@ -33,6 +33,9 @@ class AdminController extends Controller
       if (!$request['is_top']) {
         $request['is_top'] = 0;
       }
+      if (!$request['is_vip']) {
+        $request['is_vip'] = 0;
+      }
       unset($request['_token']);
       $sql = Youtubers::create([
           'title' => $request['title'],
@@ -41,7 +44,8 @@ class AdminController extends Controller
           'views' => $request['views'],
           'desc' => $request['desc'],
           'url' => $request['url'],
-          'is_top' => $request['is_top']
+          'is_top' => $request['is_top'],
+          'is_vip' => $request['is_vip']
       ]);
       if ($sql) {
         $path = $request['avatar'];
@@ -76,6 +80,22 @@ class AdminController extends Controller
     {
       $data = Youtubers::where('id', $id)->update([
           'is_top' => 0,
+      ]);
+      return redirect()->back();
+    }
+
+    public function youtubersVip($id)
+    {
+      $data = Youtubers::where('id', $id)->update([
+          'is_vip' => 1,
+      ]);
+      return redirect()->back();
+    }
+
+    public function youtubersUnVip($id)
+    {
+      $data = Youtubers::where('id', $id)->update([
+          'is_vip' => 0,
       ]);
       return redirect()->back();
     }
@@ -122,7 +142,7 @@ class AdminController extends Controller
         }
         $path = $d->snippet->thumbnails->medium->url;
         $filename = $v->url;
-        $i = Image::make($path)->save(public_path('images/' . $filename . '.jpg'));
+        $i = Image::make($path)->save(public_path('images/avatar/' . $filename . '.jpg'));
       }
       return redirect()->back()->with('message', 'همگامسازی با موفقیت انجام شد.');
     }

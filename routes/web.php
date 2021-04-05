@@ -43,6 +43,8 @@ Route::group(['prefix' => 'admin'] , function() {
         Route::get('/' , 'AdminController@youtubers')->name('admin_yt');
         Route::get('/t/{id}' , 'AdminController@youtubersTop')->name('admin_yt_top');
         Route::get('/ut/{id}' , 'AdminController@youtubersUnTop')->name('admin_yt_utop');
+        Route::get('/v/{id}' , 'AdminController@youtubersVip')->name('admin_yt_vip');
+        Route::get('/uv/{id}' , 'AdminController@youtubersUnVip')->name('admin_yt_uvip');
         Route::get('/r/{id}' , 'AdminController@youtubersDelete')->name('admin_yt_delete');
         Route::get('/a/{id}' , 'AdminController@youtubersActive')->name('admin_yt_active');
     });

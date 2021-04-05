@@ -28,8 +28,9 @@ class HomeController extends Controller
     public function index()
     {
         $top = Youtubers::where('is_top', 1)->orderBy('subs', 'DESC')->get();
+        $vip = Youtubers::where('is_vip', 1)->orderBy('subs', 'DESC')->get();
         $data = Youtubers::where('enabled', 1)->orderBy('subs', 'DESC')->paginate(4);
-        return view('home', ['data' => $data, 'top' => $top]);
+        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
     }
 
     public function request()
@@ -58,8 +59,9 @@ class HomeController extends Controller
         return index();
       } else {
         $top = Youtubers::where('is_top', 1)->orderBy('subs', 'DESC')->get();
+        $vip = Youtubers::where('is_vip', 1)->orderBy('subs', 'DESC')->get();
         $data = Youtubers::where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(4);
-        return view('home', ['data' => $data, 'top' => $top]);
+        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
       }
     }
 
