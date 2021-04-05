@@ -6,7 +6,7 @@
       <div class="col-md-12" style="color:#FFF;"> <h3> <i class="fas fa-crown" aria-hidden="true"></i> پرطرفدار ها </h3> </div>
       <hr>
       @foreach ($top as $v)
-        <div class="col-3">
+        <div class="col-md-3 col-sm-6">
             <div class="box-dark">
               <div class="yt-image">
                 <img src="/images/avatar/{{$v->url}}.jpg" alt="{{$v->title}}" width="100%">
@@ -60,7 +60,7 @@
       <div class="col-md-12" style="color:#FFF;"> <h3> <i class="fas fa-star" aria-hidden="true"></i> پیشنهادات سایت </h3> <small> در این بخش کانال هایی که از نظر محتوایی متفاوت و خاص هستند , به انتخاب سایت نمایش داده می شوند. </small> </div>
       <hr>
       @foreach ($vip as $v)
-        <div class="col-3">
+        <div class="col-md-3 col-sm-6">
             <div class="box-dark">
               <div class="yt-image">
                 <img src="/images/avatar/{{$v->url}}.jpg" alt="{{$v->title}}" width="100%">
@@ -120,7 +120,7 @@
     <br>
     <div class="row scrolling-pagination">
         @foreach ($data as $v)
-          <div class="col-3">
+          <div class="col-md-3 col-sm-6">
               <div class="box-dark">
                 <div class="yt-image">
                   <img src="/images/avatar/{{$v->url}}.jpg" alt="{{$v->title}}" width="100%">
