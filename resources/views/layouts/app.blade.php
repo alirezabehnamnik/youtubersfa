@@ -61,8 +61,8 @@
 
         <div class="footer">
           <div class="cpr">
-            تمامی حقوق برای
-              <a href="#"> YoutubersFa </a>
+            تمامی حقوق برای تیم
+              <a href="#"> ReySin </a>
             محفوظ می باشد.
           </div>
         </div>
