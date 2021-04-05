@@ -38,6 +38,11 @@ class HomeController extends Controller
       return view('request');
     }
 
+    public function contactus()
+    {
+      return view('contact');
+    }
+
     public function requestSave(Request $request)
     {
       $sql = Youtubers::where('url', $request["url"])->first();

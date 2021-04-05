@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 Auth::routes();
 
 Route::get('/', 'HomeController@index')->name('home');
+Route::get('/contactus', 'HomeController@contactus')->name('contact');
 Route::get('/request', 'HomeController@request')->name('request');
 Route::post('/request', 'HomeController@requestSave')->name('request_save');
 Route::get('/s/', 'HomeController@search')->name('search');

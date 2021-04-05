@@ -39,6 +39,9 @@
                       <li class="nav-item active">
                         <a class="nav-link" href="{{route('request')}}"><i class="fas fa-plus"></i> ثبت کانال </a>
                       </li>
+                      <li class="nav-item active">
+                        <a class="nav-link" href="{{route('contact')}}"><i class="fas fa-phone"></i> تماس با ما </a>
+                      </li>
                     </ul>
                 </div>
                 <form class="form-inline" method="GET" action="{{ route('search')}}">
