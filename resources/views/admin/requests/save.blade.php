@@ -11,7 +11,6 @@
     <br>
     @endif
   <div class="card">
-
     <form method="POST" action="{{ route('admin_approve_request_save')}}" enctype="multipart/form-data">
             @csrf
             <br>
@@ -35,7 +34,9 @@
 
                 <div class="col-md-6">
                   <input id="avatar" type="hidden" value="{{$data->snippet->thumbnails->medium->url}}" class="form-control @error('avatar') is-invalid @enderror" name="avatar" autocomplete="avatar">
-                    <a href="{{$data->snippet->thumbnails->medium->url}}" target="_blank"> مشاهده </a>
+                    <a href="{{$data->snippet->thumbnails->medium->url}}" target="_blank">
+                      <img src="{{$data->snippet->thumbnails->medium->url}}" width="128">
+                    </a>
                     @error('avatar')
                         <span class="invalid-feedback" role="alert">
                             <strong>{{ $message }}</strong>
@@ -76,7 +77,7 @@
                 <label for="desc" class="col-md-4 col-form-label text-md-right">{{ __('توضیحات:') }}</label>
 
                 <div class="col-md-6">
-                    <input id="desc" type="text" value="{{$data->snippet->description}}" class="form-control @error('desc') is-invalid @enderror" name="desc" autocomplete="desc">
+                    <input id="desc" type="text" value="{{!empty($data->snippet->description) ? $data->snippet->description : 'اطلاعاتی وارد نشده است!'}}" class="form-control @error('desc') is-invalid @enderror" name="desc" autocomplete="desc">
 
                     @error('desc')
                         <span class="invalid-feedback" role="alert">
@@ -93,6 +94,42 @@
                     <input id="url" type="text" value="{{$data->id}}" class="form-control @error('url') is-invalid @enderror" name="url" autocomplete="url">
 
                     @error('url')
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                        </span>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="category_id" class="col-md-4 col-form-label text-md-right">{{ __('دسته بندی:') }} </label>
+
+                <div class="col-md-7">
+
+                  <select class="form-control @error('category_id') is-invalid @enderror" id="category_id" name="category_id">
+                    <option>---  انتخاب کنید ---</option>
+                    @foreach ($categories as $v)
+                    <option value="{{$v->id}}">{{$v->name}}</option>
+                    @endforeach
+                  </select>
+
+                    @error('category_id')
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                        </span>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="tags" class="col-md-4 col-form-label text-md-right">{{ __('تگ ها:') }} </label>
+
+                <div class="col-md-7">
+
+                  <select class="form-control @error('tags') is-invalid @enderror" id="tags" name="tags[]">
+                  </select>
+
+                    @error('tags')
                         <span class="invalid-feedback" role="alert">
                             <strong>{{ $message }}</strong>
                         </span>

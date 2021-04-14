@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\Youtubers;
 use App\Models\Requests;
+use App\Models\Categories;
+use App\Models\Tags;
 use  alchemyguy\YoutubeLaravelApi\ChannelService;
 
 class HomeController extends Controller
@@ -82,5 +84,19 @@ class HomeController extends Controller
         abort(500);
       }
       return redirect('https://youtube.com/channel/'.$url);
+    }
+
+    public function showCategory($id)
+    {
+      $data = Youtubers::where('category_id', $id)->paginate(8);
+      $name = Categories::select('name')->where('id', $id)->first();
+      return view('search.cat', ['data' => $data, 'name' => $name->name]);
+    }
+
+    public function showTag($id)
+    {
+      $tag = Tags::where('id', $id)->first();
+      $data = Youtubers::where('category_id', $tag->category_id)->paginate(8);
+      return view('search.tag', ['data' => $data, 'name' => $tag->name]);
     }
 }

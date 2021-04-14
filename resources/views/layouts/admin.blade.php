@@ -45,6 +45,9 @@
                       <li class="nav-item active">
                         <a class="nav-link" href="{{route('admin_sync')}}"> همگامسازی </a>
                       </li>
+                      <li class="nav-item active">
+                        <a class="nav-link" href="{{route('admin_manage')}}"> مدیریت </a>
+                      </li>
                     </ul>
 
                 </div>

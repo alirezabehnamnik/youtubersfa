@@ -48,3 +48,36 @@ $('ul.pagination').hide();
           }
     });
   });
+
+  $('#category_id').change(function(){
+   var cid = $(this).val();
+   if(cid){
+     $.ajax({
+        type:"get",
+        url:"/cat/"+cid,
+        success:function(res)
+        {
+             if(res)
+             {
+               $("#tags").empty();
+                 $.each(res,function(key,value){
+                     $("#tags").append('<option value="'+value.id+'">'+value.name+'</option>');
+                 });
+             }
+        }
+
+     });
+   }
+});
+
+$(document).ready(function() {
+  $('#category_id').select2({
+    theme: 'bootstrap4',
+    language: "fa",
+  });
+  $('#tags').select2({
+    theme: 'bootstrap4',
+    language: "fa",
+    multiple: true,
+  });
+});

@@ -45,6 +45,13 @@
                 </div>
                 <div class="yt-desc">
                   {{ Str::limit($v->desc, 155) }}
+                  <hr>
+                    دسته بندی:
+                    <a href="{{route('categories', ['id' => $v->cat->id])}}">{{$v->cat->name}}</a>
+                  <br>
+                  @foreach ($v->cat->tags as $k)
+                    <a href="{{route('tags', ['id' => $k->id])}}"> #{{$k->name}}&nbsp; </a>
+                  @endforeach
                 </div>
               </div>
               <hr>
@@ -99,6 +106,13 @@
                 </div>
                 <div class="yt-desc">
                   {{ Str::limit($v->desc, 155) }}
+                  <hr>
+                    دسته بندی:
+                    <a href="{{route('categories', ['id' => $v->cat->id])}}">{{$v->cat->name}}</a>
+                  <br>
+                  @foreach ($v->cat->tags as $k)
+                    <a href="{{route('tags', ['id' => $k->id])}}"> #{{$k->name}}&nbsp; </a>
+                  @endforeach
                 </div>
               </div>
               <hr>
@@ -159,6 +173,13 @@
                   </div>
                   <div class="yt-desc">
                     {{ Str::limit($v->desc, 155) }}
+                    <hr>
+                      دسته بندی:
+                      <a href="{{route('categories', ['id' => $v->cat->id])}}">{{$v->cat->name}}</a>
+                    <br>
+                    @foreach ($v->cat->tags as $k)
+                      <a href="{{route('tags', ['id' => $k->id])}}"> #{{$k->name}}&nbsp; </a>
+                    @endforeach
                   </div>
                 </div>
                 <br>
