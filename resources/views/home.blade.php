@@ -22,9 +22,19 @@
       </form>
     </div>
     <div class="login-bar">
+      @if (Auth::user())
+      <span class="login-btn ml-2"> {{Auth::user()->name}}, خوش آمدید. </span>
+      <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
+        <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
+      </a>
+      <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+          @csrf
+      </form>
+      @else
       <a href="{{route('login')}}" class="login-btn">
         <i class="fas fa-user-alt" aria-hidden="true"></i> &nbsp; ورود
       </a>
+      @endif
     </div>
     <hr>
   </div>
