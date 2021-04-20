@@ -17188,9 +17188,10 @@ a:hover {
 
 .top-bar {
   position: relative;
+  min-height: 52px;
 }
 
-.top-bar hr {
+#top-bar hr {
   margin-top: 1rem;
   margin-bottom: 1rem;
   border: 0;

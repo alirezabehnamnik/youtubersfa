@@ -69,7 +69,49 @@
       </div>
 
         <main class="py-4" style="margin-right: 15%;">
-            @yield('content')
+
+          <div class="container-fluid" id="top-bar">
+            <!-- Top bars -->
+            <div class="top-bar">
+              @if (request()->path() == '/')
+                <div class="search-bar">
+                  <form class="form-inline" method="GET" action="{{ route('search')}}">
+                    <input class="search-field" name="search" type="text" placeholder="جستجو..." aria-label="جستجو"
+                    @if (request()->get('search'))
+                    @php
+                    $req = request()->get('search');
+                    @endphp
+                    value="{{$req}}"
+                    @endif
+                    />
+                    @if (request()->get('search'))
+                      <div class="remove-search">
+                        <a href="{{route('home')}}"> <i class="fas fa-times" aria-hidden="true"></i> </a>
+                      </div>
+                    @endif
+                  </form>
+                </div>
+              @endif
+              <div class="login-bar">
+                @if (Auth::user())
+                <span class="login-btn ml-2"> {{Auth::user()->name}}, خوش آمدید. </span>
+                <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
+                  <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
+                </a>
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
+                @else
+                <a href="{{route('login')}}" class="login-btn">
+                  <i class="fas fa-user-alt" aria-hidden="true"></i> &nbsp; ورود
+                </a>
+                @endif
+              </div>
+            </div>
+            <hr>
+          </div>
+
+          @yield('content')
         </main>
 
 
