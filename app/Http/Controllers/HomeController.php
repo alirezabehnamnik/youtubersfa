@@ -37,12 +37,12 @@ class HomeController extends Controller
 
     public function request()
     {
-      return view('request');
+      return view('pages.request.index');
     }
 
     public function contactus()
     {
-      return view('contact');
+      return view('pages.contactus.index');
     }
 
     public function requestSave(Request $request)

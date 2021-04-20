@@ -19,6 +19,6 @@ class Youtubers extends Model
 
   public function Cat()
   {
-      return $this->hasOne(Categories::class, 'id');
+      return $this->hasOne(Categories::class, 'id', 'category_id');
   }
 }

@@ -1,22 +1,22 @@
 body {
-  background: #181818 !important;
   direction: rtl;
   text-align: right;
 }
 
-.nv-dark {
-  background: #202020 !important;
+a:hover {
+  text-decoration: none !important;
 }
 
-.footer {
-    bottom: 0;
-    position: relative;
-    background: #202020 !important;
-    color: #FFF;
+.nft {
+    margin: 15px auto;
     width: 100%;
-    text-align: right;
-    padding: 7px;
-    box-shadow: 0 -0.125rem 0.25rem rgb(0 0 0 / 8%) !important;
+    & span {
+      background: #444;
+      padding: 15px;
+      border-radius: 100px;
+      font-size: 14px;
+      color: #FFF;
+    }
 }
 
 .box-dark {
@@ -86,4 +86,72 @@ body {
     border-top-right-radius: 0px;
     border-top-left-radius: 0;
     padding: 10px 0px;
+}
+
+
+
+.top-bar {
+    position: relative;
+    & hr {
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      border: 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.5);
+    }
+}
+
+.search-bar {
+  width: 50%;
+  position: relative;
+}
+
+.remove-search {
+    position: absolute;
+    color: #FFF;
+    left: 31px;
+    font-size: 20px;
+    top: 12px;
+    & a {
+      color: #FFF;
+    }
+    & a:hover {
+      color: #c7c7c7;
+    }
+}
+
+.search-field {
+    position: relative;
+    width: 100%;
+    background: #1f1f1f;
+    border: 0px;
+    border-right: 0px;
+    padding-bottom: 10px;
+    margin-left: 10px;
+    color: #FFF;
+    font-size: 18px;
+    padding: 12px;
+    border-radius: 100px;
+}
+
+.search-field:focus {
+    outline: none;
+}
+
+.search-icon {
+  font-size: 26px;
+  color:#dfdfdf;
+}
+
+.login-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.login-btn {
+    font-size: 15px;
+    background: #1f1f1f;
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 100px;
 }
