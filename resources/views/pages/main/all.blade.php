@@ -24,18 +24,20 @@
                 </div>
               </div>
               <div class="yt-stats">
-                <span class="yt-stat" data-toggle="tooltip" data-placement="top" title="دنبال کنندگان">
-                  <i class="fas fa-user yt-icon" aria-hidden="true"></i>
-                  @if ($v->subs >= 1000 && $v->subs < 1000000)
-                    {{number_format($v->subs/1000,1)}}K
-                  @elseif ($v->subs >= 1000000)
-                    {{number_format($v->subs/1000000,1)}}M
-                  @elseif ($v->subs >= 1000000000)
-                    {{number_format($v->subs/1000000000,1)}}B
-                  @else
-                    {{$v->subs}}
-                  @endif
-                </span>
+                @if ($v->subs != 0)
+                  <span class="yt-stat" data-toggle="tooltip" data-placement="top" title="دنبال کنندگان">
+                    <i class="fas fa-user yt-icon" aria-hidden="true"></i>
+                    @if ($v->subs >= 1000 && $v->subs < 1000000)
+                      {{number_format($v->subs/1000,1)}}K
+                    @elseif ($v->subs >= 1000000)
+                      {{number_format($v->subs/1000000,1)}}M
+                    @elseif ($v->subs >= 1000000000)
+                      {{number_format($v->subs/1000000000,1)}}B
+                    @else
+                      {{$v->subs}}
+                    @endif
+                  </span>
+                @endif
                 <span class="yt-stat" data-toggle="tooltip" data-placement="top" title="کل بازدید ها">
                   <i class="fas fa-eye yt-icon" aria-hidden="true"></i>
                   @if ($v->views >= 10000 && $v->views < 1000000)

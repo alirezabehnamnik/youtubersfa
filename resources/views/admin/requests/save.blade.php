@@ -49,7 +49,7 @@
                 <label for="subs" class="col-md-4 col-form-label text-md-right">{{ __('دنبال کنندگان:') }}</label>
 
                 <div class="col-md-6">
-                    <input id="subs" type="text" value="{{$data->statistics->subscriberCount}}" class="form-control @error('subs') is-invalid @enderror" name="subs" autocomplete="subs">
+                    <input id="subs" type="text" value="{{$data->statistics->hiddenSubscriberCount ? '0' : $data->statistics->subscriberCount}}" class="form-control @error('subs') is-invalid @enderror" name="subs" autocomplete="subs">
 
                     @error('subs')
                         <span class="invalid-feedback" role="alert">
