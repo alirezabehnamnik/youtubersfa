@@ -25,6 +25,10 @@ Route::get('/r/{url}', 'HomeController@redirect')->name('redirect');
 Route::get('/category/{id}','HomeController@showCategory')->name('categories');
 Route::get('/tags/{id}','HomeController@showTag')->name('tags');
 
+// User Activities
+Route::get('/{id}/activities','HomeController@showActivities')->name('activities');
+
+
 // Get Tags base on category
 Route::get('/cat/{id}','Admin\AdminController@getTags');
 
@@ -58,6 +62,7 @@ Route::group(['prefix' => 'admin'] , function() {
     Route::group(['prefix' => 'sync', 'middleware' => 'auth'] , function() {
         Route::get('/' , 'Admin\SyncController@sync')->name('admin_sync');
         Route::get('/s' , 'Admin\SyncController@syncStart')->name('admin_sync_start');
+        Route::get('/as' , 'Admin\SyncController@activitySync')->name('admin_activity_sync_start');
     });
     // Manage
     Route::group(['prefix' => 'manage', 'middleware' => 'auth'] , function() {

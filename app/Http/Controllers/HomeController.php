@@ -3,12 +3,15 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 use App\Models\Youtubers;
 use App\Models\Requests;
 use App\Models\Categories;
 use App\Models\Tags;
+use App\Models\Activities;
 use alchemyguy\YoutubeLaravelApi\ChannelService;
+use Youtube;
 
 class HomeController extends Controller
 {
@@ -22,16 +25,11 @@ class HomeController extends Controller
 
     }
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
     public function index()
     {
         $top = Youtubers::where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('enabled', 1)->orderBy('subs', 'DESC')->paginate(4);
+        $data = Youtubers::where('enabled', 1)->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
     }
 
@@ -67,7 +65,7 @@ class HomeController extends Controller
       } else {
         $top = Youtubers::where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(4);
+        $data = Youtubers::where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
       }
     }
@@ -88,7 +86,7 @@ class HomeController extends Controller
 
     public function showCategory($id)
     {
-      $data = Youtubers::where('category_id', $id)->paginate(8);
+      $data = Youtubers::where('category_id', $id)->paginate(6);
       $name = Categories::select('name')->where('id', $id)->first();
       return view('search.cat', ['data' => $data, 'name' => $name->name]);
     }
@@ -96,7 +94,13 @@ class HomeController extends Controller
     public function showTag($id)
     {
       $tag = Tags::where('id', $id)->first();
-      $data = Youtubers::where('category_id', $tag->category_id)->paginate(8);
+      $data = Youtubers::where('category_id', $tag->category_id)->paginate(6);
       return view('search.tag', ['data' => $data, 'name' => $tag->name]);
+    }
+
+    public function showActivities($id)
+    {
+      $data = Activities::where('youtuber_id', $id)->paginate(5);
+      return view('pages.activities.index', ['data' => $data]);
     }
 }

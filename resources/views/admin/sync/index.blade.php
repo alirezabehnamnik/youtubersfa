@@ -22,5 +22,7 @@
 
     <a href="{{route('admin_sync_start')}}" class="btn btn-md btn-success"> شروع همگامسازی </a>
 
+    <a href="{{route('admin_activity_sync_start')}}" class="btn btn-md btn-warning"> شروع همگامسازی آخرین فعالیت ها </a>
+
 </div>
 @endsection

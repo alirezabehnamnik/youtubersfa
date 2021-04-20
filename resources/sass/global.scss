@@ -19,51 +19,6 @@ a:hover {
     }
 }
 
-.box-dark {
-    background: #202020;
-    color: #FFF;
-    margin-top: 10px;
-    position: relative;
-    min-width: 0;
-    word-wrap: break-word;
-    background-clip: border-box;
-    border: 1px solid rgba(0, 0, 0, 0.125);
-    border-radius: 0.25rem;
-}
-.yt-image {
-  position: relative;
-}
-
-.yt-image img  {
-    border-top-right-radius: 0.25rem;
-    border-top-left-radius: 0.25rem;
-}
-
-.yt-text {
-  padding: 5px;
-}
-
-.yt-name {
-    font-size: 0.9rem;
-    text-align: center;
-    border-bottom: 1px solid rgba(0,0,0,0.3);
-    padding: 5px;
-    margin-bottom: 7px;
-}
-
-.yt-desc {
-  font-size: 0.7rem;
-  opacity: 0.4;
-}
-
-.yt-status {
-    position: absolute;
-    bottom: 0;
-    background: rgba(0,0,0,0.5);
-    width: 100%;
-    padding: 3px;
-}
-
 .jscroll-inner {
   display: flex;
   flex-wrap: wrap;
@@ -80,15 +35,6 @@ a:hover {
   font-size: 16px;
   color:#FFF;
 }
-
-.btn-custom {
-    width: 100%;
-    border-top-right-radius: 0px;
-    border-top-left-radius: 0;
-    padding: 10px 0px;
-}
-
-
 
 .top-bar {
     position: relative;

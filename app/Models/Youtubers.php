@@ -2,6 +2,7 @@
 
 namespace App\Models;
 use App\Models\Categories;
+use App\Models\Activities;
 use Illuminate\Database\Eloquent\Model;
 
 class Youtubers extends Model
@@ -20,5 +21,10 @@ class Youtubers extends Model
   public function Cat()
   {
       return $this->hasOne(Categories::class, 'id', 'category_id');
+  }
+
+  public function Activity()
+  {
+      return $this->hasOne(Activities::class, 'id', 'youtuber_id');
   }
 }

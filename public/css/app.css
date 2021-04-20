@@ -17116,52 +17116,6 @@ a:hover {
   color: #FFF;
 }
 
-.box-dark {
-  background: #202020;
-  color: #FFF;
-  margin-top: 10px;
-  position: relative;
-  min-width: 0;
-  word-wrap: break-word;
-  background-clip: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.125);
-  border-radius: 0.25rem;
-}
-
-.yt-image {
-  position: relative;
-}
-
-.yt-image img {
-  border-top-right-radius: 0.25rem;
-  border-top-left-radius: 0.25rem;
-}
-
-.yt-text {
-  padding: 5px;
-}
-
-.yt-name {
-  font-size: 0.9rem;
-  text-align: center;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
-  padding: 5px;
-  margin-bottom: 7px;
-}
-
-.yt-desc {
-  font-size: 0.7rem;
-  opacity: 0.4;
-}
-
-.yt-status {
-  position: absolute;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  width: 100%;
-  padding: 3px;
-}
-
 .jscroll-inner {
   display: flex;
   flex-wrap: wrap;
@@ -17177,13 +17131,6 @@ a:hover {
 .c-form {
   font-size: 16px;
   color: #FFF;
-}
-
-.btn-custom {
-  width: 100%;
-  border-top-right-radius: 0px;
-  border-top-left-radius: 0;
-  padding: 10px 0px;
 }
 
 .top-bar {
@@ -17441,5 +17388,139 @@ a:hover {
   .nav-tabs .nav-item > .nav-link {
     margin-bottom: 5px;
   }
+}
+
+.box-dark {
+  background: #202020;
+  color: #FFF;
+  margin-top: 25%;
+  position: relative;
+  min-width: 0;
+  word-wrap: break-word;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  min-height: 470px;
+  transition: all 0.5s ease-in-out;
+}
+
+.box-dark hr {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.box-dark:hover {
+  box-shadow: 0 14px 28px rgba(93, 0, 0, 0.25), 0 10px 10px rgba(93, 0, 0, 0.22);
+}
+
+.yt-image {
+  position: absolute;
+  top: -64px;
+  width: 128px;
+  right: 0;
+  left: 0;
+  margin: auto;
+  background: #181818;
+  padding: 10px;
+  border-radius: 100%;
+}
+
+.yt-image img {
+  border-radius: 100%;
+}
+
+.yt-text {
+  padding: 5px;
+  margin-top: 64px;
+}
+
+.yt-name {
+  font-size: 1.3rem;
+  text-align: center;
+  padding: 5px;
+  margin: 5px auto;
+  direction: ltr;
+}
+
+.yt-desc {
+  font-size: 0.8rem;
+  opacity: 0.4;
+  text-align: right;
+  min-height: 70px;
+}
+
+.yt-link {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+}
+
+.btn-custom {
+  border-radius: 100px;
+  padding: 10px 15px;
+  margin-left: 5px;
+}
+
+.yt-stats {
+  text-align: right;
+  margin-top: 20px;
+  padding: 0 5px;
+}
+
+.yt-stats .yt-stat {
+  background: #444444;
+  float: right;
+  padding-left: 10px;
+  border-radius: 100px;
+  margin-left: 5px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.yt-stats .yt-icon {
+  margin-left: 5px;
+  background: #5d5a5a;
+  padding: 10px;
+  border-radius: 100%;
+}
+
+.yt-stats a {
+  color: #dadada;
+}
+
+.yt-stats a:hover {
+  color: #dadada;
+}
+
+.yt-badge {
+  float: left;
+  top: -15px;
+  position: relative;
+  left: 5px;
+}
+
+.act-box {
+  min-height: 620px !important;
+}
+
+.act-image {
+  position: relative;
+}
+
+.act-image img {
+  border-top-right-radius: 1.25rem;
+  border-top-left-radius: 1.25rem;
+}
+
+.act-text {
+  margin-top: 0;
+}
+
+.act-name {
+  font-size: 1.1rem;
+  direction: rtl;
 }
 

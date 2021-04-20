@@ -10,7 +10,9 @@ use App\Models\Requests;
 use App\Models\Youtubers;
 use App\Models\Categories;
 use App\Models\Tags;
+use App\Models\Activities;
 use Intervention\Image\ImageManagerStatic as Image;
+use File;
 
 class RequestController extends Controller
 {
@@ -55,6 +57,31 @@ class RequestController extends Controller
       $filename = $request['url'];
       $i = Image::make($path)->save(public_path('images/avatar/' . $filename . '.jpg'));
       Requests::where('url', $request['url'])->delete();
+
+      $activities = Youtube::getActivitiesByChannelId($request['url']);
+      foreach ($activities as $k => $v) {
+        $video = Youtube::getVideoInfo($v->contentDetails->upload->videoId);
+        $act = Activities::create([
+            'youtuber_id' => $sql->id,
+            'publishedAt' => $v->snippet->publishedAt,
+            'title' => $v->snippet->title,
+            'description' => $v->snippet->description,
+            'videoId' => $v->contentDetails->upload->videoId,
+            'views' => $video->statistics->viewCount,
+            'likes' => $video->statistics->likeCount,
+            'dislikes' => $video->statistics->dislikeCount,
+            'comments' => $video->statistics->commentCount
+        ]);
+        if (!$act) {
+          return redirect()->back()->with('error', 'خطایی در ورود دیتا آخرین فعالیت ها رخ داده است!');
+        }
+        $path = public_path('images/activities/'. $request['url']);
+        if(!File::isDirectory($path)){
+            File::makeDirectory($path, 0777, true, true);
+        }
+        $i = Image::make($v->snippet->thumbnails->medium->url)->save(public_path('images/activities/'. $request['url'] .'/'. $k .'.jpg'));
+      }
+
       return redirect('/admin/requests');
     }
   }
