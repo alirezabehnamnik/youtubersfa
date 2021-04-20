@@ -73,7 +73,7 @@
           <div class="container-fluid" id="top-bar">
             <!-- Top bars -->
             <div class="top-bar">
-              @if (request()->path() == '/')
+              @if (request()->path() == '/' || request()->get('search'))
                 <div class="search-bar">
                   <form class="form-inline" method="GET" action="{{ route('search')}}">
                     <input class="search-field" name="search" type="text" placeholder="جستجو..." aria-label="جستجو"

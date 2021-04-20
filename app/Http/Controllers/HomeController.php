@@ -8,7 +8,7 @@ use App\Models\Youtubers;
 use App\Models\Requests;
 use App\Models\Categories;
 use App\Models\Tags;
-use  alchemyguy\YoutubeLaravelApi\ChannelService;
+use alchemyguy\YoutubeLaravelApi\ChannelService;
 
 class HomeController extends Controller
 {
