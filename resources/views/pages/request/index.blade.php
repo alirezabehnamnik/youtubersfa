@@ -23,50 +23,65 @@
       </div>
     </div>
     <br>
-    @endif
+  @endif
 
-    @if(session()->has('error'))
+  @if(session()->has('error'))
     <div class="col-md-12">
       <div class="alert alert-danger">
           <i class="fas fa-exclamation-circle" aria-hidden="true"></i> {{ session()->get('error') }}
       </div>
     </div>
     <br>
-    @endif
-
-  <form method="POST" action="{{ route('request_save')}}" enctype="multipart/form-data">
-    @csrf
-    <br>
-    <div class="form-group row c-form">
-        <label for="url">{{ __('آی دی کانال:') }}</label>
-        <div class="col-md-6">
-            <input id="url" type="text" class="form-control @error('url') is-invalid @enderror" name="url" autocomplete="url">
-            <small>
-              شما باید فقط آی دی کانال را در این قسمت وارد کنید.
-              <br>
-              مثال:
-              https://www.youtube.com/channel/<ga style="color:red;">UCK8sQmJBp8GCxrOtXWBpyEA</ga>
-              <br>
-              آی دی کانال شما , قسمت قرمز رنگ می باشد.
-            </small>
-
-            @error('url')
-                <span class="invalid-feedback" role="alert">
-                    <strong>{{ $message }}</strong>
-                </span>
-            @enderror
+  @endif
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="login">
+        <div class="login-header">
+          <i class="fas fa-plus login-icon" aria-hidden="true"></i>
+          <br>
+          <br>
+          <span class="login-text"> ثبت کانال </span>
+          <hr>
         </div>
-    </div>
+        <div class="login-body">
+          <form method="POST" action="{{ route('request_save')}}" enctype="multipart/form-data">
+            @csrf
+            <br>
+            <div class="form-group row c-form">
+                <label class="col-md-2 col-form-label text-md-right" for="url">{{ __('آی دی کانال:') }}</label>
+                <div class="col-md-6">
+                    <input id="url" type="text" class="form-control @error('url') is-invalid @enderror" name="url" autocomplete="url">
+                    <small>
+                      شما باید فقط آی دی کانال را در این قسمت وارد کنید.
+                      <br>
+                      مثال:
+                      https://www.youtube.com/channel/<ga style="color:red;">UCK8sQmJBp8GCxrOtXWBpyEA</ga>
+                      <br>
+                      آی دی کانال شما , قسمت قرمز رنگ می باشد.
+                    </small>
 
-    <hr>
-    <br>
-    <div class="form-group row mb-0">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="btn btn-md btn-success">
-                {{ __('ثبت') }}
-            </button>
+                    @error('url')
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                        </span>
+                    @enderror
+                </div>
+            </div>
+
+            <hr>
+            <br>
+            <div class="form-group row mb-0">
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-md btn-success">
+                        {{ __('ثبت') }}
+                    </button>
+                </div>
+            </div>
+          </form>
         </div>
+      </div>
     </div>
-  </form>
+  </div>
+
 </div>
 @endsection

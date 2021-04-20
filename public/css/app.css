@@ -17292,6 +17292,10 @@ a:hover {
   color: #1f1f1f;
 }
 
+.login-icon-cnt {
+  padding: 25px 28px;
+}
+
 .login-text {
   font-size: 17px;
 }
@@ -17522,5 +17526,9 @@ a:hover {
 .act-name {
   font-size: 1.1rem;
   direction: rtl;
+}
+
+.contact-box {
+  min-height: 230px;
 }
 

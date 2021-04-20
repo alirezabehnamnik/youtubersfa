@@ -12,23 +12,42 @@
 <div class="container" style="color:#FFF;font-size:16px;">
 
   <h3> تماس با مدیریت سایت </h3>
-  <hr>
   <div class="row">
-    <div class="col-md-2 col-sm-6 text-center">
-      تماس از طریق تلگرام
-      <br>
-      <br>
-      <a href="https://t.me/reysin_admin" target="_blank" style="font-size: 34px;color:#1d91c2;"> <i class="fab fa-telegram" aria-hidden="true"></i> </a>
-      <br>
-      <small> Reysin_Admin@ </small>
+    <div class="col-md-4 col-sm-6">
+        <div class="box-dark contact-box">
+          <div class="yt-image">
+            <i class="fab fa-telegram-plane login-icon login-icon-cnt" aria-hidden="true"></i>
+          </div>
+          <br>
+          <div class="yt-text">
+            <div class="yt-name">
+                @Reysin_Admin
+            </div>
+          </div>
+          <div class="yt-link text-center">
+            <a href="https://t.me/reysin_admin" target="_blank">
+              <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-comment" aria-hidden="true"></i> ارسال پیام </button>
+            </a>
+          </div>
+        </div>
     </div>
-    <div class="col-md-2 col-sm-6 text-center">
-      تماس از طریق دیسکورد
-      <br>
-      <br>
-      <a href="https://discord.com/users/201378229158674435" target="_blank" style="font-size: 34px;color:#6e85d3;"> <i class="fab fa-discord" aria-hidden="true"></i> </a>
-      <br>
-      <small> Kash#6667 </small>
+    <div class="col-md-4 col-sm-6">
+        <div class="box-dark contact-box">
+          <div class="yt-image">
+            <i class="fab fa-discord login-icon login-icon-cnt" aria-hidden="true"></i>
+          </div>
+          <br>
+          <div class="yt-text">
+            <div class="yt-name">
+                Kash#6667
+            </div>
+          </div>
+          <div class="yt-link text-center">
+            <a href="https://discord.com/users/201378229158674435" target="_blank">
+              <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-comment" aria-hidden="true"></i> ارسال پیام </button>
+            </a>
+          </div>
+        </div>
     </div>
   </div>
 
