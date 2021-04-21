@@ -22,7 +22,7 @@
               <div class="yt-stats">
                 <span class="yt-stat" data-toggle="tooltip" data-placement="top" title="بازدید ها">
                   <i class="far fa-eye yt-icon" aria-hidden="true"></i>
-                  @if ($v->views >= 10000 && $v->views < 1000000)
+                  @if ($v->views >= 1000 && $v->views < 1000000)
                     {{number_format($v->views/1000,1)}}K
                   @elseif ($v->views >= 1000000)
                     {{number_format($v->views/1000000,1)}}M

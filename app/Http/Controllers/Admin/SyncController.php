@@ -26,13 +26,17 @@ class SyncController extends Controller
 
   public function syncStart()
   {
+    $subs = 0;
     $data = Youtubers::get('url');
     foreach ($data as $v) {
       $data = Youtube::getChannelById($v->url);
+      if (!$data->statistics->hiddenSubscriberCount) {
+        $subs = $data->statistics->subscriberCount;
+      }
       $sql = Youtubers::where('url', $v->url)->update([
           'title' => $data->snippet->title,
           'avatar' => $data->snippet->thumbnails->medium->url,
-          'subs' => $data->statistics->subscriberCount,
+          'subs' => $subs,
           'views' => $data->statistics->viewCount,
           'desc' => $data->snippet->description
       ]);
@@ -72,6 +76,7 @@ class SyncController extends Controller
         if(!File::isDirectory($path)){
             File::makeDirectory($path, 0777, true, true);
         }
+        File::delete(public_path('images/activities/'. $v->url .'/'. $k .'.jpg'));
         $i = Image::make($d->snippet->thumbnails->medium->url)->save(public_path('images/activities/'. $v->url .'/'. $k .'.jpg'));
       }
     }
