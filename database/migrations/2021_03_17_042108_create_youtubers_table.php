@@ -27,6 +27,7 @@ class CreateYoutubersTable extends Migration
             $table->foreign('category_id')->references('id')->on('categories');
             $table->unsignedSmallInteger('is_top')->default(0);
             $table->unsignedSmallInteger('is_vip')->default(0);
+            $table->string('region');
             $table->unsignedSmallInteger('enabled')->default(1);
             $table->timestamps();
         });

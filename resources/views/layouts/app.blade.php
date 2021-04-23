@@ -58,6 +58,15 @@
             </li>
           </a>
 
+          <a href="{{route('en_home')}}">
+            <li class="side-item {{ Request::is('en') ? 'active' : '' }}">
+              <div class="side-icon">
+                <i class="fab fa-youtube"></i>
+              </div>
+               یوتوبر های خارجی
+            </li>
+          </a>
+
         </div>
         <div class="footer">
           <div class="cpr">

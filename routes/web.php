@@ -16,17 +16,22 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
-Route::get('/', 'HomeController@index')->name('home');
-Route::get('/contactus', 'HomeController@contactus')->name('contact');
-Route::get('/request', 'HomeController@request')->name('request');
-Route::post('/request', 'HomeController@requestSave')->name('request_save');
-Route::get('/s/', 'HomeController@search')->name('search');
-Route::get('/r/{url}', 'HomeController@redirect')->name('redirect');
-Route::get('/category/{id}','HomeController@showCategory')->name('categories');
-Route::get('/tags/{id}','HomeController@showTag')->name('tags');
-
+// Farsi Routes
+Route::get('/', 'Main\FarsiController@index')->name('home');
+Route::get('/s/', 'Main\FarsiController@search')->name('search');
+Route::get('/r/{url}', 'Main\FarsiController@redirect')->name('redirect');
+Route::get('/category/{id}','Main\FarsiController@showCategory')->name('categories');
+Route::get('/tags/{id}','Main\FarsiController@showTag')->name('tags');
+  // Tabs
+  Route::get('/contactus', 'Main\FarsiController@contactus')->name('contact');
+  Route::get('/request', 'Main\FarsiController@request')->name('request');
+  Route::post('/request', 'Main\FarsiController@requestSave')->name('request_save');
 // User Activities
-Route::get('/{id}/activities','HomeController@showActivities')->name('activities');
+Route::get('/{id}/activities','Main\FarsiController@showActivities')->name('activities');
+
+// English Routes
+Route::get('/en', 'Main\EnglishController@index')->name('en_home');
+Route::get('/en/s/', 'Main\EnglishController@search')->name('en_search');
 
 
 // Get Tags base on category

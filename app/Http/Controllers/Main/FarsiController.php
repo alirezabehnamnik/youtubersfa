@@ -1,7 +1,7 @@
 <?php
 
-namespace App\Http\Controllers;
-
+namespace App\Http\Controllers\Main;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -13,7 +13,7 @@ use App\Models\Activities;
 use alchemyguy\YoutubeLaravelApi\ChannelService;
 use Youtube;
 
-class HomeController extends Controller
+class FarsiController extends Controller
 {
     /**
      * Create a new controller instance.
@@ -27,9 +27,9 @@ class HomeController extends Controller
 
     public function index()
     {
-        $top = Youtubers::where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
-        $vip = Youtubers::where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('enabled', 1)->paginate(6);
+        $top = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
+        $vip = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
+        $data = Youtubers::where('region', 'fa')->where('enabled', 1)->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
     }
 
@@ -63,9 +63,9 @@ class HomeController extends Controller
       if (empty($request->all())) {
         return index();
       } else {
-        $top = Youtubers::where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
-        $vip = Youtubers::where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(6);
+        $top = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
+        $vip = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
+        $data = Youtubers::where('region', 'fa')->where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
       }
     }
