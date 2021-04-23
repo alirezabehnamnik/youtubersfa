@@ -24,39 +24,96 @@
 </head>
 <body>
     <div id="app">
-        <nav class="navbar navbar-expand-md navbar-dark bg-dark shadow-sm nv-dark">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
-                     {{ config('app.name', 'Laravel') }} <img src="/images/ytfa.png" width="32" alt="">
-                </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+      @if (Auth::guard('admins')->user())
+        <div class="sidebar">
+          <div class="sidebar-logo">
+             YoutuberFa <img src="/images/ytfa.png" width="32" alt="">
+          </div>
+          <hr>
+          <div class="sidebar-tabs">
 
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav ml-auto">
-                      <li class="nav-item active">
-                        <a class="nav-link" href="{{route('admin_requests')}}"> درخواست ها </a>
-                      </li>
-                      <li class="nav-item active">
-                        <a class="nav-link" href="{{route('admin_yt')}}"> لیست </a>
-                      </li>
-                      <li class="nav-item active">
-                        <a class="nav-link" href="{{route('admin_sync')}}"> همگامسازی </a>
-                      </li>
-                      <li class="nav-item active">
-                        <a class="nav-link" href="{{route('admin_manage')}}"> مدیریت </a>
-                      </li>
-                    </ul>
-
+            <a href="{{route('home')}}" target="_blank">
+              <li class="side-item">
+                <div class="side-icon">
+                  <i class="fas fa-desktop"></i>
                 </div>
-            </div>
-        </nav>
+                 صفحه اصلی سایت
+              </li>
+            </a>
 
-        <main class="py-4">
-            @yield('content')
-        </main>
+            <a href="{{route('admin_manage')}}">
+              <li class="side-item {{Request::is('admin/manage') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-cog"></i>
+                </div>
+                 مدیریت
+              </li>
+            </a>
+
+            <a href="{{route('admin_yt')}}">
+              <li class="side-item {{ Request::is('admin/youtubers') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-list"></i>
+                </div>
+                 لیست کانال ها
+               </li>
+            </a>
+
+            <a href="{{route('admin_requests')}}">
+              <li class="side-item {{ Request::is('admin/requests') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                 درخواست ها
+              </li>
+            </a>
+
+            <a href="{{route('admin_sync')}}">
+              <li class="side-item {{ Request::is('admin/sync') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-sync-alt"></i>
+                </div>
+                 همگامسازی
+              </li>
+            </a>
+
+          </div>
+          <div class="footer">
+            <div class="cpr">
+              تمامی حقوق برای تیم
+                <a href="#"> ReySin </a>
+              محفوظ می باشد.
+            </div>
+          </div>
+        </div>
+      @endif
+
+      <main class="py-4"
+      @if (Auth::guard('admins')->user())
+      style="margin-right: 15%;"
+      @endif
+      >
+
+        <div class="container-fluid" id="top-bar">
+          <!-- Top bars -->
+          <div class="top-bar">
+            <div class="login-bar">
+              @if (Auth::guard('admins')->user())
+              <span class="login-btn ml-2"> {{Auth::guard('admins')->user()->name}}, خوش آمدید. </span>
+              <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
+                <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
+              </a>
+              <form id="logout-form" action="{{ route('admin_logout') }}" method="POST" style="display: none;">
+                  @csrf
+              </form>
+              @endif
+            </div>
+          </div>
+          <hr>
+        </div>
+
+        @yield('content')
+      </main>
 
     </div>
 </body>

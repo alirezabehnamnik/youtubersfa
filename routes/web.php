@@ -41,22 +41,28 @@ Route::get('/cat/{id}','Admin\AdminController@getTags');
 
 // Admin Route
 Route::group(['prefix' => 'admin'] , function() {
-    Route::get('/', function () {
-      if (Auth::user()) {
-        return redirect('admin/youtubers');
-      } else {
-        return redirect('login');
-      }
-    });
+  Route::get('/', function () {
+    if (Auth::guard('admins')->user()) {
+      return redirect('admin/manage');
+    } else {
+      return redirect('admin/login');
+    }
+  });
+
+    // Common Routes
+    Route::get('/login' , 'Admin\LoginController@showLogin')->name('admin_show_login');
+    Route::post('/login' , 'Admin\LoginController@login')->name('admin_login');
+    Route::post('/logout' , 'Admin\LoginController@logout')->name('admin_logout');
+
     // Requests
-    Route::group(['prefix' => 'requests', 'middleware' => 'auth'] , function() {
+    Route::group(['prefix' => 'requests', 'middleware' => 'admin'] , function() {
         Route::get('/' , 'Admin\RequestController@requests')->name('admin_requests');
         Route::get('/a/{url}' , 'Admin\RequestController@approveRequest')->name('admin_approve_request');
         Route::post('/a/save' , 'Admin\RequestController@approveRequestSave')->name('admin_approve_request_save');
         Route::get('/r/{url}' , 'Admin\RequestController@rejectRequest')->name('admin_reject_request');
     });
     // Youtubers
-    Route::group(['prefix' => 'youtubers', 'middleware' => 'auth'] , function() {
+    Route::group(['prefix' => 'youtubers', 'middleware' => 'admin'] , function() {
         Route::get('/' , 'Admin\YoutubersController@youtubers')->name('admin_yt');
         Route::get('/t/{id}' , 'Admin\YoutubersController@youtubersTop')->name('admin_yt_top');
         Route::get('/ut/{id}' , 'Admin\YoutubersController@youtubersUnTop')->name('admin_yt_utop');
@@ -67,21 +73,21 @@ Route::group(['prefix' => 'admin'] , function() {
         Route::get('/activities/{id}' , 'Admin\YoutubersController@showCounts')->name('admin_yt_counts');
     });
     // Synchronize
-    Route::group(['prefix' => 'sync', 'middleware' => 'auth'] , function() {
+    Route::group(['prefix' => 'sync', 'middleware' => 'admin'] , function() {
         Route::get('/' , 'Admin\SyncController@sync')->name('admin_sync');
         Route::get('/s' , 'Admin\SyncController@syncStart')->name('admin_sync_start');
         Route::get('/as' , 'Admin\SyncController@activitySync')->name('admin_activity_sync_start');
     });
     // Manage
-    Route::group(['prefix' => 'manage', 'middleware' => 'auth'] , function() {
+    Route::group(['prefix' => 'manage', 'middleware' => 'admin'] , function() {
         Route::get('/' , 'Admin\AdminController@showManage')->name('admin_manage');
-        Route::group(['prefix' => 'cats', 'middleware' => 'auth'] , function() {
+        Route::group(['prefix' => 'cats', 'middleware' => 'admin'] , function() {
             Route::get('/' , 'Admin\AdminController@showCats')->name('admin_cats');
             Route::get('/d/{id}/{status}' , 'Admin\AdminController@toggleCat')->name('admin_tcat');
             Route::get('/e/{id}' , 'Admin\AdminController@editCat')->name('admin_ecat');
             Route::post('/e/save' , 'Admin\AdminController@saveEditCat')->name('admin_save_ecat');
         });
-        Route::group(['prefix' => 'tags', 'middleware' => 'auth'] , function() {
+        Route::group(['prefix' => 'tags', 'middleware' => 'admin'] , function() {
             Route::get('/' , 'Admin\AdminController@showTags')->name('admin_tags');
             Route::get('/d/{id}/{status}' , 'Admin\AdminController@toggleTag')->name('admin_ttag');
             Route::get('/e/{id}' , 'Admin\AdminController@editTag')->name('admin_etag');
