@@ -86,7 +86,7 @@ class FarsiController extends Controller
 
     public function showCategory($id)
     {
-      $data = Youtubers::where('category_id', $id)->paginate(6);
+      $data = Youtubers::where('region', 'fa')->where('category_id', $id)->paginate(6);
       $name = Categories::select('name')->where('id', $id)->first();
       return view('search.cat', ['data' => $data, 'name' => $name->name]);
     }
@@ -94,7 +94,7 @@ class FarsiController extends Controller
     public function showTag($id)
     {
       $tag = Tags::where('id', $id)->first();
-      $data = Youtubers::where('category_id', $tag->category_id)->paginate(6);
+      $data = Youtubers::where('region', 'fa')->where('category_id', $tag->category_id)->paginate(6);
       return view('search.tag', ['data' => $data, 'name' => $tag->name]);
     }
 

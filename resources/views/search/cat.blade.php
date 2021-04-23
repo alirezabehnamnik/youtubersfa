@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('pageTitle', 'دسته بندی ها')
+
 @section('content')
 <div class="container">
     <div class="row scrolling-pagination">

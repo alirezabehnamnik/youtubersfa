@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('pageTitle', 'تگ ها')
+
 @section('content')
 <div class="container">
   <div class="col-md-12" style="color:#FFF;"> <h3> <i class="fas fa-star" aria-hidden="true"></i> کانال هایی که دارای تگ #{{$name}} هستند </h3> </div>

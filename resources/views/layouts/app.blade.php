@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title> @yield('pageTitle') - {{ config('app.name', 'Laravel') }} </title>
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -82,9 +82,13 @@
           <div class="container-fluid" id="top-bar">
             <!-- Top bars -->
             <div class="top-bar">
-              @if (request()->path() == '/' || request()->get('search'))
+              @if (request()->path() == '/' || request()->get('search') || request()->path() == 'en')
                 <div class="search-bar">
-                  <form class="form-inline" method="GET" action="{{ route('search')}}">
+                  @if (request()->path() == 'en')
+                    <form class="form-inline" method="GET" action="{{ route('en_search')}}">
+                  @else
+                    <form class="form-inline" method="GET" action="{{ route('search')}}">
+                  @endif
                     <input class="search-field" name="search" type="text" placeholder="جستجو..." aria-label="جستجو"
                     @if (request()->get('search'))
                     @php
@@ -95,7 +99,13 @@
                     />
                     @if (request()->get('search'))
                       <div class="remove-search">
-                        <a href="{{route('home')}}"> <i class="fas fa-times" aria-hidden="true"></i> </a>
+                        @if (request()->path() == 'en/s')
+                          <a href="{{route('en_home')}}">
+                        @else
+                          <a href="{{route('home')}}">
+                        @endif
+                          <i class="fas fa-times" aria-hidden="true"></i>
+                        </a>
                       </div>
                     @endif
                   </form>

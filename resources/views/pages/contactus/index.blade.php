@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('pageTitle', 'تماس با ما')
+
 @section('assets')
     <style media="screen">
       .footer {

@@ -32,6 +32,8 @@ Route::get('/{id}/activities','Main\FarsiController@showActivities')->name('acti
 // English Routes
 Route::get('/en', 'Main\EnglishController@index')->name('en_home');
 Route::get('/en/s/', 'Main\EnglishController@search')->name('en_search');
+Route::get('/en/category/{id}','Main\EnglishController@showCategory')->name('en_categories');
+Route::get('/en/tags/{id}','Main\EnglishController@showTag')->name('en_tags');
 
 
 // Get Tags base on category
