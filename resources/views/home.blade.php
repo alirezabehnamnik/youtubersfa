@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @if (request()->path() == 'en' || request()->path() == 'en/s')
-  @section('pageTitle', 'یوتوبر های خارجی')
+  @section('pageTitle', 'کانال های خارجی')
 @else
   @section('pageTitle', 'صفحه اصلی')
 @endif

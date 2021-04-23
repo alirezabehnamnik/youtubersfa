@@ -63,7 +63,7 @@
               <div class="side-icon">
                 <i class="fab fa-youtube"></i>
               </div>
-               یوتوبر های خارجی
+               کانال های خارجی
             </li>
           </a>
 

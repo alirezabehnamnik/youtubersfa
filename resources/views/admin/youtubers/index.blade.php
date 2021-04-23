@@ -15,12 +15,12 @@
       <ul class="nav nav-tabs justify-content-center" role="tablist">
         <li class="nav-item">
           <a class="nav-link active" data-toggle="tab" href="#fa" role="tab">
-             یوتوبر های ایرانی
+             کانال های ایرانی
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" data-toggle="tab" href="#en" role="tab">
-            یوتوبر های خارجی
+            کانال های خارجی
           </a>
         </li>
       </ul>
