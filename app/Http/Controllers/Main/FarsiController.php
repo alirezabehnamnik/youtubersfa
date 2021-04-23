@@ -39,7 +39,9 @@ class FarsiController extends Controller
 
     public function request()
     {
-      return view('pages.request.index');
+      $categories = Categories::get();
+      $tags = Tags::get();
+      return view('pages.request.index', ['categories' => $categories, 'tags' => $tags]);
     }
 
     public function contactus()
@@ -49,6 +51,9 @@ class FarsiController extends Controller
 
     public function requestSave(Request $request)
     {
+      if ($request['tags']) {
+        $tags = json_encode($request->tags);
+      }
       $sql = Youtubers::where('url', $request["url"])->first();
       $sqll = Requests::where('url', $request["url"])->first();
       if ($sql || $sqll) {
@@ -56,7 +61,9 @@ class FarsiController extends Controller
       } else {
         unset($request['_token']);
         $sql = Requests::create([
-            'url' => $request['url']
+            'url' => $request['url'],
+            'category_id' => $request['category_id'],
+            'tags' => $tags
         ]);
         return redirect()->back()->with('message', 'کانال با موفقیت ثبت شد.');
       }

@@ -5,14 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
+use Intervention\Image\ImageManagerStatic as Image;
+use File;
+
 use Youtube;
 use App\Models\Requests;
 use App\Models\Youtubers;
 use App\Models\Categories;
 use App\Models\Tags;
 use App\Models\Activities;
-use Intervention\Image\ImageManagerStatic as Image;
-use File;
 
 class RequestController extends Controller
 {
@@ -27,7 +28,8 @@ class RequestController extends Controller
     $data = Youtube::getChannelById($url);
     $categories = Categories::get();
     $tags = Tags::get();
-    return view('admin/requests/save', ['data' => $data, 'categories' => $categories, 'tags' => $tags]);
+    $fetch = Requests::where('url', $url)->first();
+    return view('admin/requests/save', ['data' => $data, 'categories' => $categories, 'tags' => $tags, 'fetch' => $fetch]);
   }
 
   public function approveRequestSave(Request $request)
@@ -49,6 +51,7 @@ class RequestController extends Controller
         'category_id' => $request['category_id'],
         'tags' => json_encode($request['tags']),
         'url' => $request['url'],
+        'region' => $request['region'],
         'is_top' => $request['is_top'],
         'is_vip' => $request['is_vip']
     ]);

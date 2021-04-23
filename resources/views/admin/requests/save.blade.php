@@ -108,8 +108,8 @@
 
                   <select class="form-control @error('category_id') is-invalid @enderror" id="category_id" name="category_id">
                     <option>---  انتخاب کنید ---</option>
-                    @foreach ($categories as $v)
-                    <option value="{{$v->id}}">{{$v->name}}</option>
+                    @foreach ($categories as $c)
+                    <option value="{{$c->id}}">{{$c->name}}</option>
                     @endforeach
                   </select>
 
@@ -120,6 +120,28 @@
                     @enderror
                 </div>
             </div>
+            @if ($fetch->category_id)
+              <div class="row">
+                <div class="col-md-4">
+                  <span> دسته بندی پیشنهادی </span>
+                </div>
+                <div class="col-md-7">
+                  <span> {{$fetch->cat->name}} </span>
+                </div>
+              </div>
+            @endif
+            @if ($fetch->tags)
+              <div class="row">
+                <div class="col-md-4">
+                  <span> تگ های پیشنهادی </span>
+                </div>
+                <div class="col-md-7">
+                  @foreach ($fetch->tag as $f)
+                    {{$f->name}},
+                  @endforeach
+                </div>
+              </div>
+            @endif
 
             <div class="form-group row">
                 <label for="tags" class="col-md-4 col-form-label text-md-right">{{ __('تگ ها:') }} </label>
@@ -134,6 +156,21 @@
                             <strong>{{ $message }}</strong>
                         </span>
                     @enderror
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label for="region" class="col-md-4 col-form-label text-md-right">{{ __('ریجن:') }} </label>
+                <div class="col-md-7">
+                  <select class="form-control @error('region') is-invalid @enderror" name="region">
+                    <option value="fa"> Fa </option>
+                    <option value="en"> En </option>
+                  </select>
+                  @error('tags')
+                      <span class="invalid-feedback" role="alert">
+                          <strong>{{ $message }}</strong>
+                      </span>
+                  @enderror
                 </div>
             </div>
 
