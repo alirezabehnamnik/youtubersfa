@@ -4,9 +4,24 @@
 
 @section('content')
 <div class="container">
+  @if ($updating == 1)
+  <div class="row">
+    <div class="col-12">
+      <div class="showbox text-center">
+        <div class="loader">
+          <svg class="circular" viewBox="25 25 50 50">
+            <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10"/>
+          </svg>
+        </div>
+        <div class="up-text">
+          <span>اطلاعات درحال بروزرسانی با یوتوب هستند لطفا چند دقیقه دیگر مجددا امتحان کنید.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  @else
     <div class="row scrolling-pagination">
         @foreach ($data as $k => $v)
-
         <div class="col-md-4 col-sm-6">
             <div class="box-dark act-box">
               <div class="act-image">
@@ -73,5 +88,6 @@
         @endforeach
       {{ $data->links() }}
     </div>
+  @endif
 </div>
 @endsection

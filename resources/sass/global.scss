@@ -103,3 +103,13 @@ a:hover {
     padding: 10px 20px;
     border-radius: 100px;
 }
+
+.up-text {
+    color: #dfdfdf;
+    margin-top: 50px;
+    & span {
+      background: #1f1f1f;
+      padding: 10px;
+      border-radius: 100px;
+    }
+}

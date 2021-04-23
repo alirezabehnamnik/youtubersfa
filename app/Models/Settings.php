@@ -11,4 +11,6 @@ class Settings extends Model
     protected $fillable = [
       'updating'
     ];
+
+    public $timestamps = false;
 }

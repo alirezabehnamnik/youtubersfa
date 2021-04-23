@@ -5,15 +5,17 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use alchemyguy\YoutubeLaravelApi\ChannelService;
+use Youtube;
+use Carbon\Carbon;
+
 use App\Models\Youtubers;
 use App\Models\Requests;
 use App\Models\Categories;
 use App\Models\Tags;
 use App\Models\Activities;
 use App\Models\Clicks;
-use alchemyguy\YoutubeLaravelApi\ChannelService;
-use Youtube;
-use Carbon\Carbon;
+use App\Models\Settings;
 
 class FarsiController extends Controller
 {
@@ -115,7 +117,8 @@ class FarsiController extends Controller
 
     public function showActivities($id)
     {
-      $data = Activities::where('youtuber_id', $id)->paginate(5);
-      return view('pages.activities.index', ['data' => $data]);
+        $update = Settings::first('updating');
+        $data = Activities::where('youtuber_id', $id)->paginate(5);
+        return view('pages.activities.index', ['data' => $data, 'updating' => $update->updating]);
     }
 }

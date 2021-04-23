@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use Youtube;
-use App\Models\Youtubers;
-use App\Models\Activities;
 use Intervention\Image\ImageManagerStatic as Image;
 use File;
+
+use App\Models\Youtubers;
+use App\Models\Activities;
+use App\Models\Settings;
 
 class SyncController extends Controller
 {
@@ -52,6 +54,9 @@ class SyncController extends Controller
 
   public function activitySync()
   {
+    $updating = Settings::first()->update([
+      'updating' => 1,
+    ]);
     $data = Youtubers::select('id','url')->get();
     $turncate = Activities::truncate();
     foreach ($data as $v) {
@@ -80,6 +85,9 @@ class SyncController extends Controller
         $i = Image::make($d->snippet->thumbnails->medium->url)->save(public_path('images/activities/'. $v->url .'/'. $k .'.jpg'));
       }
     }
+    $updating = Settings::first()->update([
+      'updating' => 0,
+    ]);
     return redirect()->back()->with('message', 'همگامسازی فعالیت ها با موفقیت انجام شد.');
   }
 }
