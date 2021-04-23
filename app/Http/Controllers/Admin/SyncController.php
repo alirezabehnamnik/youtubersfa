@@ -53,8 +53,8 @@ class SyncController extends Controller
   public function activitySync()
   {
     $data = Youtubers::select('id','url')->get();
+    $turncate = Activities::truncate();
     foreach ($data as $v) {
-      $delete = Activities::where('youtuber_id', $v->id)->delete();
       $vid = Youtube::getActivitiesByChannelId($v->url);
       foreach ($vid as $k => $d) {
         $video = Youtube::getVideoInfo($d->contentDetails->upload->videoId);
