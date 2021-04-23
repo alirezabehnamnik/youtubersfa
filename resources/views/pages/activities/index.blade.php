@@ -64,7 +64,7 @@
                 </span>
               </div>
               <div class="yt-link text-center">
-                <a href="https://www.youtube.com/watch?v={{$v->videoId}}" target="_blank">
+                <a href="{{route('redirect', ['id' => $v->id, 'type' => 'video'])}}" target="_blank">
                   <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-play" aria-hidden="true"></i> مشاهده ویدئو </button>
                 </a>
               </div>

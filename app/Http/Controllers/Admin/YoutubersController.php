@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use App\Models\Youtubers;
+use App\Models\Clicks;
 
 class YoutubersController extends Controller
 {
   public function youtubers()
   {
-    $data = Youtubers::get();
-    return view('admin/youtubers/index', ['data' => $data]);
+    $fa = Youtubers::where('region', 'fa')->get();
+    $en = Youtubers::where('region', 'en')->get();
+    return view('admin/youtubers/index', ['fa' => $fa, 'en' => $en]);
   }
 
   public function youtubersTop($id)
@@ -61,5 +63,13 @@ class YoutubersController extends Controller
         'enabled' => 1,
     ]);
     return redirect()->back();
+  }
+
+  public function showCounts($id)
+  {
+    $channel = Clicks::where('type', 'channel')->where('youtuber_id', $id)->get();
+    $activities = Clicks::where('type', 'activities')->where('youtuber_id', $id)->get();
+    $video = Clicks::where('type', 'video')->where('youtuber_id', $id)->get();
+    return view('admin.youtubers.activities', ['channel' => $channel, 'activities' => $activities, 'video' => $video]);
   }
 }

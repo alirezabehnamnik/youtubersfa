@@ -19,7 +19,7 @@ Auth::routes();
 // Farsi Routes
 Route::get('/', 'Main\FarsiController@index')->name('home');
 Route::get('/s/', 'Main\FarsiController@search')->name('search');
-Route::get('/r/{url}', 'Main\FarsiController@redirect')->name('redirect');
+Route::get('/r/{id}-{type}', 'Main\FarsiController@redirect')->name('redirect');
 Route::get('/category/{id}','Main\FarsiController@showCategory')->name('categories');
 Route::get('/tags/{id}','Main\FarsiController@showTag')->name('tags');
   // Tabs
@@ -64,6 +64,7 @@ Route::group(['prefix' => 'admin'] , function() {
         Route::get('/uv/{id}' , 'Admin\YoutubersController@youtubersUnVip')->name('admin_yt_uvip');
         Route::get('/r/{id}' , 'Admin\YoutubersController@youtubersDelete')->name('admin_yt_delete');
         Route::get('/a/{id}' , 'Admin\YoutubersController@youtubersActive')->name('admin_yt_active');
+        Route::get('/activities/{id}' , 'Admin\YoutubersController@showCounts')->name('admin_yt_counts');
     });
     // Synchronize
     Route::group(['prefix' => 'sync', 'middleware' => 'auth'] , function() {

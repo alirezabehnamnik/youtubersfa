@@ -10,8 +10,10 @@ use App\Models\Requests;
 use App\Models\Categories;
 use App\Models\Tags;
 use App\Models\Activities;
+use App\Models\Clicks;
 use alchemyguy\YoutubeLaravelApi\ChannelService;
 use Youtube;
+use Carbon\Carbon;
 
 class FarsiController extends Controller
 {
@@ -70,18 +72,31 @@ class FarsiController extends Controller
       }
     }
 
-    public function redirect($url)
+    public function redirect($id, $type)
     {
-      $data = Youtubers::where('url', $url)->first('clicks');
-      $cnt = $data->clicks;
-      $cnt++;
-      $sql = Youtubers::where('url', $url)->update([
-          'clicks' => $cnt,
-      ]);
-      if (!$sql) {
-        abort(500);
+      $ip = request()->ip();
+      if ($type == 'channel') {
+        $channel = Youtubers::where('id', $id)->first('url');
       }
-      return redirect('https://youtube.com/channel/'.$url);
+      if ($type == 'video') {
+        $video = Activities::select('youtuber_id','videoId')->where('id', $id)->first();
+        $id = $video->youtuber_id;
+      }
+      $check = Clicks::where('youtuber_id', $id)->where('ip', $ip)->where('type', $type)->orderBy('created_at', 'desc')->first();
+      if (!$check || $check->created_at->diffInSeconds(Carbon::now()) > 600) {
+        $sql = Clicks::create([
+            'type' => $type,
+            'youtuber_id' => $id,
+            'ip' => $ip
+        ]);
+      }
+      if ($type == 'channel') {
+        return redirect('https://youtube.com/channel/'.$channel->url);
+      } elseif ($type == 'activities') {
+        return redirect()->route('activities', ['id' => $id]);
+      } elseif ($type == 'video') {
+        return redirect('https://www.youtube.com/watch?v='.$video->videoId);
+      }
     }
 
     public function showCategory($id)

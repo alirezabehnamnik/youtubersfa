@@ -21,7 +21,6 @@ class CreateYoutubersTable extends Migration
             $table->Integer('views')->nullable();
             $table->longText('desc');
             $table->string('url');
-            $table->Integer('clicks')->default(0);
             $table->string('tags');
             $table->unsignedBigInteger('category_id');
             $table->foreign('category_id')->references('id')->on('categories');

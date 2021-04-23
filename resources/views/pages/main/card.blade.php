@@ -75,10 +75,10 @@
         @endforeach
       </div>
       <div class="yt-link text-center">
-        <a href="{{route('redirect', ['url' => $v->url])}}" target="_blank">
+        <a href="{{route('redirect', ['id' => $v->id, 'type' => 'channel'])}}" target="_blank">
           <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-eye" aria-hidden="true"></i> مشاهده کانال </button>
         </a>
-        <a href="{{route('activities', ['id' => $v->id])}}">
+        <a href="{{route('redirect', ['id' => $v->id, 'type' => 'activities'])}}">
           <button type="button" class="btn btn-md btn-warning btn-custom"> <i class="fas fa-list" aria-hidden="true"></i> آخرین ویدئو ها </button>
         </a>
       </div>
