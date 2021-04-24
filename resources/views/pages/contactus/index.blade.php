@@ -2,14 +2,6 @@
 
 @section('pageTitle', 'تماس با ما')
 
-@section('assets')
-    <style media="screen">
-      .footer {
-        display: none;
-      }
-    </style>
-@endsection
-
 @section('content')
 <div class="container" style="color:#FFF;font-size:16px;">
 
