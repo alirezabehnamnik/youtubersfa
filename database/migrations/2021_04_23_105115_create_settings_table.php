@@ -16,6 +16,7 @@ class CreateSettingsTable extends Migration
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
             $table->Integer('updating')->default(0);
+            $table->string('version');
         });
     }
 

@@ -68,7 +68,13 @@
           </a>
 
         </div>
+
         <div class="footer">
+
+          <div class="patch-note">
+            {{$data->version}}
+          </div>
+
           <div class="cpr">
             تمامی حقوق برای تیم
               <a href="#"> ReySin </a>
