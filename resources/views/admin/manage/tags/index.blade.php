@@ -18,6 +18,10 @@
     </div>
     <br>
   @endif
+    <a href="{{route('admin_atag')}}" class="btn btn-md btn-success">
+        افزودن
+    </a>
+    <hr>
     <table class="table table-hover table-bordered table-dark">
       <thead>
         <tr>

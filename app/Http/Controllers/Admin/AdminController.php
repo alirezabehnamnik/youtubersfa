@@ -53,6 +53,24 @@ class AdminController extends Controller
       }
     }
 
+    public function addCat()
+    {
+      return view('admin.manage.cats.add');
+    }
+
+    public function saveAddCat(Request $request)
+    {
+      unset($request['_token']);
+      $sql = Categories::create([
+          'name' => $request['name'],
+      ]);
+      if ($sql) {
+        return redirect()->back()->with('message', 'دسته بندی با موفقیت افزوده شد.');
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
+      }
+    }
+
     public function editCat($id)
     {
       $data = Categories::where('id', $id)->first();
@@ -114,6 +132,26 @@ class AdminController extends Controller
       ]);
       if ($sql) {
         return redirect()->back()->with('message', 'بروزرسانی انجام شد');
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
+      }
+    }
+
+    public function addTag()
+    {
+      $categories = Categories::get();
+      return view('admin.manage.tags.add', ['categories' => $categories]);
+    }
+
+    public function saveAddTag(Request $request)
+    {
+      unset($request['_token']);
+      $sql = Tags::create([
+          'name' => $request['title'],
+          'category_id' => $request['category_id'],
+      ]);
+      if ($sql) {
+        return redirect()->back()->with('message', 'دسته بندی با موفقیت افزوده شد.');
       } else {
         return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }

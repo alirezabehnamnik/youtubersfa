@@ -86,12 +86,16 @@ Route::group(['prefix' => 'admin'] , function() {
             Route::get('/d/{id}/{status}' , 'Admin\AdminController@toggleCat')->name('admin_tcat');
             Route::get('/e/{id}' , 'Admin\AdminController@editCat')->name('admin_ecat');
             Route::post('/e/save' , 'Admin\AdminController@saveEditCat')->name('admin_save_ecat');
+            Route::get('/add' , 'Admin\AdminController@addCat')->name('admin_acat');
+            Route::post('/a/save' , 'Admin\AdminController@saveAddCat')->name('admin_save_acat');
         });
         Route::group(['prefix' => 'tags', 'middleware' => 'admin'] , function() {
             Route::get('/' , 'Admin\AdminController@showTags')->name('admin_tags');
             Route::get('/d/{id}/{status}' , 'Admin\AdminController@toggleTag')->name('admin_ttag');
             Route::get('/e/{id}' , 'Admin\AdminController@editTag')->name('admin_etag');
             Route::post('/e/save' , 'Admin\AdminController@saveEditTag')->name('admin_save_etag');
+            Route::get('/add' , 'Admin\AdminController@addTag')->name('admin_atag');
+            Route::post('/a/save' , 'Admin\AdminController@saveAddTag')->name('admin_save_atag');
         });
     });
 });
