@@ -6,7 +6,7 @@
         <div class="col-md-6">
             <div class="login">
                 <div class="login-header">
-                  <i class="fas fa-user-alt login-icon" aria-hidden="true"></i>
+                  <i class="fas fa-user-alt login-icon licn" aria-hidden="true"></i>
                   <br>
                   <br>
                   <span class="login-text"> ورود کاربر </span>

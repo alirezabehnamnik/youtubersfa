@@ -127,6 +127,9 @@
                     @csrf
                 </form>
                 @else
+                <a href="{{route('register')}}" class="login-btn" style="margin-left: 5px;">
+                  <i class="fas fa-user-plus" aria-hidden="true"></i> &nbsp; ثبت نام
+                </a>
                 <a href="{{route('login')}}" class="login-btn">
                   <i class="fas fa-user-alt" aria-hidden="true"></i> &nbsp; ورود
                 </a>

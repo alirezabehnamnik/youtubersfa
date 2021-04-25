@@ -176,6 +176,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         Alaouy\Youtube\YoutubeServiceProvider::class,
+        alchemyguy\YoutubeLaravelApi\YoutubeLaravelApiServiceProvider::class,
 
     ],
 
@@ -230,7 +231,6 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
         'Image' => Intervention\Image\Facades\Image::class,
         'Youtube' => Alaouy\Youtube\Facades\Youtube::class,
-
     ],
 
 ];
