@@ -34,7 +34,7 @@
           <a href="{{route('home')}}" target="_blank">
             <li class="side-item">
               <div class="side-icon">
-                <i class="fas fa-desktop"></i>
+                <i class="fas fa-home"></i>
               </div>
                صفحه اصلی سایت
             </li>

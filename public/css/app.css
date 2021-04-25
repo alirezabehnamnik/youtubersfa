@@ -17097,6 +17097,7 @@ a.text-dark:focus {
 body {
   direction: rtl;
   text-align: right;
+  color: #fff;
 }
 
 a:hover {

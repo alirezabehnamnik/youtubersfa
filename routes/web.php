@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/auth', 'Auth\OAuthController@auth');
+Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
 Route::get('/auth/back', 'Auth\OAuthController@authback');
 
 // Farsi Routes
