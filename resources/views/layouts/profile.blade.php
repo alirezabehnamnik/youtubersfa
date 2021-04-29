@@ -63,7 +63,7 @@
               <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
                 <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
               </a>
-              <form id="logout-form" action="{{ route('admin_logout') }}" method="POST" style="display: none;">
+              <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                   @csrf
               </form>
             </div>
