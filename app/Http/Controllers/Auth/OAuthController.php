@@ -21,7 +21,7 @@ class OAuthController extends Controller
     public function auth()
     {
       $authObject  = new AuthenticateService;
-      $authUrl = $authObject->getLoginUrl('email');
+      $authUrl = $authObject->getLoginUrl(Auth::user()->email);
       return redirect($authUrl);
     }
     public function authback(Request $request)
@@ -36,22 +36,11 @@ class OAuthController extends Controller
       $channel = $authResponse['channel_details']['items'][0]['id'];
       $sql = User::where('id', Auth::user()->id)->update([
         'access_token' => $authResponse['token'],
+        'channel' => $channel,
       ]);
       if ($sql) {
         return redirect('profile')->with('message', 'اتصال به حساب گوگل با موفقیت انجام شد.');
       }
     }
-    public function upload()
-    {
-     $googleToken = Auth::user()->access_token;
-     $videoPath = public_path('video/1.mp4');
-     $data = array('title'=>"test website",
-  		'description'=>"youtuberfa upload video test",
-  		'tags'=>"test",
-  		'category_id'=>"1",
-  		'video_status'=>"public");
-      $videoServiceObject  = new VideoService;
-      $response = $videoServiceObject->uploadVideo($googleToken, $videoPath, $data);
-      dd($response);
-    }
+
 }

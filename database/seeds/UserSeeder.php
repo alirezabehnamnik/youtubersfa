@@ -17,6 +17,7 @@ class UserSeeder extends Seeder
       DB::table('users')->insert(
       [
        'name' => 'Admin',
+       'username' => 'Admin',
        'password' => Hash::make('Alireza13751376@'),
        'email' => 'Admin',
        'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
