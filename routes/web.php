@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
+Route::get('/upload', 'Auth\OAuthController@upload')->name('upload');
 Route::get('/auth/back', 'Auth\OAuthController@authback');
 
 // Farsi Routes
@@ -35,6 +36,10 @@ Route::get('/en/s/', 'Main\EnglishController@search')->name('en_search');
 Route::get('/en/category/{id}','Main\EnglishController@showCategory')->name('en_categories');
 Route::get('/en/tags/{id}','Main\EnglishController@showTag')->name('en_tags');
 
+// Profile Routes
+Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
+    Route::get('/' , 'Auth\ProfileController@index')->name('profile');
+});
 
 // Get Tags base on category
 Route::get('/cat/{id}','Admin\AdminController@getTags');
@@ -114,7 +119,3 @@ Route::get('password/reset', 'Auth\ForgotPasswordController@showLinkRequestForm'
 Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
 Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
 Route::post('password/reset', 'Auth\ResetPasswordController@reset');
-
-Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
-    Route::get('/' , 'Auth\ProfileController@index')->name('profile');
-});

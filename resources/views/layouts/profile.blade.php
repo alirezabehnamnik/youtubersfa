@@ -49,10 +49,15 @@
           </div>
         </div>
       </div>
-      <main class="py-4">
+      <main class="py-4" style="margin-right: 15%;">
         <div class="container-fluid" id="top-bar">
           <!-- Top bars -->
           <div class="top-bar">
+              @if (Auth::user() && !Auth::user()->access_token)
+                <div class="search-bar">
+                  <a href="{{route('auth')}}" class="btn btn-md btn-primary"> <i class="fab fa-google" aria-hidden="true"></i> اتصال به حساب گوگل </a>
+                </div>
+              @endif
             <div class="login-bar">
               <span class="login-btn ml-2"> {{Auth::user()->name}}, خوش آمدید. </span>
               <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">

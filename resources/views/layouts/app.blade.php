@@ -119,7 +119,11 @@
               @endif
               <div class="login-bar">
                 @if (Auth::user())
-                <span class="login-btn ml-2"> {{Auth::user()->name}}, خوش آمدید. </span>
+                <span class="login-btn ml-2">
+                  <a href="{{route('profile')}}">
+                    {{Auth::user()->name}}
+                  </a>
+                  , خوش آمدید. </span>
                 <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
                   <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
                 </a>

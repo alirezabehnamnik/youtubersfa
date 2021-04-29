@@ -120,3 +120,9 @@ a:hover {
     top: -30px;
     color: #464646;
 }
+
+.form-control:disabled, .form-control[readonly] {
+    background-color: #a0a0a0;
+    border: #a0a0a0a0;
+    cursor: not-allowed;
+}
