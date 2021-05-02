@@ -33,7 +33,11 @@ class OAuthController extends Controller
       if (in_array('invalid token', $authResponse)) {
         return redirect('profile')->with('error', 'خطایی رخ داده است لطفا مجددا امتحان کنید!');
       }
-      $channel = $authResponse['channel_details']['items'][0]['id'];
+      if ($authResponse['channel_details']['items']) {
+        $channel = $authResponse['channel_details']['items'][0]['id'];
+      } else {
+        $channel = null;
+      }
       $sql = User::where('id', Auth::user()->id)->update([
         'access_token' => $authResponse['token'],
         'channel' => $channel,

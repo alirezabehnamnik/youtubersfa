@@ -13,9 +13,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
-Route::get('/upload', 'Auth\OAuthController@upload')->name('upload');
-Route::get('/auth/back', 'Auth\OAuthController@authback');
 
 // Farsi Routes
 Route::get('/', 'Main\FarsiController@index')->name('home');
@@ -39,6 +36,9 @@ Route::get('/en/tags/{id}','Main\EnglishController@showTag')->name('en_tags');
 // Profile Routes
 Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Auth\ProfileController@index')->name('profile');
+    Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
+    Route::get('/auth/back', 'Auth\OAuthController@authback');
+    Route::get('/upload', 'Auth\OAuthController@upload')->name('upload');
 });
 
 // Get Tags base on category
