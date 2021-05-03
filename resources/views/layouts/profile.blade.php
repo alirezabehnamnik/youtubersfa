@@ -31,7 +31,7 @@
         <hr>
         <div class="sidebar-tabs">
 
-          <a href="{{route('home')}}" target="_blank">
+          <a href="{{route('home')}}">
             <li class="side-item">
               <div class="side-icon">
                 <i class="fas fa-home"></i>
