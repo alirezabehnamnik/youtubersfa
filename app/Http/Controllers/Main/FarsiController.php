@@ -134,9 +134,10 @@ class FarsiController extends Controller
     public function rate($id,$type)
     {
       $check = Ratings::where('user_id', Auth::user()->id)->where('youtuber_id', $id)->where('rate', $type)->first();
+      $check2 = Ratings::where('user_id', Auth::user()->id)->where('youtuber_id', $id)->first();
       if ($check) {
         return $this->removeRate($id);
-      } else {
+      } elseif ($check2) {
         $this->removeRate($id);
       }
       $sql = Ratings::create([
