@@ -40,6 +40,15 @@
             </li>
           </a>
 
+          <a href="{{route('profile')}}" target="_blank">
+            <li class="side-item {{ Request::is('profile') ? 'active' : '' }}">
+              <div class="side-icon">
+                <i class="fas fa-user-cog"></i>
+              </div>
+               ویرایش اطلاعات
+            </li>
+          </a>
+
         </div>
         <div class="footer">
           <div class="cpr">

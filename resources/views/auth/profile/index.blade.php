@@ -73,10 +73,11 @@
             <div class="form-group row mb-0">
                 <div class="col-md-6 offset-md-4">
                     <button type="submit" class="btn btn-success">
-                        {{ __('ویرایش') }}
+                      <i class="fas fa-pencil-alt" aria-hidden="true"></i> {{ __('ویرایش') }}
                     </button>
-
-                    <a href="{{route('auth')}}" class="btn btn-md btn-primary"> <i class="fab fa-google" aria-hidden="true"></i> اتصال مجدد به حساب گوگل </a>
+                    @if (Auth::user()->access_token)
+                      <a href="{{route('auth')}}" class="btn btn-md btn-primary"> <i class="fab fa-google" aria-hidden="true"></i> اتصال مجدد به حساب گوگل </a>
+                    @endif
                 </div>
             </div>
         </form>
