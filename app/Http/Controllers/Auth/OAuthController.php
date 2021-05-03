@@ -9,6 +9,8 @@ use  alchemyguy\YoutubeLaravelApi\AuthenticateService;
 use  alchemyguy\YoutubeLaravelApi\VideoService;
 
 use App\Models\User;
+use App\Models\Youtubers;
+use App\Models\Requests;
 
 class OAuthController extends Controller
 {
@@ -35,6 +37,7 @@ class OAuthController extends Controller
       }
       if ($authResponse['channel_details']['items']) {
         $channel = $authResponse['channel_details']['items'][0]['id'];
+        $this->registerChannel($channel);
       } else {
         $channel = null;
       }
@@ -44,6 +47,17 @@ class OAuthController extends Controller
       ]);
       if ($sql) {
         return redirect('profile')->with('message', 'اتصال به حساب گوگل با موفقیت انجام شد.');
+      }
+    }
+
+    public function registerChannel($channel)
+    {
+      $yt = Youtubers::where('url', $channel)->first();
+      $req = Requests::where('url', $channel)->first();
+      if (!$yt && !$req) {
+        $sql = Requests::create([
+            'url' => $channel
+        ]);
       }
     }
 
