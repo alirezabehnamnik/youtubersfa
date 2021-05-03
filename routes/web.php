@@ -40,7 +40,6 @@ Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Auth\ProfileController@index')->name('profile');
     Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
     Route::get('/auth/back', 'Auth\OAuthController@authback');
-    Route::get('/upload', 'Auth\OAuthController@upload')->name('upload');
 });
 
 // Get Tags base on category
