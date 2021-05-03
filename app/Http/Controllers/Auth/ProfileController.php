@@ -33,7 +33,7 @@ class ProfileController extends Controller
         متاسفانه کانال شما هنوز توسط مدیریت تایید نشده است. لطفا صبور باشید.
         ');
       }
-      return view('auth.profile.channel.edit', ['desc' => $yt->desc]);
+      return view('auth.profile.channel.edit', ['data' => $yt]);
     }
 
     public function saveChannelEdit(Request $request)

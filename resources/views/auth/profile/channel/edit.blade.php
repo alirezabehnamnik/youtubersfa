@@ -37,10 +37,18 @@
             @csrf
 
             <div class="form-group row">
+                <label for="title" class="col-md-2 col-form-label text-md-right">{{ __('نام کانال') }}</label>
+
+                <div class="col-md-6">
+                  <input value="{{$data->title}}" type="text" class="form-control" disabled>
+                </div>
+            </div>
+
+            <div class="form-group row">
                 <label for="desc" class="col-md-2 col-form-label text-md-right">{{ __('توضیحات') }}</label>
 
                 <div class="col-md-6">
-                    <textarea id="desc" class="form-control" rows="5" name="desc">{{$desc}}</textarea>
+                    <textarea id="desc" class="form-control" rows="5" name="desc">{{$data->desc}}</textarea>
 
                     <small style="color: #e3342f;"> توضیحات کانال شما فقط در وبسایت ما تغییر خواهد کرد! </small>
                 </div>
