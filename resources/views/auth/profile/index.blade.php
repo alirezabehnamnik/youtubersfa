@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container">
+<div class="container" style="color: #FFF;">
   @if(session()->has('message'))
     <div class="col-md-12">
       <div class="alert alert-success">
@@ -15,6 +15,14 @@
     <div class="col-md-12">
       <div class="alert alert-danger">
           <i class="fas fa-exclamation-circle" aria-hidden="true"></i> {{ session()->get('error') }}
+      </div>
+    </div>
+    <br>
+  @endif
+  @if(session()->has('warning'))
+    <div class="col-md-12">
+      <div class="alert alert-info">
+          <i class="fas fa-exclamation-circle" aria-hidden="true"></i> {!! session()->get('warning') !!}
       </div>
     </div>
     <br>

@@ -17345,7 +17345,7 @@ a:hover {
   border: 1px solid rgba(0, 0, 0, 0.125);
   border-radius: 1.25rem;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  min-height: 490px;
+  min-height: 500px;
   transition: all 0.3s ease-in-out;
   bottom: 0;
 }

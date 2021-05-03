@@ -40,12 +40,21 @@
             </li>
           </a>
 
-          <a href="{{route('profile')}}" target="_blank">
+          <a href="{{route('profile')}}">
             <li class="side-item {{ Request::is('profile') ? 'active' : '' }}">
               <div class="side-icon">
                 <i class="fas fa-user-cog"></i>
               </div>
                ویرایش اطلاعات
+            </li>
+          </a>
+
+          <a href="{{route('yt_channel')}}">
+            <li class="side-item {{ Request::is('profile/channel/edit') ? 'active' : '' }}">
+              <div class="side-icon">
+                <i class="fas fa-cog"></i>
+              </div>
+               مدیریت کانال
             </li>
           </a>
 

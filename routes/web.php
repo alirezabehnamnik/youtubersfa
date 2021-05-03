@@ -38,6 +38,10 @@ Route::get('/en/tags/{id}','Main\EnglishController@showTag')->name('en_tags');
 // Profile Routes
 Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Auth\ProfileController@index')->name('profile');
+    Route::get('/channel/edit' , 'Auth\ProfileController@showChannelEdit')->name('yt_channel');
+    Route::post('/channel/edit' , 'Auth\ProfileController@saveChannelEdit')->name('yt_save_channel');
+
+    // OAuth
     Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
     Route::get('/auth/back', 'Auth\OAuthController@authback');
 });
