@@ -3,6 +3,9 @@
 namespace App\Models;
 use App\Models\Categories;
 use App\Models\Activities;
+use App\Models\Ratings;
+
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
 
 class Youtubers extends Model
@@ -27,4 +30,38 @@ class Youtubers extends Model
   {
       return $this->hasOne(Activities::class, 'id', 'youtuber_id');
   }
+
+  public function Rates()
+  {
+      return $this->hasMany(Ratings::class, 'youtuber_id');
+  }
+
+  public function UpVotes()
+  {
+      $instance = $this->hasMany(Ratings::class, 'youtuber_id');
+      $instance->getQuery()->where('rate','=', 1);
+      return $instance;
+  }
+
+  public function DownVotes()
+  {
+      $instance = $this->hasMany(Ratings::class, 'youtuber_id');
+      $instance->getQuery()->where('rate','=', 0);
+      return $instance;
+  }
+
+  public function hasUVote()
+  {
+      $instance = $this->hasMany(Ratings::class, 'youtuber_id');
+      $instance->getQuery()->where('rate','=', 1)->where('user_id', Auth::user()->id);
+      return $instance;
+  }
+
+  public function hasDVote()
+  {
+      $instance = $this->hasMany(Ratings::class, 'youtuber_id');
+      $instance->getQuery()->where('rate','=', 0)->where('user_id', Auth::user()->id);
+      return $instance;
+  }
+
 }

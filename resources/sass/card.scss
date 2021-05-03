@@ -9,7 +9,7 @@
     border: 1px solid rgba(0, 0, 0, 0.125);
     border-radius: 1.25rem;
     box-shadow: 0 14px 28px rgb(0 0 0 / 25%), 0 10px 10px rgb(0 0 0 / 22%);
-    min-height: 470px;
+    min-height: 490px;
     -webkit-transition: all 0.3s ease-in-out;
     -moz-transition: all 0.3s ease-in-out;
     -ms-transition: all 0.3s ease-in-out;
@@ -25,7 +25,7 @@
 }
 
 .box-dark:hover {
-    bottom: 20px;
+    bottom: 10px;
 }
 
 .yt-image {
@@ -132,4 +132,28 @@
 
 .contact-box {
   min-height: 230px;
+}
+
+.yt-rates {
+    float: right;
+    top: -15px;
+    position: relative;
+    right: 5px;
+    & a {
+      color: #FFF;
+    }
+}
+
+.vote-up {
+    color: #004e21;
+    background: #38c172;
+    padding: 3px;
+    border-radius: 100%;
+}
+
+.vote-down {
+    background: #e3342f;
+    color: #710300;
+    padding: 3px;
+    border-radius: 100%;
 }

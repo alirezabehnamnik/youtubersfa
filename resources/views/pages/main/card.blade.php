@@ -7,12 +7,27 @@
         <div class="yt-name">
             {{$v->title}}
         </div>
+        <br>
         <div class="yt-badge">
           @if ($v->is_top)
             <i class="fas fa-crown" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="پرطرفدار است"></i>
           @endif
           @if ($v->is_vip)
             <i class="fas fa-star" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="پیشنهاد سایت"></i>
+          @endif
+        </div>
+        <div class="yt-rates">
+          نظرات کاربران:
+          @if (Auth::user())
+            <a href="{{route('rate', ['id' => $v->id, 'type' => '1'])}}" data-toggle="tooltip" data-placement="top" title="امتیاز مثبت">
+              <i class="far fa-thumbs-up {{!$v->hasUVote->isEmpty() ? 'vote-up' : 'text-success'}}" aria-hidden="true"></i> {{$v->UpVotes->count()}}
+            </a>
+            <a href="{{route('rate', ['id' => $v->id, 'type' => '0'])}}" data-toggle="tooltip" data-placement="top" title="امتیاز منفی">
+              <i class="far fa-thumbs-down {{!$v->hasDVote->isEmpty() ? 'vote-down' : 'text-danger'}}" aria-hidden="true"></i> {{$v->DownVotes->count()}}
+            </a>
+          @else
+            <i class="far fa-thumbs-up text-success" data-toggle="tooltip" data-placement="top" title="برای ثبت نظر ابتدا وارد سایت شوید" aria-hidden="true"></i> {{$v->UpVotes->count()}}
+            <i class="far fa-thumbs-down text-danger" data-toggle="tooltip" data-placement="top" title="برای ثبت نظر ابتدا وارد سایت شوید" aria-hidden="true"></i> {{$v->DownVotes->count()}}
           @endif
         </div>
         <hr>

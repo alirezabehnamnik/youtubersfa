@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Main;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 use alchemyguy\YoutubeLaravelApi\ChannelService;
 use Youtube;
@@ -16,6 +17,7 @@ use App\Models\Tags;
 use App\Models\Activities;
 use App\Models\Clicks;
 use App\Models\Settings;
+use App\Models\Ratings;
 
 class FarsiController extends Controller
 {
@@ -33,7 +35,7 @@ class FarsiController extends Controller
     {
         $top = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('region', 'fa')->where('enabled', 1)->paginate(6);
+        $data = Youtubers::where('region', 'fa')->where('enabled', 1)->withCount(['Rates'])->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
     }
 
@@ -127,5 +129,35 @@ class FarsiController extends Controller
         $update = Settings::first('updating');
         $data = Activities::where('youtuber_id', $id)->paginate(5);
         return view('pages.activities.index', ['data' => $data, 'updating' => $update->updating]);
+    }
+
+    public function rate($id,$type)
+    {
+      $check = Ratings::where('user_id', Auth::user()->id)->where('youtuber_id', $id)->where('rate', $type)->first();
+      if ($check) {
+        return $this->removeRate($id);
+      } else {
+        $this->removeRate($id);
+      }
+      $sql = Ratings::create([
+          'user_id' => Auth::user()->id,
+          'rate' => $type,
+          'youtuber_id' => $id
+      ]);
+      if ($sql) {
+        return redirect()->back();
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
+      }
+    }
+
+    public function removeRate($id)
+    {
+      $sql = Ratings::where('user_id', Auth::user()->id)->where('youtuber_id', $id)->delete();
+      if ($sql) {
+        return redirect()->back();
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
+      }
     }
 }

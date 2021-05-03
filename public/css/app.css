@@ -17346,8 +17346,9 @@ a:hover {
   border: 1px solid rgba(0, 0, 0, 0.125);
   border-radius: 1.25rem;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  min-height: 470px;
-  transition: all 0.5s ease-in-out;
+  min-height: 490px;
+  transition: all 0.3s ease-in-out;
+  bottom: 0;
 }
 
 .box-dark hr {
@@ -17358,7 +17359,7 @@ a:hover {
 }
 
 .box-dark:hover {
-  box-shadow: 0 14px 28px rgba(93, 0, 0, 0.25), 0 10px 10px rgba(93, 0, 0, 0.22);
+  bottom: 10px;
 }
 
 .yt-image {
@@ -17471,6 +17472,31 @@ a:hover {
 
 .contact-box {
   min-height: 230px;
+}
+
+.yt-rates {
+  float: right;
+  top: -15px;
+  position: relative;
+  right: 5px;
+}
+
+.yt-rates a {
+  color: #FFF;
+}
+
+.vote-up {
+  color: #004e21;
+  background: #38c172;
+  padding: 3px;
+  border-radius: 100%;
+}
+
+.vote-down {
+  background: #e3342f;
+  color: #710300;
+  padding: 3px;
+  border-radius: 100%;
 }
 
 .loader {
