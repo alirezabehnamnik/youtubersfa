@@ -192,7 +192,7 @@ class FarsiController extends Controller
       }
       if ($check) {
         $key = array_search($id, $array);
-        unset($array[$key]);
+        array_splice($array, $key, 1);
       } else {
         array_push($array, $id);
       }
