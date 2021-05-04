@@ -20,6 +20,9 @@ class CreateUsersTable extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->longtext('access_token');
+            $table->string('channel');
+            $table->string('favorites')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

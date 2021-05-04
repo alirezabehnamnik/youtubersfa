@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Main;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 use App\Models\Youtubers;
 use App\Models\Requests;
@@ -27,10 +28,15 @@ class EnglishController extends Controller
 
     public function index()
     {
+        $favorites = null;
+        if (isset(Auth::user()->favorites)) {
+          $favIds = json_decode(Auth::user()->favorites);
+          $favorites = Youtubers::whereIn('id', $favIds)->where('region', 'en')->where('enabled', 1)->orderBy('subs', 'DESC')->get();
+        }
         $top = Youtubers::where('region', 'en')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'en')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
         $data = Youtubers::where('region', 'en')->where('enabled', 1)->paginate(6);
-        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
+        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip, 'favorites' => $favorites]);
     }
 
     public function request()
@@ -63,10 +69,15 @@ class EnglishController extends Controller
       if (empty($request->all())) {
         return index();
       } else {
+        $favorites = null;
+        if (isset(Auth::user()->favorites)) {
+          $favIds = json_decode(Auth::user()->favorites);
+          $favorites = Youtubers::whereIn('id', $favIds)->where('region', 'en')->where('enabled', 1)->orderBy('subs', 'DESC')->get();
+        }
         $top = Youtubers::where('region', 'en')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'en')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
         $data = Youtubers::where('region', 'en')->where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(6);
-        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
+        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip, 'favorites' => $favorites]);
       }
     }
 

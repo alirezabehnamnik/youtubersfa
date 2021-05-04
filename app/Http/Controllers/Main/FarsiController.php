@@ -18,6 +18,7 @@ use App\Models\Activities;
 use App\Models\Clicks;
 use App\Models\Settings;
 use App\Models\Ratings;
+use App\Models\User;
 
 class FarsiController extends Controller
 {
@@ -33,10 +34,15 @@ class FarsiController extends Controller
 
     public function index()
     {
+        $favorites = null;
+        if (isset(Auth::user()->favorites)) {
+          $favIds = json_decode(Auth::user()->favorites);
+          $favorites = Youtubers::whereIn('id', $favIds)->where('region', 'fa')->where('enabled', 1)->orderBy('subs', 'DESC')->get();
+        }
         $top = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
         $data = Youtubers::where('region', 'fa')->where('enabled', 1)->withCount(['Rates'])->paginate(6);
-        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
+        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip, 'favorites' => $favorites]);
     }
 
     public function request()
@@ -76,10 +82,15 @@ class FarsiController extends Controller
       if (empty($request->all())) {
         return index();
       } else {
+        $favorites = null;
+        if (isset(Auth::user()->favorites)) {
+          $favIds = json_decode(Auth::user()->favorites);
+          $favorites = Youtubers::whereIn('id', $favIds)->where('region', 'fa')->where('enabled', 1)->orderBy('subs', 'DESC')->get();
+        }
         $top = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
         $data = Youtubers::where('region', 'fa')->where('enabled', 1)->where('title', 'like', '%'.$request['search'].'%')->orderBy('subs', 'DESC')->paginate(6);
-        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip]);
+        return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip, 'favorites' => $favorites]);
       }
     }
 
@@ -167,5 +178,35 @@ class FarsiController extends Controller
       $ids = json_decode($ids);
       $data = Tags::whereIn('id', $ids)->get();
       return $data;
+    }
+
+    public function toggleFav($id)
+    {
+      $data = User::where('id', Auth::user()->id)->first();
+      $array = json_decode($data->favorites);
+      if (isset(Auth::user()->favorites)) {
+        $check = in_array($id,$array);
+      } else {
+        $check = false;
+        $array = array();
+      }
+      if ($check) {
+        $key = array_search($id, $array);
+        unset($array[$key]);
+      } else {
+        array_push($array, $id);
+      }
+      $sql = User::where('id', Auth::user()->id)->update([
+        'favorites' => $array
+      ]);
+      return redirect()->back();
+    }
+
+    public static function isFavorite($id)
+    {
+      $data = User::where('id', Auth::user()->id)->first();
+      $fav = json_decode($data->favorites);
+      $check = in_array($id,$fav);
+      return $check;
     }
 }

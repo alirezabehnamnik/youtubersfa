@@ -20,7 +20,7 @@ Route::get('/s/', 'Main\FarsiController@search')->name('search');
 Route::get('/r/{id}-{type}', 'Main\FarsiController@redirect')->name('redirect');
 Route::get('/category/{id}','Main\FarsiController@showCategory')->name('categories');
 Route::get('/tags/{id}','Main\FarsiController@showTag')->name('tags');
-
+Route::get('/fav/{id}','Main\FarsiController@toggleFav')->name('favorite');
 Route::get('/rate/{id}-{type}','Main\FarsiController@rate')->name('rate');
   // Tabs
   Route::get('/contactus', 'Main\FarsiController@contactus')->name('contact');

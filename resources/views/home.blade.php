@@ -46,6 +46,13 @@
           <i class="fas fa-star" aria-hidden="true"></i> پیشنهادات سایت
         </a>
       </li>
+      @if (Auth::user() && isset(Auth::user()->favorites))
+        <li class="nav-item">
+          <a class="nav-link" data-toggle="tab" href="#fav" role="tab">
+            <i class="fas fa-heart" aria-hidden="true"></i> کانال های مورد علاقه
+          </a>
+        </li>
+      @endif
     </ul>
   </div>
   <div class="card-body">
@@ -60,6 +67,11 @@
       <div class="tab-pane" id="vip" role="tabpanel">
         @include('pages.main.vip')
       </div>
+      @if (Auth::user() && isset(Auth::user()->favorites))
+        <div class="tab-pane" id="fav" role="tabpanel">
+          @include('pages.main.favorites')
+        </div>
+      @endif
     </div>
   </div>
 </div>

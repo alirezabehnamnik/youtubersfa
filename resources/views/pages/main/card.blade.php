@@ -1,3 +1,6 @@
+@php
+  use App\Http\Controllers\Main\FarsiController;
+@endphp
 <div class="col-md-4 col-sm-6">
     <div class="box-dark">
       <div class="yt-image">
@@ -10,7 +13,15 @@
         <br>
         <div class="yt-badge">
           @if (Auth::user())
-            <i class="far fa-heart" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="افزودن به موردعلاقه ها"></i>
+            @php
+              $fav = null;
+              if (isset(Auth::user()->favorites)) {
+                $fav = FarsiController::isFavorite($v->id);
+              }
+            @endphp
+            <a href="{{route('favorite' , ['id' => $v->id])}}">
+              <i class="{{$fav ? 'fas' : 'far'}} fa-heart" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="افزودن به موردعلاقه ها"></i>
+            </a>
           @endif
         </div>
         <div class="yt-rates">
@@ -74,7 +85,6 @@
         <br>
         <br>
         @php
-          use App\Http\Controllers\Main\FarsiController;
           $tags = FarsiController::getTagsName($v->tags);
         @endphp
         @foreach ($tags as $k)

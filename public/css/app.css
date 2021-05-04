@@ -17099,6 +17099,10 @@ body {
   text-align: right;
 }
 
+a {
+  color: #FFF !important;
+}
+
 a:hover {
   text-decoration: none !important;
 }
