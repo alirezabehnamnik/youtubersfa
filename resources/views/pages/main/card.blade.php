@@ -9,11 +9,8 @@
         </div>
         <br>
         <div class="yt-badge">
-          @if ($v->is_top)
-            <i class="fas fa-crown" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="پرطرفدار است"></i>
-          @endif
-          @if ($v->is_vip)
-            <i class="fas fa-star" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="پیشنهاد سایت"></i>
+          @if (Auth::user())
+            <i class="far fa-heart" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="افزودن به موردعلاقه ها"></i>
           @endif
         </div>
         <div class="yt-rates">
@@ -76,7 +73,11 @@
         </a>
         <br>
         <br>
-        @foreach ($v->cat->tags as $k)
+        @php
+          use App\Http\Controllers\Main\FarsiController;
+          $tags = FarsiController::getTagsName($v->tags);
+        @endphp
+        @foreach ($tags as $k)
           @if ($v->region == 'fa')
             <a href="{{route('tags', ['id' => $k->id])}}">
           @else

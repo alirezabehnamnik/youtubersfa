@@ -161,4 +161,11 @@ class FarsiController extends Controller
         return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }
     }
+
+    public static function getTagsName($ids)
+    {
+      $ids = json_decode($ids);
+      $data = Tags::whereIn('id', $ids)->get();
+      return $data;
+    }
 }
