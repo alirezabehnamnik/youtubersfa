@@ -120,7 +120,7 @@
               <div class="login-bar">
                 @if (Auth::user())
                 <span class="login-btn ml-2">
-                  <a href="{{route('profile')}}">
+                  <a href="{{route('profile')}}" data-toggle="tooltip" data-placement="bottom" title="نمایش پروفایل" style="color: #b90000;">
                     {{Auth::user()->name}}
                   </a>
                   , خوش آمدید. </span>

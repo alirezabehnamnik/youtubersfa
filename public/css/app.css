@@ -17100,7 +17100,7 @@ body {
 }
 
 a {
-  color: #FFF !important;
+  color: #FFF;
 }
 
 a:hover {
