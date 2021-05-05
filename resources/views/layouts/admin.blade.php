@@ -26,7 +26,13 @@
 <body>
     <div id="app">
       @if (Auth::guard('admins')->user())
+        <div class="collapse-sidenav out-nav" style="z-index: 8;">
+          <i class="fas fa-outdent" aria-hidden="true"></i>
+        </div>
         <div class="sidebar">
+          <div class="collapse-sidenav out-nav">
+            <i class="fas fa-indent" aria-hidden="true"></i>
+          </div>
           <div class="sidebar-logo">
              YoutuberFa <img src="/images/ytfa.png" width="32" alt="">
           </div>
@@ -89,11 +95,7 @@
         </div>
       @endif
 
-      <main class="py-4"
-      @if (Auth::guard('admins')->user())
-      style="margin-right: 15%;"
-      @endif
-      >
+      <main class="py-4 {{Auth::guard('admins')->user() ? 'blk' : ''}}">
 
         <div class="container-fluid" id="top-bar">
           <!-- Top bars -->

@@ -1,0 +1,48 @@
+.hidden {
+  display: none !important;
+}
+
+.showSideNav {
+  right: 0px !important;
+  overflow-x: auto;
+  z-index: 9;
+}
+
+@media only screen and (max-width: 1024px) {
+  .sidebar {
+    width: 75% !important;
+    right: -75%;
+  }
+  .collapse-sidebar {
+    display: block !important;
+  }
+  .blk {
+    margin-right: 5% !important;
+  }
+
+}
+
+@media only screen and (min-width: 1025px) {
+  .sidebar {
+    right: 0px !important;
+  }
+  .blk {
+    margin-right: 0 !important;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .nav-tabs {
+        display: inline-block;
+        width: 100%;
+        padding-left: 100px;
+        padding-right: 100px;
+        text-align: center;
+    }
+
+    .nav-tabs .nav-item>.nav-link {
+        margin-bottom: 5px;
+    }
+}

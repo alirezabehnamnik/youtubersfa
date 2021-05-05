@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="{{ asset('images/ytfa.png') }}">
-    
+
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -25,7 +25,13 @@
 </head>
 <body>
     <div id="app">
+      <div class="collapse-sidenav out-nav" style="z-index: 8;">
+        <i class="fas fa-outdent" aria-hidden="true"></i>
+      </div>
       <div class="sidebar">
+        <div class="collapse-sidenav out-nav">
+          <i class="fas fa-indent" aria-hidden="true"></i>
+        </div>
         <div class="sidebar-logo">
            YoutuberFa <img src="/images/ytfa.png" width="32" alt="">
         </div>
@@ -73,7 +79,7 @@
           </div>
         </div>
       </div>
-      <main class="py-4" style="margin-right: 15%;">
+      <main class="py-4 blk">
         <div class="container-fluid" id="top-bar">
           <!-- Top bars -->
           <div class="top-bar">
