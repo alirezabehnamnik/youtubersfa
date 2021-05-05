@@ -17441,6 +17441,14 @@ a:hover {
   left: 5px;
 }
 
+.yt-badge a {
+  color: #FFF;
+}
+
+.yt-badge a:hover {
+  color: #FFF;
+}
+
 .act-box {
   min-height: 620px !important;
 }

@@ -108,6 +108,12 @@
     top: -15px;
     position: relative;
     left: 5px;
+    & a {
+      color: #FFF;
+    }
+    & a:hover {
+      color: #FFF;
+    }
 }
 
 .act-box {
