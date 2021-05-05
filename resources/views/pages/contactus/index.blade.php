@@ -43,6 +43,25 @@
           </div>
         </div>
     </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="box-dark contact-box">
+          <div class="yt-image">
+            <i class="fab fa-instagram login-icon login-icon-cnt" aria-hidden="true"></i>
+          </div>
+          <br>
+          <div class="yt-text">
+            <div class="yt-name">
+                @YouTuberFa_ir
+            </div>
+          </div>
+          <div class="yt-link text-center">
+            <a href="https://www.instagram.com/youtuberfa_ir/" target="_blank">
+              <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-eye" aria-hidden="true"></i> مشاهده </button>
+            </a>
+          </div>
+        </div>
+    </div>
+
   </div>
 
 </div>

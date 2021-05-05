@@ -1,10 +1,7 @@
 body {
   direction: rtl;
   text-align: right;
-}
-
-a {
-  color: #FFF;
+  color: #fff;
 }
 
 a:hover {
@@ -122,10 +119,4 @@ a:hover {
     position: absolute;
     top: -30px;
     color: #464646;
-}
-
-.form-control:disabled, .form-control[readonly] {
-    background-color: #a0a0a0;
-    border: #a0a0a0a0;
-    cursor: not-allowed;
 }
