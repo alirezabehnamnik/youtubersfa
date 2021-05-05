@@ -13,6 +13,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/ccareza', function() {
+    $exitCode = Artisan::call('cache:clear');
+})->middleware('admin');
+
 
 // Farsi Routes
 Route::get('/', 'Main\FarsiController@index')->name('home');
