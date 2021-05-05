@@ -131,7 +131,7 @@ class FarsiController extends Controller
     public function showTag($id)
     {
       $tag = Tags::where('id', $id)->first();
-      $data = Youtubers::where('region', 'fa')->where('category_id', $tag->category_id)->paginate(6);
+      $data = Youtubers::where('region', 'fa')->whereRaw("JSON_CONTAINS(tags, '[\"$id\"]' )")->paginate(6);
       return view('search.tag', ['data' => $data, 'name' => $tag->name]);
     }
 
