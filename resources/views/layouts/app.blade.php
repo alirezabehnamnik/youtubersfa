@@ -94,9 +94,9 @@
 
           <div class="container-fluid" id="top-bar">
             <!-- Top bars -->
-            <div class="top-bar">
+            <div class="top-bar row">
               @if (request()->path() == '/' || request()->get('search') || request()->path() == 'en')
-                <div class="search-bar">
+                <div class="col-sm-6 search-bar">
                   @if (request()->path() == 'en')
                     <form class="form-inline" method="GET" action="{{ route('en_search')}}">
                   @else
@@ -124,7 +124,7 @@
                   </form>
                 </div>
               @endif
-              <div class="login-bar">
+              <div class="col-sm-6 login-bar">
                 @if (Auth::user())
                 <span class="login-btn ml-2">
                   <a href="{{route('profile')}}" data-toggle="tooltip" data-placement="bottom" title="نمایش پروفایل" style="color: #b90000;">

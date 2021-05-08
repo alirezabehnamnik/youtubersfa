@@ -17,7 +17,7 @@
     display: block !important;
   }
   .blk {
-    margin-right: 5% !important;
+    margin-right: 0 !important;
   }
 
 }
@@ -25,9 +25,6 @@
 @media only screen and (min-width: 1025px) {
   .sidebar {
     right: 0px !important;
-  }
-  .blk {
-    margin-right: 0 !important;
   }
 }
 

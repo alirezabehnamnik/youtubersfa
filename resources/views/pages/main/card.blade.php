@@ -1,7 +1,7 @@
 @php
   use App\Http\Controllers\Main\FarsiController;
 @endphp
-<div class="col-md-4 col-sm-6">
+<div class="col-12 col-md-4">
     <div class="box-dark">
       <div class="yt-image">
         <img src="/images/avatar/{{$v->url}}.jpg" alt="{{$v->title}}" width="100%">
