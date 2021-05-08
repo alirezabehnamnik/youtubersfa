@@ -65,6 +65,15 @@
             </li>
           </a>
 
+          <a href="{{route('upload')}}">
+            <li class="side-item {{ Request::is('profile/video/upload') ? 'active' : '' }}">
+              <div class="side-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+               آپلود ویدئو/Upload
+            </li>
+          </a>
+
         </div>
         <div class="footer">
 

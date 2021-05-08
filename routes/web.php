@@ -44,6 +44,8 @@ Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Auth\ProfileController@index')->name('profile');
     Route::get('/channel/edit' , 'Auth\ProfileController@showChannelEdit')->name('yt_channel');
     Route::post('/channel/edit' , 'Auth\ProfileController@saveChannelEdit')->name('yt_save_channel');
+    Route::get('/video/upload' , 'Auth\ProfileController@showUpload')->name('upload');
+    Route::post('/video/upload/save' , 'Auth\ProfileController@saveUpload')->name('save_upload');
 
     // OAuth
     Route::get('/auth', 'Auth\OAuthController@auth')->name('auth');
