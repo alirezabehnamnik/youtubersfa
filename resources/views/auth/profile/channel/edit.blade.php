@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('pageTitle', 'مدیریت کانال')
+
 @section('content')
 
 <div class="container" style="color: #FFF;">

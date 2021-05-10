@@ -1,9 +1,11 @@
 @extends('layouts.app')
 
+@section('pageTitle', 'آپلود')
+
 @section('content')
 
 <div class="container" style="color: #FFF;">
-  
+
   @include('layouts.alert')
 
   <div class="row">

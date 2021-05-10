@@ -1,11 +1,13 @@
 @extends('layouts.app')
 
+@section('pageTitle', 'ورود')
+
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
 
         @include('layouts.alert')
-        
+
         <div class="col-md-8">
             <div class="login">
                 <div class="login-header">
