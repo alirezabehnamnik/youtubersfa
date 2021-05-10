@@ -74,6 +74,35 @@
             </li>
           </a>
 
+          @if (Auth::user())
+            <hr>
+
+            <a href="{{route('profile')}}">
+              <li class="side-item {{ Request::is('profile') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-user-alt"></i>
+                </div>
+                 نمایش پروفایل
+              </li>
+            </a>
+
+            <a href="{{route('yt_channel')}}">
+              <li class="side-item {{ Request::is('profile/channel/edit') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-cog"></i>
+                </div>
+                 مدیریت کانال
+              </li>
+            </a>
+
+            @if (Auth::user() && !Auth::user()->access_token)
+              <div class="search-bar">
+                <a href="{{route('auth')}}" class="btn btn-md btn-primary"> <i class="fab fa-google" aria-hidden="true"></i> اتصال به حساب گوگل </a>
+              </div>
+            @endif
+
+          @endif
+
         </div>
 
         <div class="footer">
@@ -95,8 +124,8 @@
           <div class="container-fluid" id="top-bar">
             <!-- Top bars -->
             <div class="top-bar row">
-              @if (request()->path() == '/' || request()->get('search') || request()->path() == 'en')
-                <div class="col-sm-6 search-bar">
+              <div class="col-sm-6 search-bar">
+                @if (request()->path() == '/' || request()->get('search') || request()->path() == 'en')
                   @if (request()->path() == 'en')
                     <form class="form-inline" method="GET" action="{{ route('en_search')}}">
                   @else
@@ -122,14 +151,12 @@
                       </div>
                     @endif
                   </form>
-                </div>
-              @endif
+                @endif
+              </div>
               <div class="col-sm-6 login-bar">
                 @if (Auth::user())
                 <span class="login-btn ml-2">
-                  <a href="{{route('profile')}}" data-toggle="tooltip" data-placement="bottom" title="نمایش پروفایل" style="color: #b90000;">
                     {{Auth::user()->name}}
-                  </a>
                   , خوش آمدید. </span>
                 <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
                   <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
