@@ -80,9 +80,18 @@
             <a href="{{route('profile')}}">
               <li class="side-item {{ Request::is('profile') ? 'active' : '' }}">
                 <div class="side-icon">
-                  <i class="fas fa-user-alt"></i>
+                  <i class="fas fa-user-edit"></i>
                 </div>
-                 نمایش پروفایل
+                 ویرایش اطلاعات
+              </li>
+            </a>
+
+            <a href="{{route('changepw_show')}}">
+              <li class="side-item {{ Request::is('profile/change_password') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-unlock-alt"></i>
+                </div>
+                 تغییر رمزعبور
               </li>
             </a>
 

@@ -17433,6 +17433,12 @@ a:hover {
   }
 }
 
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: #a9a9a9;
+  cursor: not-allowed;
+}
+
 .sidebar {
   width: 15%;
   float: right;

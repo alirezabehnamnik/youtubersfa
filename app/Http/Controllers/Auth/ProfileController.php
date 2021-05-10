@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Hash;
 
 use  alchemyguy\YoutubeLaravelApi\VideoService;
 use Carbon\Carbon;
 
 use App\Models\Youtubers;
 use App\Models\Requests;
+use App\Models\User;
 
 class ProfileController extends Controller
 {
@@ -90,6 +92,26 @@ class ProfileController extends Controller
       $response = $videoServiceObject->uploadVideo($googleToken, $videoPath, $data);
       if ($response) {
         return redirect()->back()->with('message', 'فایل با موقیت به سرور انتقال یافت. لطفا منتظر آپلود ویدئو توسط سرور باشید.');
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
+      }
+    }
+
+    public function changePasswordShow()
+    {
+      return view('auth.profile.password');
+    }
+
+    public function changePasswordSave(Request $request)
+    {
+      $validated = $request->validate([
+        'password' => ['required', 'string', 'min:8', 'confirmed'],
+      ]);
+      $sql = User::where('id', Auth::user()->id)->update([
+          'password' => Hash::make($request['password'])
+      ]);
+      if ($sql) {
+        return redirect()->back()->with('message', 'رمزعبور شما با موفقیت تغییر یافت.');
       } else {
         return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }
