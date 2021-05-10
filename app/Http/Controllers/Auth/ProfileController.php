@@ -97,11 +97,6 @@ class ProfileController extends Controller
       }
     }
 
-    public function changePasswordShow()
-    {
-      return view('auth.profile.password');
-    }
-
     public function changePasswordSave(Request $request)
     {
       $validated = $request->validate([
