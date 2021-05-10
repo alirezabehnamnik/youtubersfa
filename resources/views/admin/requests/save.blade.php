@@ -2,14 +2,9 @@
 
 @section('content')
 <div class="container">
-  @if(session()->has('message'))
-    <div class="col-md-12">
-      <div class="alert alert-success">
-          <i class="far fa-check-circle" aria-hidden="true"></i> {{ session()->get('message') }}
-      </div>
-    </div>
-    <br>
-    @endif
+  
+  @include('layouts.alert')
+
   <div class="card">
     <form method="POST" action="{{ route('admin_approve_request_save')}}" enctype="multipart/form-data">
             @csrf

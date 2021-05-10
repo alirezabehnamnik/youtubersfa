@@ -3,22 +3,9 @@
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
-        @if(session()->has('message'))
-          <div class="col-md-12">
-            <div class="alert alert-success">
-                <i class="far fa-check-circle" aria-hidden="true"></i> {{ session()->get('message') }}
-            </div>
-          </div>
-          <br>
-        @endif
-        @if(session()->has('error'))
-          <div class="col-md-12">
-            <div class="alert alert-danger">
-                <i class="fas fa-exclamation-circle" aria-hidden="true"></i> {{ session()->get('error') }}
-            </div>
-          </div>
-          <br>
-        @endif
+
+        @include('layouts.alert')
+        
         <div class="col-md-8">
             <div class="login">
                 <div class="login-header">
