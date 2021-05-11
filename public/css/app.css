@@ -17439,6 +17439,10 @@ a:hover {
   cursor: not-allowed;
 }
 
+.select2-container {
+  color: #212529;
+}
+
 .sidebar {
   width: 15%;
   float: right;
@@ -17624,7 +17628,6 @@ a:hover {
 
 .yt-stats {
   text-align: right;
-  margin-top: 20px;
   padding: 0 5px;
 }
 
@@ -17754,8 +17757,8 @@ a:hover {
   .nav-tabs {
     display: inline-block;
     width: 100%;
-    padding-left: 100px;
-    padding-right: 100px;
+    padding-left: 50px;
+    padding-right: 50px;
     text-align: center;
   }
 

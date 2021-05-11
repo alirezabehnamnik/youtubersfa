@@ -319,8 +319,11 @@ $width: 200px;
   }
 }
 
-
 .form-control:disabled, .form-control[readonly] {
     background-color: #a9a9a9;
     cursor: not-allowed;
+}
+
+.select2-container {
+    color: #212529;
 }

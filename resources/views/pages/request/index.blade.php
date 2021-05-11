@@ -35,7 +35,7 @@
                       شما باید فقط آی دی کانال را در این قسمت وارد کنید.
                       <br>
                       مثال:
-                      https://www.youtube.com/channel/<ga style="color:red;">UCK8sQmJBp8GCxrOtXWBpyEA</ga>
+                      youtube.com/channel/<ga style="color:red;">UCK8sQmJBp8GCxrOtXWBpyEA</ga>
                       <br>
                       آی دی کانال شما , قسمت قرمز رنگ می باشد.
                     </small>
