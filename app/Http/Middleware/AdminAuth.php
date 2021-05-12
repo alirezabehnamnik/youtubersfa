@@ -19,6 +19,6 @@ class AdminAuth
        if(Auth::guard('admins')->user()){
          return $next($request);
        }
-       return abort(401);
+       return redirect('admin/login');
      }
 }
