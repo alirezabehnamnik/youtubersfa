@@ -29,9 +29,5 @@ class AppServiceProvider extends ServiceProvider
         $data = Settings::first();
         $view->with('data', $data);
       });
-      view()->composer('layouts.profile', function ($view) {
-        $data = Settings::first();
-        $view->with('data', $data);
-      });
     }
 }
