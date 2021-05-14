@@ -9,6 +9,8 @@ use App\Models\Requests;
 use App\Models\Youtubers;
 use App\Models\Categories;
 use App\Models\Tags;
+use App\Models\User;
+
 use Intervention\Image\ImageManagerStatic as Image;
 
 class AdminController extends Controller
@@ -156,4 +158,11 @@ class AdminController extends Controller
         return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }
     }
+
+    public function showUsers()
+    {
+      $data = User::get();
+      return view('admin.manage.users.index', ['data' => $data]);
+    }
+
 }

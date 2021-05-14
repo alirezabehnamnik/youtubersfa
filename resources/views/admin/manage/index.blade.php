@@ -9,6 +9,9 @@
     <br>
     <br>
     <a href="{{route('admin_tags')}}" class="btn btn-md btn-success"> مدیریت تگ ها </a>
+    <br>
+    <br>
+    <a href="{{route('admin_users')}}" class="btn btn-md btn-success"> مدیریت کاربران </a>
 
 </div>
 @endsection
