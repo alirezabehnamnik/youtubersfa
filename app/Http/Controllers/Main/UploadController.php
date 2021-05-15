@@ -20,8 +20,11 @@ class UploadController extends Controller
   public function saveUpload(Request $request)
   {
     $check = UploadLogs::where('user_id', Auth::user()->id)->whereDate('created_at', Carbon::today())->get();
-    if ($check->count() >= Auth::user()->Vip->uploads) {
-      return redirect()->back()->with('info', 'تعداد مجاز آپلود شما به پایان رسیده است. برای ارتقای حساب با مدیریت در ارتباط باشید!');
+    if (!Auth::user()->vip_id) {
+      return redirect()->back()->with('warning', 'حساب شما مجاز به آپلود ویدئو نمی باشد. برای ارتقای حساب با مدیریت در ارتباط باشید!');
+    }
+    if ($check->count() >= Auth::user()->Vip->uploads && Auth::user()->Vip->uploads != 0) {
+      return redirect()->back()->with('warning', 'تعداد مجاز آپلود شما به پایان رسیده است. برای ارتقای حساب با مدیریت در ارتباط باشید!');
     }
     $validated = $request->validate([
       'title' => ['required', 'string', 'max:255'],
