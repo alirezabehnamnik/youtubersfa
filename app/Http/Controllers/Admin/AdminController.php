@@ -159,10 +159,4 @@ class AdminController extends Controller
       }
     }
 
-    public function showUsers()
-    {
-      $data = User::get();
-      return view('admin.manage.users.index', ['data' => $data]);
-    }
-
 }

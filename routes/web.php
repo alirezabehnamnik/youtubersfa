@@ -115,7 +115,9 @@ Route::group(['prefix' => 'admin'] , function() {
             Route::post('/a/save' , 'Admin\AdminController@saveAddTag')->name('admin_save_atag');
         });
         Route::group(['prefix' => 'users', 'middleware' => 'admin'] , function() {
-            Route::get('/' , 'Admin\AdminController@showUsers')->name('admin_users');
+            Route::get('/' , 'Admin\UserController@show')->name('admin_users');
+            Route::get('/vip/{id}' , 'Admin\UserController@editVip')->name('admin_edit_vip');
+            Route::post('/vip/save' , 'Admin\UserController@saveEditVip')->name('admin_save_edit_vip');
         });
     });
 });
