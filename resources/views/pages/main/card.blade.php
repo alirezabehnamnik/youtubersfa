@@ -25,7 +25,7 @@
           @endif
         </div>
         <div class="yt-rates">
-          نظرات کاربران:
+          امتیاز کاربران:
           @if (Auth::user())
             <a href="{{route('rate', ['id' => $v->id, 'type' => '1'])}}" data-toggle="tooltip" data-placement="top" title="امتیاز مثبت">
               <i class="far fa-thumbs-up {{!$v->hasUVote->isEmpty() ? 'vote-up' : 'text-success'}}" aria-hidden="true"></i> {{$v->UpVotes->count()}}
