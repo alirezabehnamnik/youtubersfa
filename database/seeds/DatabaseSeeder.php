@@ -16,5 +16,6 @@ class DatabaseSeeder extends Seeder
         // $this->call(TagsSeeder::class);
         // $this->call(AdminSeeder::class);
         // $this->call(SettingSeeder::class);
+        // $this->call(VipRanksSeeder::class);
     }
 }

@@ -23,6 +23,8 @@ class CreateUsersTable extends Migration
             $table->longtext('access_token');
             $table->string('channel');
             $table->string('favorites')->nullable();
+            $table->unsignedBigInteger('vip_id')->nullable();
+            $table->foreign('vip_id')->references('id')->on('vip_ranks');
             $table->rememberToken();
             $table->timestamps();
         });

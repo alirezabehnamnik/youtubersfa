@@ -93,6 +93,14 @@
                 </div>
                  مدیریت کانال
               </li>
+
+            <a href="{{route('upload')}}">
+              <li class="side-item {{ Request::is('profile/video/upload') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                 آپلود ویدئو
+              </li>
             </a>
 
             @if (Auth::user() && !Auth::user()->access_token)
@@ -155,22 +163,31 @@
               </div>
               <div class="col-sm-6 login-bar">
                 @if (Auth::user())
-                <span class="login-btn ml-2">
-                    {{Auth::user()->name}}
-                  , خوش آمدید. </span>
-                <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
-                  <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
-                </a>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                    @csrf
-                </form>
+                  @if (Auth::user()->vip_id)
+                    <span class="login-btn ml-2 vip-bar {{Auth::user()->Vip->title}} " data-toggle="tooltip" data-placement="top" title="سطح اکانت">
+                      {{Auth::user()->Vip->name}}
+                    </span>
+                  @else
+                    <span class="login-btn ml-2 vip-bar " data-toggle="tooltip" data-placement="top" title="سطح اکانت">
+                       معمولی
+                    </span>
+                  @endif
+                  <span class="login-btn ml-2">
+                      {{Auth::user()->name}}
+                    , خوش آمدید. </span>
+                  <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
+                    <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
+                  </a>
+                  <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                      @csrf
+                  </form>
                 @else
-                <a href="{{route('register')}}" class="login-btn" style="margin-left: 5px;">
-                  <i class="fas fa-user-plus" aria-hidden="true"></i> &nbsp; ثبت نام
-                </a>
-                <a href="{{route('login')}}" class="login-btn">
-                  <i class="fas fa-user-alt" aria-hidden="true"></i> &nbsp; ورود
-                </a>
+                  <a href="{{route('register')}}" class="login-btn" style="margin-left: 5px;">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i> &nbsp; ثبت نام
+                  </a>
+                  <a href="{{route('login')}}" class="login-btn">
+                    <i class="fas fa-user-alt" aria-hidden="true"></i> &nbsp; ورود
+                  </a>
                 @endif
               </div>
             </div>

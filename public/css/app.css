@@ -17206,7 +17206,7 @@ a:hover {
 .login-btn {
   font-size: 15px;
   background: #1f1f1f;
-  color: #fff !important;
+  color: #fff;
   padding: 10px 20px;
   border-radius: 100px;
 }
@@ -17441,6 +17441,27 @@ a:hover {
 
 .select2-container {
   color: #212529;
+}
+
+.vip-bar.bronze {
+  color: darkgoldenrod;
+}
+
+.vip-bar.silver {
+  color: silver;
+}
+
+.vip-bar.gold {
+  color: gold;
+}
+
+.vip-bar.special {
+  color: aqua;
+}
+
+.vip-bar:before {
+  content: "\25CF";
+  border-radius: 100%;
 }
 
 .sidebar {
