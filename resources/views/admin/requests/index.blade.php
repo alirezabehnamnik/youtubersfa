@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-  
+
   @include('layouts.alert')
 
     <table class="table table-hover table-bordered table-dark">
@@ -28,5 +28,6 @@
         @endforeach
       </tbody>
     </table>
+    {{$data->links()}}
 </div>
 @endsection

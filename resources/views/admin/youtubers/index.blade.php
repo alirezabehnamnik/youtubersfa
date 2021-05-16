@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-  
+
   @include('layouts.alert')
 
     <div class="">
@@ -40,6 +40,7 @@
                 @include('admin.youtubers.tables.fa')
             </tbody>
           </table>
+          {{$fa->links()}}
         </div>
         <div class="tab-pane" id="en" role="tabpanel">
           <table class="table table-hover table-bordered table-dark">
@@ -59,6 +60,7 @@
                 @include('admin.youtubers.tables.en')
             </tbody>
           </table>
+          {{$en->links()}}
         </div>
       </div>
     </div>

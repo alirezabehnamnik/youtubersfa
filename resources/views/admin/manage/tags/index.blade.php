@@ -4,7 +4,7 @@
 <div class="container">
 
   @include('layouts.alert')
-  
+
     <a href="{{route('admin_atag')}}" class="btn btn-md btn-success">
         افزودن
     </a>
@@ -34,5 +34,6 @@
         @endforeach
       </tbody>
     </table>
+    {{$data->links()}}
 </div>
 @endsection

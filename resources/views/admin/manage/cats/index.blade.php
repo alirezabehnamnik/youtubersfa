@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-  
+
   @include('layouts.alert')
 
     <a href="{{route('admin_acat')}}" class="btn btn-md btn-success">
@@ -32,5 +32,6 @@
         @endforeach
       </tbody>
     </table>
+    {{$data->links()}}
 </div>
 @endsection

@@ -28,7 +28,7 @@ class AdminController extends Controller
 
     public function showCats()
     {
-      $data = Categories::get();
+      $data = Categories::paginate(20);
       return view('admin.manage.cats.index', ['data' => $data]);
     }
 
@@ -93,7 +93,7 @@ class AdminController extends Controller
 
     public function showTags()
     {
-      $data = Tags::get();
+      $data = Tags::paginate(20);
       return view('admin.manage.tags.index', ['data' => $data]);
     }
 

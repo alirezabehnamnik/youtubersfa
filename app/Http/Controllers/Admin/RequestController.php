@@ -19,7 +19,7 @@ class RequestController extends Controller
 {
   public function requests()
   {
-    $data = Requests::get();
+    $data = Requests::paginate(20);
     return view('admin/requests/index',  ['data' => $data]);
   }
 

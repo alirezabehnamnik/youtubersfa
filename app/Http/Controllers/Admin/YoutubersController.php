@@ -12,8 +12,8 @@ class YoutubersController extends Controller
 {
   public function youtubers()
   {
-    $fa = Youtubers::where('region', 'fa')->get();
-    $en = Youtubers::where('region', 'en')->get();
+    $fa = Youtubers::where('region', 'fa')->paginate(20);
+    $en = Youtubers::where('region', 'en')->paginate(20);
     return view('admin/youtubers/index', ['fa' => $fa, 'en' => $en]);
   }
 
