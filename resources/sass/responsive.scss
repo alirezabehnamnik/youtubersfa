@@ -8,12 +8,16 @@
   z-index: 9;
 }
 
+.collapse-sidenav {
+  display: none;
+}
+
 @media only screen and (max-width: 1024px) {
   .sidebar {
     width: 75% !important;
     right: -75%;
   }
-  .collapse-sidebar {
+  .collapse-sidenav {
     display: block !important;
   }
   .blk {
