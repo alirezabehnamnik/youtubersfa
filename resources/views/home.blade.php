@@ -10,7 +10,7 @@
 <div class="container">
 
   @include('layouts.alert')
-  
+
   <!-- Main Body -->
   <div class="">
     <ul class="nav nav-tabs justify-content-center" role="tablist">
@@ -62,4 +62,9 @@
     </div>
   </div>
 </div>
+
+@section('pagescript')
+    <script src="{{asset('js/jscroll.js')}}" defer></script>
+@endsection
+
 @endsection
