@@ -14,7 +14,17 @@ class UserController extends Controller
 {
     public function show()
     {
-      $data = User::get();
+      $data = User::paginate(20);
+      return view('admin.manage.users.index', ['data' => $data]);
+    }
+
+    public function search(Request $request)
+    {
+      $data = User::
+                    where('name', 'like', '%'.$request['search'].'%')
+                    ->orWhere('username', 'like', '%'.$request['search'].'%')
+                    ->orWhere('email', 'like', '%'.$request['search'].'%')
+                    ->paginate(20);
       return view('admin.manage.users.index', ['data' => $data]);
     }
 

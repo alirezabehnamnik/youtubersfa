@@ -80,7 +80,10 @@ Route::group(['prefix' => 'admin'] , function() {
     });
     // Youtubers
     Route::group(['prefix' => 'youtubers', 'middleware' => 'admin'] , function() {
-        Route::get('/' , 'Admin\YoutubersController@youtubers')->name('admin_yt');
+        Route::get('/' , 'Admin\YoutubersController@youtubers')->name('admin_yt_fa');
+        Route::get('/search' , 'Admin\YoutubersController@searchFa')->name('admin_yt_fa_search');
+        Route::get('/en' , 'Admin\YoutubersController@youtubersEn')->name('admin_yt_en');
+        Route::get('/en/search' , 'Admin\YoutubersController@searchEn')->name('admin_yt_en_search');
         Route::get('/t/{id}' , 'Admin\YoutubersController@youtubersTop')->name('admin_yt_top');
         Route::get('/ut/{id}' , 'Admin\YoutubersController@youtubersUnTop')->name('admin_yt_utop');
         Route::get('/v/{id}' , 'Admin\YoutubersController@youtubersVip')->name('admin_yt_vip');
@@ -116,6 +119,7 @@ Route::group(['prefix' => 'admin'] , function() {
         });
         Route::group(['prefix' => 'users', 'middleware' => 'admin'] , function() {
             Route::get('/' , 'Admin\UserController@show')->name('admin_users');
+            Route::get('/search' , 'Admin\UserController@search')->name('admin_users_search');
             Route::get('/vip/{id}' , 'Admin\UserController@editVip')->name('admin_edit_vip');
             Route::post('/vip/save' , 'Admin\UserController@saveEditVip')->name('admin_save_edit_vip');
         });

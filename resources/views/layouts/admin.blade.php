@@ -57,12 +57,21 @@
               </li>
             </a>
 
-            <a href="{{route('admin_yt')}}">
+            <a href="{{route('admin_yt_fa')}}">
               <li class="side-item {{ Request::is('admin/youtubers') ? 'active' : '' }}">
                 <div class="side-icon">
                   <i class="fas fa-list"></i>
                 </div>
-                 لیست کانال ها
+                 لیست کانال های فارسی
+               </li>
+            </a>
+
+            <a href="{{route('admin_yt_en')}}">
+              <li class="side-item {{ Request::is('admin/youtubers/en') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-list"></i>
+                </div>
+                 لیست کانال ها خارجی
                </li>
             </a>
 

@@ -12,9 +12,25 @@ class YoutubersController extends Controller
 {
   public function youtubers()
   {
-    $fa = Youtubers::where('region', 'fa')->paginate(20);
-    $en = Youtubers::where('region', 'en')->paginate(20);
-    return view('admin/youtubers/index', ['fa' => $fa, 'en' => $en]);
+    $data = Youtubers::where('region', 'fa')->paginate(20);
+    return view('admin/youtubers/fa', ['data' => $data]);
+  }
+
+  public function searchFa(Request $request)
+  {
+    $data = Youtubers::where('region', 'fa')->where('title', 'like', '%'.$request['search'].'%')->paginate(20);
+    return view('admin/youtubers/fa', ['data' => $data]);
+  }
+  public function youtubersEn()
+  {
+    $data = Youtubers::where('region', 'en')->paginate(20);
+    return view('admin/youtubers/en', ['data' => $data]);
+  }
+
+  public function searchEn(Request $request)
+  {
+    $data = Youtubers::where('region', 'en')->where('title', 'like', '%'.$request['search'].'%')->paginate(20);
+    return view('admin/youtubers/en', ['data' => $data]);
   }
 
   public function youtubersTop($id)
