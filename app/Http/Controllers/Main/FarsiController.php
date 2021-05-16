@@ -59,9 +59,6 @@ class FarsiController extends Controller
 
     public function requestSave(Request $request)
     {
-      if ($request['tags']) {
-        $tags = json_encode($request->tags);
-      }
       $sql = Youtubers::where('url', $request["url"])->first();
       $sqll = Requests::where('url', $request["url"])->first();
       if ($sql || $sqll) {
@@ -70,8 +67,6 @@ class FarsiController extends Controller
         unset($request['_token']);
         $sql = Requests::create([
             'url' => $request['url'],
-            'category_id' => $request['category_id'],
-            'tags' => $tags
         ]);
         return redirect()->back()->with('message', 'کانال با موفقیت ثبت شد.');
       }
