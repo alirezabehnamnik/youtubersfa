@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8bbc0d497e817948d1f2bdfaf307b53c",
+    "content-hash": "7cab25d0b0dc5b4adc873b67c23d37e0",
     "packages": [
         {
             "name": "alaouy/youtube",
@@ -2391,6 +2391,67 @@
                 }
             ],
             "time": "2021-03-10T13:58:31+00:00"
+        },
+        {
+            "name": "pishran/zarinpal",
+            "version": "v2.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/pishran/Zarinpal.git",
+                "reference": "74375e1e031eaa10c7f30ff7f7e8f3cda74e025d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/pishran/Zarinpal/zipball/74375e1e031eaa10c7f30ff7f7e8f3cda74e025d",
+                "reference": "74375e1e031eaa10c7f30ff7f7e8f3cda74e025d",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
+                "laravel/framework": "^5.6 | ^5.7 | ^5.8 | ^6.0 | 7.* | ^8.0",
+                "php": "^7.1|^8.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Pishran\\Zarinpal\\ServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Pishran\\Zarinpal\\": "src/"
+                },
+                "files": [
+                    "src/helpers.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Farid Aghili",
+                    "email": "farid@pishranit.ir",
+                    "homepage": "https://www.faridaghili.ir",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Zarinpal library for Laravel.",
+            "homepage": "https://github.com/pishran/zarinpal",
+            "keywords": [
+                "laravel",
+                "payment",
+                "zarinpal"
+            ],
+            "support": {
+                "issues": "https://github.com/pishran/Zarinpal/issues",
+                "source": "https://github.com/pishran/Zarinpal/tree/v2.3"
+            },
+            "time": "2021-01-08T16:05:20+00:00"
         },
         {
             "name": "psr/cache",

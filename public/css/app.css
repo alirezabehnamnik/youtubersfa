@@ -17743,6 +17743,129 @@ a:hover {
   border-radius: 100%;
 }
 
+.st-image {
+  position: absolute;
+  top: -60px;
+  width: 128px;
+  right: 0;
+  left: 0;
+  margin: auto;
+  background: #181818;
+  padding: 20px 7px 0px 7px;
+  border-radius: 100%;
+  font-size: 70px;
+  text-align: center;
+}
+
+.st-image.bronze {
+  color: darkgoldenrod;
+}
+
+.st-image.silver {
+  color: silver;
+}
+
+.st-image.gold {
+  color: gold;
+}
+
+.st-image.special {
+  color: aqua;
+}
+
+.st-text {
+  padding: 5px;
+  margin-top: 64px;
+}
+
+.st-name {
+  font-size: 1.3rem;
+  text-align: center;
+  padding: 5px;
+  margin: 5px auto;
+  direction: ltr;
+}
+
+.st-desc {
+  font-size: 0.8rem;
+  opacity: 0.4;
+  text-align: right;
+  min-height: 70px;
+}
+
+.st-link {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+}
+
+.btn-custom-shop {
+  border-radius: 100px;
+  padding: 10px 15px;
+  margin-left: 5px;
+}
+
+.st-stats {
+  text-align: right;
+  padding: 0 5px;
+}
+
+.st-stats .st-stat {
+  background: #444444;
+  float: right;
+  padding-left: 10px;
+  border-radius: 100px;
+  margin-left: 5px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.st-stats .st-icon {
+  margin-left: 5px;
+  background: #5d5a5a;
+  padding: 10px 14px;
+  border-radius: 100%;
+}
+
+.st-stats a {
+  color: #dadada;
+}
+
+.st-stats a:hover {
+  color: #dadada;
+}
+
+.st-badge {
+  float: left;
+  top: -15px;
+  position: relative;
+  left: 5px;
+}
+
+.st-badge a {
+  color: #FFF;
+}
+
+.st-badge a:hover {
+  color: #FFF;
+}
+
+.vip-color.bronze {
+  color: darkgoldenrod;
+}
+
+.vip-color.silver {
+  color: silver;
+}
+
+.vip-color.gold {
+  color: gold;
+}
+
+.vip-color.special {
+  color: aqua;
+}
+
 .hidden {
   display: none !important;
 }

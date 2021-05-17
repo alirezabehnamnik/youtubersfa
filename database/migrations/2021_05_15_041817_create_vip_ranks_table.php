@@ -18,6 +18,8 @@ class CreateVipRanksTable extends Migration
             $table->string('name');
             $table->string('title');
             $table->Integer('uploads');
+            $table->Integer('price');
+            $table->Integer('price3');
             $table->timestamps();
         });
     }

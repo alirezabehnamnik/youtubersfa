@@ -17,7 +17,8 @@
         "intervention/image": "^2.5",
         "laravel/framework": "^7.29",
         "laravel/tinker": "^2.5",
-        "laravel/ui": "^2.5"
+        "laravel/ui": "^2.5",
+        "pishran/zarinpal": "^2.3"
     },
     "require-dev": {
         "facade/ignition": "^2.0",

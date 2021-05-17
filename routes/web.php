@@ -53,6 +53,14 @@ Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
     Route::get('/auth/back', 'Auth\OAuthController@authback');
 });
 
+// Profile Routes
+Route::group(['prefix' => 'store'] , function() {
+    Route::get('/' , 'Main\StoreController@index')->name('store');
+    Route::get('/purchase/{id}' , 'Main\StoreController@purchase')->name('store_purchase');
+    Route::post('/pay' , 'Main\StoreController@pay')->name('store_pay');
+    Route::post('/pay/back' , 'Main\StoreController@payBack')->name('store_pay_back');
+});
+
 // Get Tags base on category
 Route::get('/cat/{id}','Admin\AdminController@getTags');
 

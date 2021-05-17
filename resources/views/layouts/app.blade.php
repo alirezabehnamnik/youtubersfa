@@ -75,6 +75,15 @@
             </li>
           </a>
 
+          <a href="{{route('store')}}">
+            <li class="side-item {{ Request::is('store') ? 'active' : '' }}">
+              <div class="side-icon">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+               فروشگاه
+            </li>
+          </a>
+
           @if (Auth::user())
             <hr>
 
