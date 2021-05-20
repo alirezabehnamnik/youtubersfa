@@ -37,20 +37,15 @@
                 </div>
             </div>
 
-            <div class="form-group row">
-                <label for="desc" class="col-md-2 col-form-label text-md-right">{{ __('توضیحات') }}</label>
-
-                <div class="col-md-9">
-                    <textarea id="desc" class="form-control" rows="5" name="desc" placeholder="...">  </textarea>
-                </div>
-            </div>
-
 
             <hr>
             <br>
             <div class="form-group row mb-0">
                 <div class="col-md-12 text-center">
-                    <button type="submit" class="btn btn-md btn-success">
+                    <a href="{{ url()->previous() }}" class="btn btn-md btn-danger login-button">
+                         {{ __('بازگشت') }}
+                    </a>
+                    <button type="submit" class="btn btn-md btn-primary login-button">
                         <i class="fas fa-shopping-cart" aria-hidden="true"></i> {{ __('پرداخت') }}
                     </button>
                 </div>

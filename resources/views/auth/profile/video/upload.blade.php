@@ -73,8 +73,8 @@
 
               <hr>
               <div class="form-group row mb-0">
-                  <div class="col-md-6 offset-md-4">
-                      <button type="submit" class="btn btn-success">
+                  <div class="col-md-12 text-center">
+                      <button type="submit" class="btn btn-primary login-button">
                         <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> {{ __('بارگذاری') }}
                       </button>
                   </div>

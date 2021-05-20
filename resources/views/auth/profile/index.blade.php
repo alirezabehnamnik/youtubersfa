@@ -65,12 +65,12 @@
               </div>
               <hr>
               <div class="form-group row mb-0">
-                  <div class="col-md-6 offset-md-4">
-                      <button type="submit" class="btn btn-success">
+                  <div class="col-md-12 text-center">
+                      <button type="submit" class="btn btn-primary login-button">
                         <i class="fas fa-pencil-alt" aria-hidden="true"></i> {{ __('ویرایش') }}
                       </button>
                       @if (Auth::user()->access_token)
-                        <a href="{{route('auth')}}" class="btn btn-md btn-primary"> <i class="fab fa-google" aria-hidden="true"></i> اتصال مجدد به حساب گوگل </a>
+                        <a href="{{route('auth')}}" class="btn btn-md btn-warning login-button"> <i class="fab fa-google" aria-hidden="true"></i> اتصال مجدد به حساب گوگل </a>
                       @endif
                   </div>
               </div>
@@ -120,8 +120,8 @@
 
               <hr>
               <div class="form-group row mb-0">
-                  <div class="col-md-6 offset-md-4">
-                      <button type="submit" class="btn btn-success">
+                  <div class="col-md-12 text-center">
+                      <button type="submit" class="btn btn-primary login-button">
                         {{ __('ثبت') }}
                       </button>
                   </div>

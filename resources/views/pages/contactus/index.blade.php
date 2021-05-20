@@ -20,7 +20,7 @@
           </div>
           <div class="yt-link text-center">
             <a href="https://t.me/reysin_admin" target="_blank">
-              <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-comment" aria-hidden="true"></i> ارسال پیام </button>
+              <button type="button" class="btn btn-md btn-danger btn-custom" style="width:50%;" name="button"> <i class="fas fa-comment" aria-hidden="true"></i> ارسال پیام </button>
             </a>
           </div>
         </div>
@@ -38,7 +38,7 @@
           </div>
           <div class="yt-link text-center">
             <a href="https://discord.com/users/201378229158674435" target="_blank">
-              <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-comment" aria-hidden="true"></i> ارسال پیام </button>
+              <button type="button" class="btn btn-md btn-danger btn-custom" style="width:50%;" name="button"> <i class="fas fa-comment" aria-hidden="true"></i> ارسال پیام </button>
             </a>
           </div>
         </div>
@@ -56,7 +56,7 @@
           </div>
           <div class="yt-link text-center">
             <a href="https://www.instagram.com/youtuberfa_ir/" target="_blank">
-              <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-eye" aria-hidden="true"></i> مشاهده </button>
+              <button type="button" class="btn btn-md btn-danger btn-custom" style="width:50%;" name="button"> <i class="fas fa-eye" aria-hidden="true"></i> مشاهده </button>
             </a>
           </div>
         </div>

@@ -17579,6 +17579,12 @@ a:hover {
   font-size: 17px;
 }
 
+.login-button {
+  border-radius: 100px;
+  width: 30%;
+  padding: 10px;
+}
+
 .box-dark {
   background: #202020;
   color: #FFF;
@@ -17810,6 +17816,7 @@ a:hover {
   border-radius: 100px;
   padding: 10px 15px;
   margin-left: 5px;
+  width: 50%;
 }
 
 .st-stats {
