@@ -75,12 +75,12 @@
             </li>
           </a>
 
-          <a href="{{route('store')}}">
+          <a href="#">
             <li class="side-item {{ Request::is('store') ? 'active' : '' }}">
               <div class="side-icon">
                 <i class="fas fa-shopping-cart"></i>
               </div>
-               فروشگاه
+               فروشگاه (به زودی)
             </li>
           </a>
 
