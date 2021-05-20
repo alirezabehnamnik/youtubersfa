@@ -86,6 +86,6 @@ class YoutubersController extends Controller
     $channel = Clicks::where('type', 'channel')->where('youtuber_id', $id)->get();
     $activities = Clicks::where('type', 'activities')->where('youtuber_id', $id)->get();
     $video = Clicks::where('type', 'video')->where('youtuber_id', $id)->get();
-    return view('admin.youtubers.activities', ['channel' => $channel, 'activities' => $activities, 'video' => $video]);
+    return view('admin.youtubers.activities.index', ['channel' => $channel, 'activities' => $activities, 'video' => $video]);
   }
 }

@@ -12,36 +12,34 @@
   @include('layouts.alert')
 
   <!-- Main Body -->
-  <div class="">
-    <ul class="nav nav-tabs justify-content-center" role="tablist">
+  <ul class="nav nav-tabs justify-content-center" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link active" data-toggle="tab" href="#all" role="tab">
+        @if (request()->get('search'))
+          <i class="fas fa-search" aria-hidden="true"></i> نتیجه جستجو
+        @else
+          <i class="fab fa-youtube" aria-hidden="true"></i> تمامی کانال ها
+        @endif
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-toggle="tab" href="#top" role="tab">
+        <i class="fas fa-crown" aria-hidden="true"></i> پرطرفدار ها
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" data-toggle="tab" href="#vip" role="tab">
+        <i class="fas fa-star" aria-hidden="true"></i> پیشنهادات سایت
+      </a>
+    </li>
+    @if (Auth::user() && isset(Auth::user()->favorites))
       <li class="nav-item">
-        <a class="nav-link active" data-toggle="tab" href="#all" role="tab">
-          @if (request()->get('search'))
-            <i class="fas fa-search" aria-hidden="true"></i> نتیجه جستجو
-          @else
-            <i class="fab fa-youtube" aria-hidden="true"></i> تمامی کانال ها
-          @endif
+        <a class="nav-link" data-toggle="tab" href="#fav" role="tab">
+          <i class="fas fa-heart" aria-hidden="true"></i> کانال های مورد علاقه
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" data-toggle="tab" href="#top" role="tab">
-          <i class="fas fa-crown" aria-hidden="true"></i> پرطرفدار ها
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" data-toggle="tab" href="#vip" role="tab">
-          <i class="fas fa-star" aria-hidden="true"></i> پیشنهادات سایت
-        </a>
-      </li>
-      @if (Auth::user() && isset(Auth::user()->favorites))
-        <li class="nav-item">
-          <a class="nav-link" data-toggle="tab" href="#fav" role="tab">
-            <i class="fas fa-heart" aria-hidden="true"></i> کانال های مورد علاقه
-          </a>
-        </li>
-      @endif
-    </ul>
-  </div>
+    @endif
+  </ul>
   <div class="card-body">
     <!-- Tab panes -->
     <div class="tab-content text-center">
