@@ -19,10 +19,10 @@ class UploadController extends Controller
 
   public function saveUpload(Request $request)
   {
-    $check = UploadLogs::where('user_id', Auth::user()->id)->whereDate('created_at', Carbon::today())->get();
     if (!Auth::user()->vip_id) {
       return redirect()->back()->with('warning', 'حساب شما مجاز به آپلود ویدئو نمی باشد. برای ارتقای حساب با مدیریت در ارتباط باشید!');
     }
+    $check = UploadLogs::where('user_id', Auth::user()->id)->whereDate('created_at', Carbon::today())->get();
     if ($check->count() >= Auth::user()->Vip->uploads && Auth::user()->Vip->uploads != 0) {
       return redirect()->back()->with('warning', 'تعداد مجاز آپلود شما به پایان رسیده است. برای ارتقای حساب با مدیریت در ارتباط باشید!');
     }
@@ -48,7 +48,7 @@ class UploadController extends Controller
       'video_status'=>"unlisted"
     );
     $videoServiceObject  = new VideoService;
-    // $response = $videoServiceObject->uploadVideo($googleToken, $videoPath, $data);
+    $response = $videoServiceObject->uploadVideo($googleToken, $videoPath, $data);
     $response = true;
     if ($response) {
       $log = UploadLogs::create([

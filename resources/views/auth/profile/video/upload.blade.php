@@ -6,12 +6,6 @@
 
 <div class="container" style="color: #FFF;">
 
-  <div class="col-md-12">
-    <div class="alert alert-danger">
-        <i class="fas fa-exclamation-circle" aria-hidden="true"></i>  **********************ای پی آی موقتا غیر فعال است*************************
-    </div>
-  </div>
-
   @include('layouts.alert')
 
   <div class="row justify-content-center">
