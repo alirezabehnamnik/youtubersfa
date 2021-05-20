@@ -110,6 +110,17 @@ a:hover {
     color: #fff;
     padding: 10px 20px;
     border-radius: 100px;
+    box-shadow: inset 0px 0px 0px 0px #000000;
+    -webkit-transition: all 0.3s ease-in-out;
+    -moz-transition: all 0.3s ease-in-out;
+    -ms-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+
+.login-btn:hover {
+    color: #FFF;
+    box-shadow: inset 0px 0px 10px 0px #000000;
 }
 
 .up-text {

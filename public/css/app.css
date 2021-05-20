@@ -17209,6 +17209,13 @@ a:hover {
   color: #fff;
   padding: 10px 20px;
   border-radius: 100px;
+  box-shadow: inset 0px 0px 0px 0px #000000;
+  transition: all 0.3s ease-in-out;
+}
+
+.login-btn:hover {
+  color: #FFF;
+  box-shadow: inset 0px 0px 10px 0px #000000;
 }
 
 .up-text {
