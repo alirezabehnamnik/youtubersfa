@@ -17880,6 +17880,48 @@ a:hover {
   color: aqua;
 }
 
+.ticket-status {
+  border-radius: 100px;
+  padding: 5px 20px;
+}
+
+.ticket-status.open {
+  background-color: #38c172;
+}
+
+.ticket-status.admin-answer {
+  background-color: #ffed4a;
+  color: #675d08;
+}
+
+.ticket-status.user-answer {
+  background-color: #3490dc;
+}
+
+.ticket-status.pending {
+  background-color: #9c4dcc;
+}
+
+.ticket-status.closed {
+  background-color: #e3342f;
+}
+
+.ticket-box {
+  background-color: #1f1f1f;
+}
+
+.ticket-header {
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.ticket-name {
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
 .hidden {
   display: none !important;
 }

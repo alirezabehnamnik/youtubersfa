@@ -231,6 +231,9 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
         'Image' => Intervention\Image\Facades\Image::class,
         'Youtube' => Alaouy\Youtube\Facades\Youtube::class,
+        // JDate
+        'jDate' => Morilog\Jalali\Facades\jDate::class,
+        'jDateTime' => Morilog\Jalali\Facades\jDateTime::class,
     ],
 
 ];

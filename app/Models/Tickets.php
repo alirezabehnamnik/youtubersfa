@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+use App\Models\Departments;
+use App\Models\User;
+
+class Tickets extends Model
+{
+    protected $table = 'tickets';
+
+      /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+      'user_id', 'department_id', 'title', 'question', 'attachments', 'status'
+    ];
+
+    public function Department()
+    {
+        return $this->hasOne(Departments::class, 'id', 'department_id');
+    }
+    public function User()
+    {
+        return $this->hasOne(User::class, 'id');
+    }
+}

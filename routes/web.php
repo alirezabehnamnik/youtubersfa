@@ -17,6 +17,12 @@ Route::get('/ccareza', function() {
     $exitCode = Artisan::call('cache:clear');
 })->middleware('admin');
 
+// Profile Routes
+Route::group(['prefix' => 'ticket', 'middleware' => 'auth'] , function() {
+    Route::get('/' , 'Ticket\UserController@show')->name('ticket');
+    Route::get('/search' , 'Ticket\UserController@search')->name('ticket_search');
+    Route::get('/{id}' , 'Ticket\UserController@showTicket')->name('ticket_show');
+});
 
 // Farsi Routes
 Route::get('/', 'Main\FarsiController@index')->name('home');

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Tags extends Model
 {
-      protected $table = 'tags';
+    protected $table = 'tags';
 
       /**
      * The attributes that are mass assignable.

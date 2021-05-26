@@ -96,6 +96,15 @@
               </li>
             </a>
 
+            <a href="{{route('ticket')}}">
+              <li class="side-item {{ Request::is('ticket') ? 'active' : '' }}">
+                <div class="side-icon">
+                  <i class="fas fa-user-cog"></i>
+                </div>
+                 سیستم پشتیبانی
+              </li>
+            </a>
+
             <a href="{{route('yt_channel')}}">
               <li class="side-item {{ Request::is('profile/channel/edit') ? 'active' : '' }}">
                 <div class="side-icon">
@@ -143,7 +152,7 @@
             <!-- Top bars -->
             <div class="top-bar row">
               <div class="col-sm-6 search-bar">
-                @if (request()->path() == '/' || request()->get('search') || request()->path() == 'en')
+                @if (request()->path() == '/' || request()->path() == 'en' || request()->path() == 's')
                   @if (request()->path() == 'en')
                     <form class="form-inline" method="GET" action="{{ route('en_search')}}">
                   @else
