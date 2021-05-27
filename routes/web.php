@@ -17,6 +17,11 @@ Route::get('/ccareza', function() {
     $exitCode = Artisan::call('cache:clear');
 })->middleware('admin');
 
+// Shop Routes
+Route::group(['prefix' => 'shop'] , function() {
+    Route::get('/' , 'Shop\MainController@show')->name('shop');
+});
+
 // Profile Routes
 Route::group(['prefix' => 'ticket', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Main\TicketController@show')->name('ticket');
