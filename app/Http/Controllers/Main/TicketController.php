@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Ticket;
+namespace App\Http\Controllers\Main;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -11,7 +11,7 @@ use Carbon\Carbon;
 use App\Models\Tickets;
 use App\Models\TicketAnswers;
 
-class UserController extends Controller
+class TicketController extends Controller
 {
     public function show()
     {
