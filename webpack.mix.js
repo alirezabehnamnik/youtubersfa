@@ -19,5 +19,6 @@ mix
     .sass('resources/sass/app.scss', 'public/css')
     .copy('resources/assets/images' , 'public/images', false)
     .copy('resources/assets/fonts' , 'public/fonts', false)
+    .copy('resources/js/ckeditor' , 'public/js/ckeditor', false)
     .copy('resources/js/jscroll' , 'public/js', false)
     ;

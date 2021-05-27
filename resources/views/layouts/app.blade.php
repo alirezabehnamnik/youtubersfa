@@ -11,6 +11,8 @@
     <title> @yield('pageTitle') - {{ config('app.name', 'Laravel') }} </title>
 
     <!-- Scripts -->
+    <script src="{{ asset('js/ckeditor/ckeditor.js') }}"></script>
+    <script src="{{ asset('js/ckeditor/translations/fa.js') }}"></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     @yield('pagescript')
 
@@ -99,7 +101,7 @@
             <a href="{{route('ticket')}}">
               <li class="side-item {{ Request::is('ticket') ? 'active' : '' }}">
                 <div class="side-icon">
-                  <i class="fas fa-user-cog"></i>
+                  <i class="far fa-envelope"></i>
                 </div>
                  سیستم پشتیبانی
               </li>

@@ -22,6 +22,7 @@ Route::group(['prefix' => 'ticket', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Ticket\UserController@show')->name('ticket');
     Route::get('/search' , 'Ticket\UserController@search')->name('ticket_search');
     Route::get('/{id}' , 'Ticket\UserController@showTicket')->name('ticket_show');
+    Route::post('/{id}/save' , 'Ticket\UserController@saveAnswer')->name('ticket_save_answer');
 });
 
 // Farsi Routes

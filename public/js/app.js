@@ -49898,6 +49898,17 @@ $(document).ready(function () {
   });
   $(".collapse-sidenav").click(function () {
     $(".sidebar").toggleClass("showSideNav");
+  }); // CKEditor
+
+  ClassicEditor.create(document.querySelector('#editor'), {
+    toolbar: ['bold', 'BulletedList', 'numberedList'],
+    language: 'fa',
+    height: '25em' // removePlugins: ['link', 'blockQuote', 'mediaEmbed', 'image' ],
+
+  }).then(function (editor) {
+    window.editor = editor;
+  })["catch"](function (err) {
+    console.error(err.stack);
   });
 });
 

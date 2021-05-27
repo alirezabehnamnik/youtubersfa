@@ -20,7 +20,7 @@ class CreateTicketsTable extends Migration
             $table->unsignedBigInteger('department_id');
             $table->foreign('department_id')->references('id')->on('departments');
             $table->string('title');
-            $table->string('question');
+            $table->longtext('question');
             $table->string('attachments')->nullable();
             $table->unsignedSmallInteger('status')->default(1); // 1: Opened / 2: Admin Answer / 3: User Answer / 4: Pending / 5: closed
             $table->timestamps();

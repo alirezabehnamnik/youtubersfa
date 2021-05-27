@@ -17922,6 +17922,19 @@ a:hover {
   border-radius: 5px;
 }
 
+.ck[dir=rtl],
+.ck[dir=rtl] .ck {
+  font-family: "ISans";
+}
+
+.ck.ck-editor__main > .ck-editor__editable {
+  color: #000;
+}
+
+.ck-content {
+  height: 20em;
+}
+
 .hidden {
   display: none !important;
 }

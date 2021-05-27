@@ -20,6 +20,10 @@ class Tickets extends Model
       'user_id', 'department_id', 'title', 'question', 'attachments', 'status'
     ];
 
+    protected $casts = [
+        'attachments' => 'array',
+    ];
+
     public function Department()
     {
         return $this->hasOne(Departments::class, 'id', 'department_id');

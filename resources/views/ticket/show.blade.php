@@ -19,12 +19,65 @@
         <div class="card-body">
           <h5 class="card-title">  </h5>
           <p class="card-text">
-            {{$data->question}}
+            {!! $data->question !!}
           </p>
+          <hr>
+          فایل پیوست:
+              @if ($data->attachments)
+                @foreach ($data->attachments as $v => $k)
+                  <a href="/images/attachments/{{$k}}" target="_blank">
+                    <i class="fas fa-file-image" aria-hidden="true"></i> فایل پیوست {{$v+1}}
+                  </a>
+                  &nbsp;
+                @endforeach
+              @else
+                -
+              @endif
         </div>
       </div>
     </div>
   </div>
+
+  @if ($answers)
+    <h5> پاسخ ها </h5>
+    <hr>
+    @foreach ($answers as $v)
+      <div class="row">
+        <div class="col-12">
+          <div class="card ticket-box">
+            <div class="ticket-header">
+              <span class="ticket-name {{$v->is_admin ? 'bg-warning' : 'bg-primary'}}">
+                @if ($v->is_admin == 0)
+                  <i class="fas fa-user" aria-hidden="true"></i> کاربر {{Auth::user()->username}}
+                @elseif ($v->is_admin == 1)
+                  <i class="fas fa-user-tie" aria-hidden="true"></i> مدیریت
+                @endif
+              </span>
+              <span style="float:left;direction: ltr"> {{jdate($v->created_at)->format('Y/m/d H:m:s')}} </span>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">  </h5>
+              <p class="card-text">
+                {!! $v->message !!}
+              </p>
+              <hr>
+              فایل پیوست:
+                  @if ($v->attachments)
+                    @foreach ($v->attachments as $b => $k)
+                      <a href="/images/attachments/{{$k}}" target="_blank">
+                        <i class="fas fa-file-image" aria-hidden="true"></i> فایل پیوست {{$b+1}}
+                      </a>
+                      &nbsp;
+                    @endforeach
+                  @else
+                    -
+                  @endif
+            </div>
+          </div>
+        </div>
+      </div>
+    @endforeach
+  @endif
 
   <div id="accordion">
     <div class="card ticket-box">
@@ -38,7 +91,52 @@
 
       <div id="collapseOne" class="collapse hide" aria-labelledby="headingOne" data-parent="#accordion">
         <div class="card-body">
-          Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus labore sustainable VHS.
+
+          <form method="POST" action="{{ route('ticket_save_answer', ['id' => $data->id]) }}" enctype="multipart/form-data">
+              @csrf
+
+              <div class="form-group row">
+                  <label for="message" class="col-md-2 col-form-label text-md-right">{{ __('پیام:') }} </label>
+
+                  <div class="col-md-10">
+                      <textarea name="message" id="editor" class="form-control @error('message') is-invalid @enderror" aria-label="With textarea" rows="5"> {{ old('message') }} </textarea>
+
+                      @error('message')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
+              <div class="form-group row">
+                  <label for="attachment" class="col-md-2 col-form-label text-md-right">{{ __('تصویر پیوست:') }} </label>
+
+                  <div class="col-md-10">
+                      <input id="attachment" type="file" class="form-control @error('attachment') is-invalid @enderror" name="attachment[]" multiple>
+                      <small> درصورت نیاز مدارک خود را برای ما ارسال کنید </small>
+                      <br>
+                      <small> حداکثر حجم مجاز 2MB می باشد </small>
+                      <br>
+                      <small> فرمت های مجاز: png,jpeg,jpg,zip,rar </small>
+                      @error('attachment')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
+              <br>
+              <div class="form-group row mb-0">
+                  <div class="col-md-12 text-center">
+                      <button type="submit" class="btn btn-md btn-primary">
+                          {{ __('ارسال پاسخ') }}
+                      </button>
+                  </div>
+              </div>
+          </form>
+
         </div>
       </div>
     </div>
