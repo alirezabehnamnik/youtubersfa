@@ -13,5 +13,6 @@ yarn-error.log
 
 /public/images/activities/*
 /public/images/avatar/*
+/public/images/attachments/*
 /public/upload/videos/*
 *.zip

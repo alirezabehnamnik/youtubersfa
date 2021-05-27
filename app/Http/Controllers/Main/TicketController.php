@@ -15,7 +15,7 @@ class TicketController extends Controller
 {
     public function show()
     {
-      $data = Tickets::where('user_id', Auth::user()->id)->paginate(20);
+      $data = Tickets::where('user_id', Auth::user()->id)->orderBy('status', 'ASC')->paginate(20);
       return view('ticket.index', ['data' => $data]);
     }
 
@@ -24,7 +24,7 @@ class TicketController extends Controller
       $data = Tickets::
                     where('user_id', Auth::user()->id)
                     ->where('title', 'like', '%'.$request['search'].'%')
-                    ->paginate(20);
+                    ->orderBy('status', 'ASC')->paginate(20);
       return view('ticket.index', ['data' => $data]);
     }
 
@@ -75,5 +75,17 @@ class TicketController extends Controller
         'status' => 3,
       ]);
       return redirect()->back()->with('message', 'پاسخ شما با موفقیت ارسال شد.');
+    }
+
+    public function closeTicket($id)
+    {
+      $sql = Tickets::where('id', $id)->update([
+          'status' => 5
+      ]);
+      if ($sql) {
+        return redirect()->back()->with('message', 'تیکت با موفقیت بسته شد.');
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
+      }
     }
 }

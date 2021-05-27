@@ -30,6 +30,6 @@ class Tickets extends Model
     }
     public function User()
     {
-        return $this->hasOne(User::class, 'id');
+        return $this->hasOne(User::class, 'id', 'user_id');
     }
 }

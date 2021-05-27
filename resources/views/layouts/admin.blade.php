@@ -75,6 +75,35 @@
                </li>
             </a>
 
+            <li class="side-item collapse-li" style="cursor: pointer;" data-toggle="collapse" data-target="#ticket">
+              <div class="side-icon">
+                <i class="far fa-envelope" aria-hidden="true"></i>
+              </div>
+               تیکت پشتیبانی
+            </li>
+            <div class="nav-list collapse" id="ticket">
+              <a href="{{route('admin_ticket', ['status' => 'all'])}}">
+                <li class="side-item" style="padding-right:15%;">
+                  <i class="fas fa-question" aria-hidden="true"></i> همه تیکت ها
+                </li>
+              </a>
+              <a href="{{route('admin_ticket', ['status' => 'pending'])}}">
+                <li class="side-item" style="padding-right:15%;">
+                  <i class="fas fa-question" aria-hidden="true"></i> درانتظار پاسخ
+                </li>
+              </a>
+              <a href="{{route('admin_ticket', ['status' => 'answered'])}}">
+                <li class="side-item" style="padding-right:15%;">
+                  <i class="fas fa-plus" aria-hidden="true"></i> تیکت های پاسخ داده شده
+                </li>
+              </a>
+              <a href="{{route('admin_ticket', ['status' => 'closed'])}}">
+                <li class="side-item" style="padding-right:15%;">
+                  <i class="fas fa-plus" aria-hidden="true"></i> تیکت های بسته شده
+                </li>
+              </a>
+            </div>
+
             <a href="{{route('admin_requests')}}">
               <li class="side-item {{ Request::is('admin/requests') ? 'active' : '' }}">
                 <div class="side-icon">

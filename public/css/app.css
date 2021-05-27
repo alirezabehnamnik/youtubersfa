@@ -17885,7 +17885,7 @@ a:hover {
   padding: 5px 20px;
 }
 
-.ticket-status.open {
+.ticket-status.ended {
   background-color: #38c172;
 }
 
@@ -17920,9 +17920,10 @@ a:hover {
 .ticket-name {
   padding: 5px 10px;
   border-radius: 5px;
+  color: rgba(0, 0, 0, 0.8);
 }
 
-.ck[dir=rtl],
+rrrrrr .ck[dir=rtl],
 .ck[dir=rtl] .ck {
   font-family: "ISans";
 }

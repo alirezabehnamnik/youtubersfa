@@ -23,6 +23,7 @@ Route::group(['prefix' => 'ticket', 'middleware' => 'auth'] , function() {
     Route::get('/search' , 'Main\TicketController@search')->name('ticket_search');
     Route::get('/{id}' , 'Main\TicketController@showTicket')->name('ticket_show');
     Route::post('/{id}/save' , 'Main\TicketController@saveAnswer')->name('ticket_save_answer');
+    Route::get('/close/{id}' , 'Main\TicketController@closeTicket')->name('ticket_close');
 });
 
 // Farsi Routes
@@ -138,6 +139,13 @@ Route::group(['prefix' => 'admin'] , function() {
             Route::get('/vip/{id}' , 'Admin\UserController@editVip')->name('admin_edit_vip');
             Route::post('/vip/save' , 'Admin\UserController@saveEditVip')->name('admin_save_edit_vip');
         });
+    });
+    Route::group(['prefix' => 'ticket', 'middleware' => 'admin'] , function() {
+        Route::get('/{status}' , 'Admin\TicketController@show')->name('admin_ticket');
+        Route::get('/{status}/search' , 'Admin\TicketController@search')->name('admin_ticket_search');
+        Route::get('/show/{id}' , 'Admin\TicketController@showTicket')->name('admin_ticket_show');
+        Route::post('/show/{id}/save' , 'Admin\TicketController@saveAnswer')->name('admin_ticket_save_answer');
+        Route::get('/close/{id}' , 'Admin\TicketController@closeTicket')->name('admin_ticket_close');
     });
 });
 

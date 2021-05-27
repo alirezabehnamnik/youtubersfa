@@ -13,7 +13,7 @@
       <hr>
       <div class="card ticket-box">
         <div class="ticket-header">
-          <span class="ticket-name bg-primary"> <i class="fas fa-user" aria-hidden="true"></i> کاربر {{Auth::user()->username}} </span>
+          <span class="ticket-name bg-primary"> <i class="fas fa-user" aria-hidden="true"></i> کاربر {{$data->User->username}} </span>
           <span style="float:left;direction: ltr"> {{jdate($data->created_at)->format('Y/m/d H:m:s')}} </span>
         </div>
         <div class="card-body">
@@ -37,8 +37,7 @@
       </div>
     </div>
   </div>
-
-  @if ($answers)
+  @if (!$answers->isEmpty())
     <h5> پاسخ ها </h5>
     <hr>
     @foreach ($answers as $v)
@@ -48,7 +47,7 @@
             <div class="ticket-header">
               <span class="ticket-name {{$v->is_admin ? 'bg-warning' : 'bg-primary'}}">
                 @if ($v->is_admin == 0)
-                  <i class="fas fa-user" aria-hidden="true"></i> کاربر {{Auth::user()->username}}
+                  <i class="fas fa-user" aria-hidden="true"></i> کاربر {{$data->User->username}}
                 @elseif ($v->is_admin == 1)
                   <i class="fas fa-user-tie" aria-hidden="true"></i> مدیریت
                 @endif
@@ -79,6 +78,7 @@
     @endforeach
   @endif
 
+  @if ($data->status != 5 && $data->status != 4)
   <div id="accordion">
     <div class="card ticket-box">
       <div class="ticket-header" id="headingOne">
@@ -133,6 +133,9 @@
                       <button type="submit" class="btn btn-md btn-primary">
                           {{ __('ارسال پاسخ') }}
                       </button>
+                      <a href="{{route('ticket_close', ['id' => $data->id])}}" class="btn btn-md btn-danger">
+                          بستن تیکت
+                      </a>
                   </div>
               </div>
           </form>
@@ -141,6 +144,7 @@
       </div>
     </div>
   </div>
+  @endif
 
 </div>
 @endsection

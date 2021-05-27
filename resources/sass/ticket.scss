@@ -1,7 +1,7 @@
 .ticket-status {
     border-radius: 100px;
     padding: 5px 20px;
-    &.open {
+    &.ended {
       background-color: #38c172;
     }
     &.admin-answer {
@@ -31,9 +31,10 @@
 }
 
 .ticket-name {
-  padding: 5px 10px;
-  border-radius: 5px;
-}
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: rgba(0,0,0,0.8);
+}rrrrrr
 
 .ck[dir=rtl], .ck[dir=rtl] .ck {
     font-family: "ISans";
