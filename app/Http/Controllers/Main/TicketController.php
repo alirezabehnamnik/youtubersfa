@@ -16,7 +16,7 @@ class TicketController extends Controller
 {
     public function show()
     {
-      $data = Tickets::where('user_id', Auth::user()->id)->orderBy('status', 'ASC')->paginate(20);
+      $data = Tickets::where('user_id', Auth::user()->id)->orderBy('updated_at', 'DESC')->paginate(20);
       return view('ticket.index', ['data' => $data]);
     }
 
