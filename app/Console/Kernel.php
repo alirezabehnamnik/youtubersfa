@@ -25,7 +25,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        $schedule->call('App\Http\Controllers\Admin\UserController@checkVip')->daily();
+        // $schedule->call('App\Http\Controllers\Admin\UserController@checkVip')->daily();
+        // $schedule->command('randomOrder:run')->everyFiveMinutes();
     }
 
     /**
