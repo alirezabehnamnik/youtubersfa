@@ -1,4 +1,13 @@
 {
     "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css"
+    "/css/app.css": "/css/app.css",
+    "/images/ytfa.png": "/images/ytfa.png",
+    "/fonts/glyphicons-halflings-regular.eot": "/fonts/glyphicons-halflings-regular.eot",
+    "/fonts/glyphicons-halflings-regular.svg": "/fonts/glyphicons-halflings-regular.svg",
+    "/fonts/glyphicons-halflings-regular.ttf": "/fonts/glyphicons-halflings-regular.ttf",
+    "/fonts/glyphicons-halflings-regular.woff": "/fonts/glyphicons-halflings-regular.woff",
+    "/fonts/glyphicons-halflings-regular.woff2": "/fonts/glyphicons-halflings-regular.woff2",
+    "/js/ckeditor/ckeditor.js": "/js/ckeditor/ckeditor.js",
+    "/js/ckeditor/ckeditor.js.map": "/js/ckeditor/ckeditor.js.map",
+    "/js/jscroll.js": "/js/jscroll.js"
 }
