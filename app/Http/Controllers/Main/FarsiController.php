@@ -41,7 +41,7 @@ class FarsiController extends Controller
         }
         $top = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'fa')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('region', 'fa')->where('enabled', 1)->withCount(['Rates'])->paginate(6);
+        $data = Youtubers::where('region', 'fa')->where('enabled', 1)->withCount(['Rates'])->orderBy('code', 'DESC')->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip, 'favorites' => $favorites]);
     }
 

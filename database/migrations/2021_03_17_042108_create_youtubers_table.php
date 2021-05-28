@@ -15,6 +15,7 @@ class CreateYoutubersTable extends Migration
     {
         Schema::create('youtubers', function (Blueprint $table) {
             $table->id();
+            $table->integer('code');
             $table->string('title');
             $table->string('avatar');
             $table->Integer('subs')->nullable();

@@ -35,7 +35,7 @@ class EnglishController extends Controller
         }
         $top = Youtubers::where('region', 'en')->where('enabled', 1)->where('is_top', 1)->orderBy('subs', 'DESC')->get();
         $vip = Youtubers::where('region', 'en')->where('enabled', 1)->where('is_vip', 1)->orderBy('subs', 'DESC')->get();
-        $data = Youtubers::where('region', 'en')->where('enabled', 1)->paginate(6);
+        $data = Youtubers::where('region', 'en')->where('enabled', 1)->orderBy('code', 'DESC')->paginate(6);
         return view('home', ['data' => $data, 'top' => $top, 'vip' => $vip, 'favorites' => $favorites]);
     }
 

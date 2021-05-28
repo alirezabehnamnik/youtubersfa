@@ -42,6 +42,7 @@ class RequestController extends Controller
     }
     unset($request['_token']);
     $sql = Youtubers::create([
+        'code' => mt_rand(1,9999),
         'title' => $request['title'],
         'avatar' => $request['avatar'],
         'subs' => $request['subs'],

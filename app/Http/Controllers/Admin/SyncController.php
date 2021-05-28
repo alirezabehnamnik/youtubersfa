@@ -26,6 +26,19 @@ class SyncController extends Controller
     return view('admin/sync/index');
   }
 
+  public function randomOrder()
+  {
+    $data = Youtubers::get('url');
+    foreach ($data as $v) {
+      $sql = Youtubers::where('url', $v->url)->update([
+          'code' => mt_rand(1,9999),
+      ]);
+      if (!$sql) {
+        return redirect()->back()->with('error', 'همگامسازی با مشکل مواجه شد!');
+      }
+    }
+  }
+
   public function syncStart()
   {
     $subs = 0;
@@ -49,6 +62,7 @@ class SyncController extends Controller
       $filename = $v->url;
       $i = Image::make($path)->save(public_path('images/avatar/' . $filename . '.jpg'));
     }
+    $this->randomOrder();
     return redirect()->back()->with('message', 'همگامسازی با موفقیت انجام شد.');
   }
 
