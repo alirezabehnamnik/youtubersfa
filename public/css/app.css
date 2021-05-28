@@ -16149,6 +16149,10 @@ a:hover {
   text-decoration: none !important;
 }
 
+.required {
+  color: red;
+}
+
 .blk {
   margin-right: 15%;
 }

@@ -26,6 +26,8 @@ Route::group(['prefix' => 'shop'] , function() {
 Route::group(['prefix' => 'ticket', 'middleware' => 'auth'] , function() {
     Route::get('/' , 'Main\TicketController@show')->name('ticket');
     Route::get('/search' , 'Main\TicketController@search')->name('ticket_search');
+    Route::get('/create' , 'Main\TicketController@new')->name('ticket_new');
+    Route::post('/create' , 'Main\TicketController@newSave')->name('ticket_new_save');
     Route::get('/{id}' , 'Main\TicketController@showTicket')->name('ticket_show');
     Route::post('/{id}/save' , 'Main\TicketController@saveAnswer')->name('ticket_save_answer');
     Route::get('/close/{id}' , 'Main\TicketController@closeTicket')->name('ticket_close');

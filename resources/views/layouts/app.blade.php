@@ -94,14 +94,24 @@
               </li>
             </a>
 
-            <a href="{{route('ticket')}}">
-              <li class="side-item {{ Request::is('ticket') ? 'active' : '' }}">
-                <div class="side-icon">
-                  <i class="far fa-envelope"></i>
-                </div>
-                 سیستم پشتیبانی
-              </li>
-            </a>
+            <li class="side-item collapse-li {{ Request::is('ticket*') ? 'active' : '' }}" style="cursor: pointer;" data-toggle="collapse" data-target="#ticket">
+              <div class="side-icon">
+                <i class="far fa-envelope" aria-hidden="true"></i>
+              </div>
+               تیکت پشتیبانی
+            </li>
+            <div class="nav-list collapse {{ Request::is('ticket*') ? 'show' : '' }}" id="ticket">
+              <a href="{{route('ticket')}}">
+                <li class="side-item {{ Request::is('ticket') ? 'active' : '' }}" style="padding-right:15%;">
+                  <i class="fas fa-question" aria-hidden="true"></i> تیکت های من
+                </li>
+              </a>
+              <a href="{{route('ticket_new')}}">
+                <li class="side-item {{ Request::is('ticket/create') ? 'active' : '' }}" style="padding-right:15%;">
+                  <i class="fas fa-plus" aria-hidden="true"></i> تیکت جدید
+                </li>
+              </a>
+            </div>
 
             <a href="{{route('yt_channel')}}">
               <li class="side-item {{ Request::is('profile/channel/edit') ? 'active' : '' }}">
