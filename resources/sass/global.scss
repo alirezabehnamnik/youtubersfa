@@ -13,12 +13,7 @@ a:hover {
 }
 
 .out-nav {
-    right: 2px;
-    position: fixed;
-    background: #1f1f1f;
-    padding: 5px 7px 0px 7px;
-    border-radius: 100%;
-    top: 2px;
+    padding: 10px;
 }
 
 .nft {
@@ -356,4 +351,12 @@ $width: 200px;
       content: '\25CF';
       border-radius: 100%;
     }
+}
+
+.modal-content {
+    background-color: #202020;
+}
+
+.modal-footer {
+    border-top: 1px solid #171717;
 }

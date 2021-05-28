@@ -17109,12 +17109,7 @@ a:hover {
 }
 
 .out-nav {
-  right: 2px;
-  position: fixed;
-  background: #1f1f1f;
-  padding: 5px 7px 0px 7px;
-  border-radius: 100%;
-  top: 2px;
+  padding: 10px;
 }
 
 .nft {
@@ -17471,6 +17466,14 @@ a:hover {
   border-radius: 100%;
 }
 
+.modal-content {
+  background-color: #202020;
+}
+
+.modal-footer {
+  border-top: 1px solid #171717;
+}
+
 .sidebar {
   width: 15%;
   float: right;
@@ -17481,6 +17484,7 @@ a:hover {
   border-left: 1px solid #1c1c1c;
   box-shadow: -0.125rem 0 0.25rem rgba(0, 0, 0, 0.08) !important;
   transition: all 0.2s ease-in-out;
+  z-index: 9;
 }
 
 .sidebar hr {
@@ -17532,6 +17536,18 @@ a:hover {
   padding: 7px;
   box-shadow: 0 -0.125rem 0.25rem rgba(0, 0, 0, 0.08) !important;
   font-size: 14px;
+}
+
+.top-bar-mobile {
+  display: none;
+}
+
+.login-btn-mobile {
+  font-size: 15px;
+  color: #fff;
+  float: left;
+  padding: 5px;
+  margin-right: 10px;
 }
 
 .login {
@@ -17948,6 +17964,7 @@ rrrrrr .ck[dir=rtl],
 
 .collapse-sidenav {
   display: none;
+  float: right;
 }
 
 @media only screen and (max-width: 1024px) {
@@ -17962,6 +17979,14 @@ rrrrrr .ck[dir=rtl],
 
   .blk {
     margin-right: 0 !important;
+  }
+
+  .top-bar-mobile {
+    display: block;
+  }
+
+  .top-bar {
+    display: none;
   }
 }
 

@@ -12,6 +12,7 @@
     -ms-transition: all 0.2s ease-in-out;
     -o-transition: all 0.2s ease-in-out;
     transition: all 0.2s ease-in-out;
+    z-index: 9;
     & hr {
       margin-top: 1rem;
       margin-bottom: 1rem;
@@ -65,4 +66,16 @@
     padding: 7px;
     box-shadow: 0 -0.125rem 0.25rem rgb(0 0 0 / 8%) !important;
     font-size: 14px;
+}
+
+.top-bar-mobile {
+  display: none;
+}
+
+.login-btn-mobile {
+    font-size: 15px;
+    color: #fff;
+    float: left;
+    padding: 5px;
+    margin-right: 10px;
 }

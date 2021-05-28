@@ -10,6 +10,7 @@
 
 .collapse-sidenav {
   display: none;
+  float:right;
 }
 
 @media only screen and (max-width: 1024px) {
@@ -22,6 +23,14 @@
   }
   .blk {
     margin-right: 0 !important;
+  }
+
+  .top-bar-mobile {
+    display: block;
+  }
+
+  .top-bar {
+    display: none;
   }
 
 }

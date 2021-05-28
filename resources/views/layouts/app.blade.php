@@ -28,13 +28,9 @@
 </head>
 <body>
     <div id="app">
-      <div class="collapse-sidenav out-nav" style="z-index: 8;">
-        <i class="fas fa-outdent" aria-hidden="true"></i>
-      </div>
+
       <div class="sidebar">
-        <div class="collapse-sidenav out-nav">
-          <i class="fas fa-indent" aria-hidden="true"></i>
-        </div>
+
         <div class="sidebar-logo">
            YoutuberFa <img src="/images/ytfa.png" width="32" alt="">
         </div>
@@ -151,6 +147,108 @@
         <main class="py-4 blk">
 
           <div class="container-fluid" id="top-bar">
+
+            <div class="top-bar-mobile row">
+              <div class="col-12">
+
+                <!-- Sidebar Toggle Icon -->
+                <div class="collapse-sidenav out-nav" style="z-index: 8;">
+                  <i class="fas fa-bars" aria-hidden="true"></i>
+                </div>
+
+                @if (Auth::user())
+                  <!-- Logout Icon -->
+                  <a class="login-btn-mobile" data-toggle="modal" data-target="#exampleModalCenter">
+                    <i class="fas fa-power-off" aria-hidden="true"></i>
+                  </a>
+
+                  <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                      <div class="modal-content">
+                        <div class="modal-body">
+                          می خواهید از حساب کاربری خود خارج شوید؟
+                        </div>
+                        <div class="modal-footer text-center">
+                          <button type="button" class="btn btn-danger" data-dismiss="modal"> خیر </button>
+                          <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="btn btn-success">
+                            خروج
+                          </a>
+                          <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                              @csrf
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                @endif
+                <!-- User Info Icon -->
+                <div class="login-btn-mobile" type="button" data-toggle="collapse" data-target="#userInfoMobile" aria-expanded="false" aria-controls="userInfoMobile">
+                  <i class="fas fa-user"></i>
+                </div>
+                <!-- Search Icon -->
+                <div class="login-btn-mobile" type="button" data-toggle="collapse" data-target="#searchBarMobile" aria-expanded="false" aria-controls="searchBarMobile">
+                  <i class="fas fa-search"></i>
+                </div>
+
+
+
+                <div class="clearfix"></div>
+                <div class="search-bar collapse" id="searchBarMobile">
+                  @if (request()->path() == '/' || request()->path() == 'en' || request()->path() == 's')
+                    @if (request()->path() == 'en')
+                      <form class="form-inline" method="GET" action="{{ route('en_search')}}">
+                    @else
+                      <form class="form-inline" method="GET" action="{{ route('search')}}">
+                    @endif
+                      <input class="search-field" name="search" type="text" placeholder="جستجو..." aria-label="جستجو"
+                      @if (request()->get('search'))
+                      @php
+                      $req = request()->get('search');
+                      @endphp
+                      value="{{$req}}"
+                      @endif
+                      />
+                      @if (request()->get('search'))
+                        <div class="remove-search">
+                          @if (request()->path() == 'en/s')
+                            <a href="{{route('en_home')}}">
+                          @else
+                            <a href="{{route('home')}}">
+                          @endif
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                          </a>
+                        </div>
+                      @endif
+                    </form>
+                  @endif
+                </div>
+
+                <div class="login-bar collapse" id="userInfoMobile" style="text-align: right;padding: 15px 0px;">
+                  @if (Auth::user())
+                    @if (Auth::user()->vip_id)
+                      <span class="login-btn ml-2 vip-bar {{Auth::user()->Vip->title}} " data-toggle="tooltip" data-placement="top" title="سطح اکانت">
+                        {{Auth::user()->Vip->name}}
+                      </span>
+                    @else
+                      <span class="login-btn ml-2 vip-bar " data-toggle="tooltip" data-placement="top" title="سطح اکانت">
+                         معمولی
+                      </span>
+                    @endif
+                    <span class="login-btn ml-2">
+                        {{Auth::user()->name}}
+                      , خوش آمدید. </span>
+                  @else
+                    <a href="{{route('register')}}" class="login-btn" style="margin-left: 5px;">
+                      <i class="fas fa-user-plus" aria-hidden="true"></i> &nbsp; ثبت نام
+                    </a>
+                    <a href="{{route('login')}}" class="login-btn">
+                      <i class="fas fa-user-alt" aria-hidden="true"></i> &nbsp; ورود
+                    </a>
+                  @endif
+                </div>
+
+              </div>
+            </div>
             <!-- Top bars -->
             <div class="top-bar row">
               <div class="col-sm-6 search-bar">

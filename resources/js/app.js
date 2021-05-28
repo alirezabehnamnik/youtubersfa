@@ -34,6 +34,8 @@ $(function () {
    }
 });
 
+
+
 $(document).ready(function() {
   $('#category_id').select2({
     theme: 'bootstrap4',
@@ -45,9 +47,20 @@ $(document).ready(function() {
     multiple: true,
   });
 
-  $(".collapse-sidenav").click(function(){
+  $('.collapse-sidenav').click(function(e){
+    e.stopPropagation();
     $(".sidebar").toggleClass("showSideNav");
   });
+
+  $('.sidebar').click(function(e){
+      e.stopPropagation();
+  });
+
+  $('body,html').click(function(e){
+     $('.sidebar').removeClass('showSideNav');
+  });
+
+
 
   // CKEditor
   ClassicEditor
@@ -61,6 +74,6 @@ $(document).ready(function() {
   		window.editor = editor;
   	} )
   	.catch( err => {
-  		console.error( err.stack );
+  		console.error( 'err' );
   	} );
 });

@@ -49896,8 +49896,15 @@ $(document).ready(function () {
     language: "fa",
     multiple: true
   });
-  $(".collapse-sidenav").click(function () {
+  $('.collapse-sidenav').click(function (e) {
+    e.stopPropagation();
     $(".sidebar").toggleClass("showSideNav");
+  });
+  $('.sidebar').click(function (e) {
+    e.stopPropagation();
+  });
+  $('body,html').click(function (e) {
+    $('.sidebar').removeClass('showSideNav');
   }); // CKEditor
 
   ClassicEditor.create(document.querySelector('#editor'), {
@@ -49908,7 +49915,7 @@ $(document).ready(function () {
   }).then(function (editor) {
     window.editor = editor;
   })["catch"](function (err) {
-    console.error(err.stack);
+    console.error('err');
   });
 });
 
