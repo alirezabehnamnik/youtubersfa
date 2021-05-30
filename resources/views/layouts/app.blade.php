@@ -94,13 +94,13 @@
               </li>
             </a>
 
-            <li class="side-item collapse-li {{ Request::is('ticket*') ? 'active' : '' }}" style="cursor: pointer;" data-toggle="collapse" data-target="#ticket">
+            <li class="side-item collapse-li {{ Request::is('ticket*') ? 'active' : '' }}" id="ticket-btn" style="cursor: pointer;" data-toggle="collapse" data-target="#ticket">
               <div class="side-icon">
                 <i class="far fa-envelope" aria-hidden="true"></i>
               </div>
                تیکت پشتیبانی
             </li>
-            <div class="nav-list collapse {{ Request::is('ticket*') ? 'show' : '' }}" id="ticket">
+            <div class="nav-list collapse" id="ticket">
               <a href="{{route('ticket')}}">
                 <li class="side-item {{ Request::is('ticket') ? 'active' : '' }}" style="padding-right:15%;">
                   <i class="fas fa-question" aria-hidden="true"></i> تیکت های من
@@ -304,10 +304,10 @@
                   <span class="login-btn ml-2">
                       {{Auth::user()->name}}
                     , خوش آمدید. </span>
-                  <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form').submit();" class="login-btn">
+                  <a href="{{route('logout')}}" onclick="event.preventDefault();document.getElementById('logout-form-mobile').submit();" class="login-btn">
                     <i class="fas fa-power-off" aria-hidden="true"></i> &nbsp; خروج
                   </a>
-                  <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                  <form id="logout-form-mobile" action="{{ route('logout') }}" method="POST" style="display: none;">
                       @csrf
                   </form>
                 @else

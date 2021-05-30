@@ -15,8 +15,10 @@ mix
     .js([
       'resources/js/app.js',
       'node_modules/select2/dist/js/select2.min.js',
+
     ], 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
+    .copy('node_modules/popper.js/dist/popper.js.map', 'public/js', false)
     .copy('resources/assets/images' , 'public/images', false)
     .copy('resources/assets/fonts' , 'public/fonts', false)
     .copy('resources/js/ckeditor' , 'public/js/ckeditor', false)
