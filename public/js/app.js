@@ -1878,23 +1878,22 @@ $(document).ready(function () {
   $('.collapse-sidenav').click(function (e) {
     e.stopPropagation();
     $(".sidebar").toggleClass("showSideNav");
-  });
-  $('.sidebar').click(function (e) {
-    e.stopPropagation();
-  });
-  $('body,html').click(function (e) {
+  }); // $('.sidebar').click(function(e){
+  //     e.stopPropagation();
+  // });
+
+  $('main').not('.sidebar .side-item').click(function (e) {
     $('.sidebar').removeClass('showSideNav');
   }); // CKEditor
 
   ClassicEditor.create(document.querySelector('#editor'), {
     toolbar: ['bold', 'BulletedList', 'numberedList'],
     language: 'fa',
-    height: '25em' // removePlugins: ['link', 'blockQuote', 'mediaEmbed', 'image' ],
-
+    height: '25em'
   }).then(function (editor) {
     window.editor = editor;
   })["catch"](function (err) {
-    console.error('err');
+    console.error(err);
   });
 });
 

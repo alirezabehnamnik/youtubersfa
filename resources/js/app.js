@@ -44,15 +44,13 @@ $(document).ready(function() {
     $(".sidebar").toggleClass("showSideNav");
   });
 
-  $('.sidebar').click(function(e){
-      e.stopPropagation();
-  });
+  // $('.sidebar').click(function(e){
+  //     e.stopPropagation();
+  // });
 
-  $('body,html').click(function(e){
+  $('main').not('.sidebar .side-item').click(function(e){
      $('.sidebar').removeClass('showSideNav');
   });
-
-
 
   // CKEditor
   ClassicEditor
@@ -60,12 +58,11 @@ $(document).ready(function() {
   		toolbar: ['bold', 'BulletedList', 'numberedList'],
       language: 'fa',
       height: '25em',
-      // removePlugins: ['link', 'blockQuote', 'mediaEmbed', 'image' ],
   	} )
   	.then( editor => {
   		window.editor = editor;
   	} )
   	.catch( err => {
-  		console.error( 'err' );
+  		console.error(err);
   	} );
 });
