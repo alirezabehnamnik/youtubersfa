@@ -20,7 +20,7 @@
     </form>
   </div>
   <hr>
-  <table class="table table-hover table-bordered table-dark">
+  <table class="table table-hover table-responsive table-bordered table-dark">
     <thead>
       <tr>
         <th> عنوان </th>

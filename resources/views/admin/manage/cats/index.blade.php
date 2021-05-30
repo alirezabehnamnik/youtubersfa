@@ -5,29 +5,31 @@
 
   @include('layouts.alert')
 
-    <table class="table table-hover table-bordered table-dark">
-      <thead>
-        <tr>
-          <th> # </th>
-          <th> نام </th>
-          <th> وضعیت </th>
-          <th> عملیات </th>
-        </tr>
-      </thead>
-      <tbody>
-        @foreach ($data as $v)
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered table-dark">
+        <thead>
           <tr>
-            <td> {{$v->id}} </td>
-            <td> {{$v->name}} </td>
-            <td class="text-{{$v->enabled == 1 ? 'success' : 'danger'}}"> {{$v->enabled == 1 ? 'فعال' : 'غیر فعال'}} </td>
-            <td class="text-center">
-              <a data-toggle="tooltip" data-placement="top" title="{{$v->enabled == 1 ? 'حذف' : 'فعال سازی'}}" href="{{route('admin_tcat', ['id' => $v->id, 'status' => $v->enabled])}}" class="btn btn-md btn-{{$v->enabled == 1 ? 'danger' : 'success'}}"> <i class="{{$v->enabled == 1 ? 'fas fa-trash' : 'fas fa-check'}}" aria-hidden="true"></i> </a>
-              <a data-toggle="tooltip" data-placement="top" title="ویرایش" href="{{route('admin_ecat', ['id' => $v->id])}}" target="_blank" class="btn btn-md btn-warning"> <i class="fas fa-edit" aria-hidden="true"></i> </a>
-            </td>
+            <th> # </th>
+            <th> نام </th>
+            <th> وضعیت </th>
+            <th> عملیات </th>
           </tr>
-        @endforeach
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @foreach ($data as $v)
+            <tr>
+              <td> {{$v->id}} </td>
+              <td> {{$v->name}} </td>
+              <td class="text-{{$v->enabled == 1 ? 'success' : 'danger'}}"> {{$v->enabled == 1 ? 'فعال' : 'غیر فعال'}} </td>
+              <td class="text-center">
+                <a data-toggle="tooltip" data-placement="top" title="{{$v->enabled == 1 ? 'حذف' : 'فعال سازی'}}" href="{{route('admin_tcat', ['id' => $v->id, 'status' => $v->enabled])}}" class="btn btn-md btn-{{$v->enabled == 1 ? 'danger' : 'success'}}"> <i class="{{$v->enabled == 1 ? 'fas fa-trash' : 'fas fa-check'}}" aria-hidden="true"></i> </a>
+                <a data-toggle="tooltip" data-placement="top" title="ویرایش" href="{{route('admin_ecat', ['id' => $v->id])}}" target="_blank" class="btn btn-md btn-warning"> <i class="fas fa-edit" aria-hidden="true"></i> </a>
+              </td>
+            </tr>
+          @endforeach
+        </tbody>
+      </table>
+    </div>
     {{$data->links()}}
 </div>
 @endsection
