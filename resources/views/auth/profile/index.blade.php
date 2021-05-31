@@ -8,6 +8,23 @@
 
   @include('layouts.alert')
 
+  @if (Auth::user()->vip_date)
+    <div class="row">
+      <div class="col-12 info-bar">
+        <div class="icon">
+          <i class="fas fa-crown" aria-hidden="true"></i>
+        </div>
+        <div class="text">
+           سطح حساب کابری شما
+           <span class="vip-name {{Auth::user()->Vip->title}}" style="list-style:none;"> {{Auth::user()->Vip->name}} </span>
+           می باشد و تا تاریخ
+           {{jdate(Auth::user()->vip_date)->format('Y/m/d')}} ({{ jdate(Auth::user()->vip_date)->toCarbon()->DiffInDays(jdate()->now()->toCarbon())+1 }} روز)
+           اعتبار دارد.
+         </div>
+      </div>
+    </div>
+  @endif
+
   <div class="row justify-content-center">
     <div class="col-md-8">
       <div class="login">

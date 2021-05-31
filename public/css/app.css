@@ -16498,6 +16498,33 @@ a:hover {
   border-top: 1px solid #171717;
 }
 
+.info-bar {
+  background: #101010;
+  border-radius: 5px;
+  padding: 20px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.info-bar .icon {
+  float: right;
+  margin-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.8);
+  padding-left: 15px;
+}
+
+.vip-name.bronze {
+  color: darkgoldenrod;
+}
+.vip-name.silver {
+  color: silver;
+}
+.vip-name.gold {
+  color: gold;
+}
+.vip-name.special {
+  color: aqua;
+}
+
 .sidebar {
   width: 15%;
   float: right;
