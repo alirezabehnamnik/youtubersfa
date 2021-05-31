@@ -158,6 +158,7 @@
 
           <div class="container-fluid" id="top-bar">
 
+            <!-- Mobile Header -->
             <div class="top-bar-mobile row">
               <div class="col-12">
 
@@ -196,10 +197,11 @@
                   <i class="fas fa-user"></i>
                 </div>
                 <!-- Search Icon -->
-                <div class="login-btn-mobile" type="button" data-toggle="collapse" data-target="#searchBarMobile" aria-expanded="false" aria-controls="searchBarMobile">
-                  <i class="fas fa-search"></i>
-                </div>
-
+                @if (request()->path() == '/' || request()->path() == 'en' || request()->path() == 's')
+                  <div class="login-btn-mobile" type="button" data-toggle="collapse" data-target="#searchBarMobile" aria-expanded="false" aria-controls="searchBarMobile">
+                    <i class="fas fa-search"></i>
+                  </div>
+                @endif
 
 
                 <div class="clearfix"></div>
@@ -235,6 +237,10 @@
 
                 <div class="login-bar collapse" id="userInfoMobile" style="text-align: right;padding: 15px 0px;">
                   @if (Auth::user())
+                    <span class="login-btn ml-2">
+                        {{Auth::user()->name}}
+                      , خوش آمدید. </span>
+                      <hr style="border-color: rgba(0,0,0,0);">
                     @if (Auth::user()->vip_id)
                       <span class="login-btn ml-2 vip-bar {{Auth::user()->Vip->title}} " data-toggle="tooltip" data-placement="top" title="سطح اکانت">
                         {{Auth::user()->Vip->name}}
@@ -244,9 +250,7 @@
                          معمولی
                       </span>
                     @endif
-                    <span class="login-btn ml-2">
-                        {{Auth::user()->name}}
-                      , خوش آمدید. </span>
+
                   @else
                     <a href="{{route('register')}}" class="login-btn" style="margin-left: 5px;">
                       <i class="fas fa-user-plus" aria-hidden="true"></i> &nbsp; ثبت نام
