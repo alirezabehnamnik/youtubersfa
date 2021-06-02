@@ -40,6 +40,29 @@
                   </div>
               </div>
 
+
+              <div class="form-group row">
+                  <label for="games" class="col-md-2 col-form-label text-md-right">{{ __('بازی ها:') }} </label>
+
+                  <div class="col-md-8">
+
+                      @foreach ($games as $g)
+                        <div class="form-check">
+                          <input class="form-check-input" name="games[]" type="checkbox" id="defaultCheck{{$g->id}}" value="{{$g->id}}" {{$g->hasGame($g->id) ? 'checked' : ''}}>
+                          <label class="form-check-label" for="defaultCheck{{$g->id}}">{{$g->name}}</label>
+                        </div>
+                      @endforeach
+
+                      @error('games')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
+
+
               <hr>
               <div class="form-group row mb-0">
                   <div class="col-md-12 text-center">

@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use App\Models\Youtubers;
 use App\Models\Requests;
 use App\Models\User;
+use App\Models\Games;
 
 class ProfileController extends Controller
 {
@@ -31,6 +32,7 @@ class ProfileController extends Controller
     {
       $yt = Youtubers::where('url', Auth::user()->channel)->first();
       $req = Requests::where('url', Auth::user()->channel)->first();
+      $games = Games::where('enabled', 1)->get();
       if (!$yt && !$req) {
         return redirect()->back()->with('warning',
         '
@@ -44,13 +46,14 @@ class ProfileController extends Controller
         متاسفانه کانال شما هنوز توسط مدیریت تایید نشده است. لطفا صبور باشید.
         ');
       }
-      return view('auth.profile.channel.edit', ['data' => $yt]);
+      return view('auth.profile.channel.edit', ['data' => $yt, 'games' => $games]);
     }
 
     public function saveChannelEdit(Request $request)
     {
       $sql = Youtubers::where('url', Auth::user()->channel)->update([
-        'desc' => $request['desc']
+        'desc' => $request['desc'],
+        'games' => $request['games']
       ]);
       if ($sql) {
         return redirect()->back()->with('message', 'توضیحات کانال شما با موفقیت ویرایش شد.');
