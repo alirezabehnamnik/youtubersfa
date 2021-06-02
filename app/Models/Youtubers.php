@@ -19,7 +19,11 @@ class Youtubers extends Model
    * @var array
    */
   protected $fillable = [
-    'title', 'avatar', 'subs', 'views', 'desc', 'url', 'category_id', 'tags', 'is_top', 'is_vip'
+    'code','title', 'avatar', 'subs', 'views', 'desc', 'url', 'category_id', 'games', 'is_top', 'is_vip'
+  ];
+
+  protected $casts = [
+      'games' => 'array',
   ];
 
   public function Cat()

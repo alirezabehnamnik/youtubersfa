@@ -12,7 +12,7 @@ use Youtube;
 use App\Models\Requests;
 use App\Models\Youtubers;
 use App\Models\Categories;
-use App\Models\Tags;
+use App\Models\Games;
 use App\Models\Activities;
 
 class RequestController extends Controller
@@ -27,9 +27,9 @@ class RequestController extends Controller
   {
     $data = Youtube::getChannelById($url);
     $categories = Categories::get();
-    $tags = Tags::get();
+    $games = Games::where('enabled', 1)->get();
     $fetch = Requests::where('url', $url)->first();
-    return view('admin/requests/save', ['data' => $data, 'categories' => $categories, 'tags' => $tags, 'fetch' => $fetch]);
+    return view('admin/requests/save', ['data' => $data, 'categories' => $categories, 'games' => $games, 'fetch' => $fetch]);
   }
 
   public function approveRequestSave(Request $request)
@@ -50,7 +50,7 @@ class RequestController extends Controller
         'desc' => $request['desc'],
         'url' => $request['url'],
         'category_id' => $request['category_id'],
-        'tags' => json_encode($request['tags']),
+        'games' => $request['games'],
         'url' => $request['url'],
         'region' => $request['region'],
         'is_top' => $request['is_top'],

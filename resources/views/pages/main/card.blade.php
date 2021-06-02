@@ -89,7 +89,7 @@
       <hr>
         <div class="container">
           <div class="row">
-            @foreach ($v->Game(json_decode($v->games)) as $g)
+            @foreach ($v->Game($v->games) as $g)
               <div class="col-1 game-box">
                 <div class="game-icon" data-toggle="tooltip" data-placement="top" title="{{$g->name}}">
                   <img src="/images/games/icon/{{$g->tag}}.png" alt="" width="32">

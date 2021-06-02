@@ -116,18 +116,6 @@
                             </div>
                           </div>
                         @endif
-                        @if ($fetch->tags)
-                          <div class="row">
-                            <div class="col-md-4">
-                              <span> تگ های پیشنهادی </span>
-                            </div>
-                            <div class="col-md-7">
-                              @foreach ($fetch->tag as $f)
-                                {{$f->name}},
-                              @endforeach
-                            </div>
-                          </div>
-                        @endif
                         <hr>
                         <div class="form-group row">
                             <label for="category_id" class="col-md-4 col-form-label text-md-right">{{ __('دسته بندی:') }} </label>
@@ -150,14 +138,16 @@
                         </div>
 
                         <div class="form-group row">
-                            <label for="tags" class="col-md-4 col-form-label text-md-right">{{ __('تگ ها:') }} </label>
+                            <label for="games" class="col-md-4 col-form-label text-md-right">{{ __('بازی ها:') }} </label>
 
                             <div class="col-md-7">
-
-                              <select class="form-control @error('tags') is-invalid @enderror" id="tags" name="tags[]">
-                              </select>
-
-                                @error('tags')
+                              @foreach ($games as $g)
+                                <div class="form-check">
+                                  <input class="form-check-input" name="games[]" type="checkbox" id="defaultCheck{{$g->id}}" value="{{$g->id}}">
+                                  <label class="form-check-label" for="defaultCheck{{$g->id}}">{{$g->name}}</label>
+                                </div>
+                              @endforeach
+                                @error('games')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
@@ -172,7 +162,7 @@
                                 <option value="fa"> Fa </option>
                                 <option value="en"> En </option>
                               </select>
-                              @error('tags')
+                              @error('region')
                                   <span class="invalid-feedback" role="alert">
                                       <strong>{{ $message }}</strong>
                                   </span>
