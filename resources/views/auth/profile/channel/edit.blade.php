@@ -45,10 +45,13 @@
                   <label for="games" class="col-md-2 col-form-label text-md-right">{{ __('بازی ها:') }} </label>
 
                   <div class="col-md-8">
-
                       @foreach ($games as $g)
                         <div class="form-check">
-                          <input class="form-check-input" name="games[]" type="checkbox" id="defaultCheck{{$g->id}}" value="{{$g->id}}" {{$g->hasGame($g->id) ? 'checked' : ''}}>
+                          <input class="form-check-input" name="games[]" type="checkbox" id="defaultCheck{{$g->id}}" value="{{$g->id}}"
+                          @if ($data->games)
+                          {{$g->hasGame($g->id) ? 'checked' : ''}}
+                          @endif
+                          >
                           <label class="form-check-label" for="defaultCheck{{$g->id}}">{{$g->name}}</label>
                         </div>
                       @endforeach
