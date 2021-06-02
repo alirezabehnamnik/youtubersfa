@@ -18,5 +18,6 @@ class DatabaseSeeder extends Seeder
         // $this->call(SettingSeeder::class);
         // $this->call(VipRanksSeeder::class);
         // $this->call(DepartmentsSeeder::class);
+        // $this->call(GamesSeeder::class);
     }
 }

@@ -70,24 +70,6 @@
                 </div>
             </div>
 
-            <div class="form-group row">
-                <label for="tags" class="col-md-2 col-form-label text-md-right">{{ __('تگ ها:') }} </label>
-
-                <div class="col-md-6">
-
-                  <select class="form-control @error('tags') is-invalid @enderror" id="tags" name="tags[]">
-                  </select>
-
-                  <small> تگ های پیشنهادی را انتخاب کنید (ابتدا دسته بندی را انتخاب کنید) </small>
-
-                    @error('tags')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
-            </div>
-
             <hr>
             <br>
             <div class="form-group row mb-0">

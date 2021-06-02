@@ -16657,7 +16657,7 @@ a:hover {
   border: 1px solid rgba(0, 0, 0, 0.125);
   border-radius: 1.25rem;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  min-height: 500px;
+  min-height: 520px;
   transition: all 0.3s ease-in-out;
   bottom: 0;
 }
@@ -16806,6 +16806,18 @@ a:hover {
   color: #710300;
   padding: 3px;
   border-radius: 100%;
+}
+
+.game-box {
+  float: right;
+  margin-left: 5px;
+  margin-bottom: 5px;
+}
+.game-box .game-icon {
+  float: right;
+}
+.game-box .game-icon img {
+  border-radius: 5px;
 }
 
 .st-image {

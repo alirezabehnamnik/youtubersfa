@@ -13,7 +13,6 @@ use Carbon\Carbon;
 use App\Models\Youtubers;
 use App\Models\Requests;
 use App\Models\Categories;
-use App\Models\Tags;
 use App\Models\Activities;
 use App\Models\Clicks;
 use App\Models\Settings;
@@ -48,8 +47,7 @@ class FarsiController extends Controller
     public function request()
     {
       $categories = Categories::get();
-      $tags = Tags::get();
-      return view('pages.request.index', ['categories' => $categories, 'tags' => $tags]);
+      return view('pages.request.index', ['categories' => $categories]);
     }
 
     public function contactus()

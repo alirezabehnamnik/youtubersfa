@@ -84,22 +84,21 @@
         </a>
         <br>
         <br>
-        @php
-          $tags = FarsiController::getTagsName($v->tags);
-        @endphp
-        @foreach ($tags as $k)
-          @if ($v->region == 'fa')
-            <a href="{{route('tags', ['id' => $k->id])}}">
-          @else
-            <a href="{{route('en_tags', ['id' => $k->id])}}">
-          @endif
-          <span class="yt-stat" data-toggle="tooltip" data-placement="top" title="تگ">
-            <i class="fas fa-hashtag yt-icon" aria-hidden="true"></i>
-              {{$k->name}}&nbsp;
-          </span>
-         </a>
-        @endforeach
       </div>
+      @if ($v->category_id == 1 && $v->games)
+      <hr>
+        <div class="container">
+          <div class="row">
+            @foreach ($v->Game(json_decode($v->games)) as $g)
+              <div class="col-1 game-box">
+                <div class="game-icon" data-toggle="tooltip" data-placement="top" title="{{$g->name}}">
+                  <img src="/images/games/icon/{{$g->tag}}.png" alt="" width="32">
+                </div>
+              </div>
+            @endforeach
+          </div>
+        </div>
+      @endif
       <div class="yt-link text-center">
         <a href="{{route('redirect', ['id' => $v->id, 'type' => 'channel'])}}" target="_blank">
           <button type="button" class="btn btn-md btn-danger btn-custom" name="button"> <i class="fas fa-eye" aria-hidden="true"></i> مشاهده کانال </button>

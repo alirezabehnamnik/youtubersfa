@@ -22,7 +22,7 @@ class CreateYoutubersTable extends Migration
             $table->Integer('views')->nullable();
             $table->longText('desc');
             $table->string('url');
-            $table->string('tags');
+            $table->string('games');
             $table->unsignedBigInteger('category_id');
             $table->foreign('category_id')->references('id')->on('categories');
             $table->unsignedSmallInteger('is_top')->default(0);

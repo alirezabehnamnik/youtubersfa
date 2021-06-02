@@ -4,6 +4,7 @@ namespace App\Models;
 use App\Models\Categories;
 use App\Models\Activities;
 use App\Models\Ratings;
+use App\Models\Games;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
@@ -34,6 +35,12 @@ class Youtubers extends Model
   public function Rates()
   {
       return $this->hasMany(Ratings::class, 'youtuber_id');
+  }
+
+  public function Game($id)
+  {
+      $data = Games::whereIn('id', $id)->get();
+      return $data;
   }
 
   public function UpVotes()
