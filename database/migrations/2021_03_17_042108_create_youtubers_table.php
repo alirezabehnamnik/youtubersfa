@@ -22,12 +22,16 @@ class CreateYoutubersTable extends Migration
             $table->Integer('views')->nullable();
             $table->longText('desc');
             $table->string('url');
-            $table->string('games');
+            $table->string('games')->nullable();
             $table->unsignedBigInteger('category_id');
             $table->foreign('category_id')->references('id')->on('categories');
             $table->unsignedSmallInteger('is_top')->default(0);
             $table->unsignedSmallInteger('is_vip')->default(0);
             $table->string('region');
+            $table->string('twitch')->nullable();
+            $table->string('aparat')->nullable();
+            $table->string('instagram')->nullable();
+            $table->string('twitter')->nullable();
             $table->unsignedSmallInteger('enabled')->default(1);
             $table->timestamps();
         });

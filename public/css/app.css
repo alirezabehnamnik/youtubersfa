@@ -16669,6 +16669,12 @@ a:hover {
   transition: all 0.3s ease-in-out;
   bottom: 0;
 }
+.box-dark .yt-buttons {
+  font-size: 17px;
+}
+.box-dark .yt-buttons a {
+  color: #FFF;
+}
 .box-dark hr {
   margin-top: 1rem;
   margin-bottom: 1rem;

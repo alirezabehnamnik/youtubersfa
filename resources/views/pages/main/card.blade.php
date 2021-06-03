@@ -10,6 +10,28 @@
         <div class="yt-name">
             {{$v->title}}
         </div>
+        <div class="yt-buttons">
+          @if ($v->aparat)
+          <a href="https://aparat.com/{{$v->aparat}}/live" target="_blank" data-toggle="tooltip" data-placement="top" title="Aparat">
+            <img src="/images/aparat.png" width="22" alt="" style="vertical-align: sub;">
+          </a>
+          @endif
+          @if ($v->twitch)
+            <a href="https://twitch.tv/{{$v->twitch}}" target="_blank" data-toggle="tooltip" data-placement="top" title="Twitch">
+              <i class="fab fa-twitch" aria-hidden="true"></i>
+            </a>
+          @endif
+          @if ($v->instagram)
+            <a href="https://instagram.com/{{$v->instagram}}" target="_blank" data-toggle="tooltip" data-placement="top" title="Instagram">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+          @endif
+          @if ($v->twitter)
+            <a href="https://twitter.com/{{$v->twitter}}" target="_blank" data-toggle="tooltip" data-placement="top" title="Twitter">
+              <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+          @endif
+        </div>
         <br>
         <div class="yt-badge">
           @if (Auth::user())

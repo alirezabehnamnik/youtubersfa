@@ -64,6 +64,62 @@
                   </div>
               </div>
 
+              <div class="form-group row">
+                  <label for="twitch" class="col-md-2 col-form-label text-md-right"> تویچ </label>
+
+                  <div class="col-md-8">
+                      <input id="twitch" value="{{Auth::user()->ChannelData()->twitch}}" type="text" class="form-control @error('twitch') is-invalid @enderror" name="twitch" autocomplete="twitch">
+
+                      @error('twitch')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
+              <div class="form-group row">
+                  <label for="aparat" class="col-md-2 col-form-label text-md-right"> آپارات </label>
+
+                  <div class="col-md-8">
+                      <input id="aparat" value="{{Auth::user()->ChannelData()->aparat}}" type="text" class="form-control @error('aparat') is-invalid @enderror" name="aparat" autocomplete="aparat">
+
+                      @error('aparat')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
+              <div class="form-group row">
+                  <label for="instagram" class="col-md-2 col-form-label text-md-right"> اینستاگرام </label>
+
+                  <div class="col-md-8">
+                      <input id="instagram" value="{{Auth::user()->ChannelData()->instagram}}" type="text" class="form-control @error('instagram') is-invalid @enderror" name="instagram" autocomplete="instagram">
+
+                      @error('instagram')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
+              <div class="form-group row">
+                  <label for="twitter" class="col-md-2 col-form-label text-md-right"> تویتر </label>
+
+                  <div class="col-md-8">
+                      <input id="twitter" value="{{Auth::user()->ChannelData()->twitter}}" type="text" class="form-control @error('twitter') is-invalid @enderror" name="twitter" autocomplete="twitter">
+
+                      @error('twitter')
+                          <span class="invalid-feedback" role="alert">
+                              <strong>{{ $message }}</strong>
+                          </span>
+                      @enderror
+                  </div>
+              </div>
+
 
 
               <hr>

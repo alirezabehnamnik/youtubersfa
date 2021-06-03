@@ -170,6 +170,62 @@
                             </div>
                         </div>
 
+                        <div class="form-group row">
+                            <label for="twitch" class="col-md-4 col-form-label text-md-right"> Twitch </label>
+
+                            <div class="col-md-6">
+                                <input id="twitch" type="text" class="form-control @error('twitch') is-invalid @enderror" name="twitch" autocomplete="twitch">
+
+                                @error('twitch')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="aparat" class="col-md-4 col-form-label text-md-right"> Aparat </label>
+
+                            <div class="col-md-6">
+                                <input id="aparat" type="text" class="form-control @error('aparat') is-invalid @enderror" name="aparat" autocomplete="aparat">
+
+                                @error('aparat')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="instagram" class="col-md-4 col-form-label text-md-right"> Instagram </label>
+
+                            <div class="col-md-6">
+                                <input id="instagram" type="text" class="form-control @error('instagram') is-invalid @enderror" name="instagram" autocomplete="instagram">
+
+                                @error('instagram')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label for="twitter" class="col-md-4 col-form-label text-md-right"> Twitter </label>
+
+                            <div class="col-md-6">
+                                <input id="twitter" type="text" class="form-control @error('twitter') is-invalid @enderror" name="twitter" autocomplete="twitter">
+
+                                @error('twitter')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
                         <div class="form-check-inline">
                           <label class="form-check-label">
                             <input id="is_top" name="is_top" type="checkbox" class="form-check-input" value="1"> <i class="fas fa-crown" aria-hidden="true"></i> پرطرفدار است؟

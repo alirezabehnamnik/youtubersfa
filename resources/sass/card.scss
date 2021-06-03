@@ -16,6 +16,12 @@
     -o-transition: all 0.3s ease-in-out;
     transition: all 0.3s ease-in-out;
     bottom: 0;
+    .yt-buttons {
+      font-size: 17px;
+      & a {
+        color: #FFF;
+      }
+    }
     & hr {
       margin-top: 1rem;
       margin-bottom: 1rem;

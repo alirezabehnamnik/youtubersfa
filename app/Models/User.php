@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
+
+use App\Models\Youtubers;
 
 use App\Models\VipRanks;
 
@@ -42,6 +45,12 @@ class User extends Authenticatable
     public function Vip()
     {
         return $this->hasOne(VipRanks::class, 'id', 'vip_id');
+    }
+
+    public function ChannelData()
+    {
+      $data = Youtubers::where('url', Auth::user()->channel)->first();
+      return $data;
     }
 
 }

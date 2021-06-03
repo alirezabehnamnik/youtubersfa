@@ -53,7 +53,11 @@ class ProfileController extends Controller
     {
       $sql = Youtubers::where('url', Auth::user()->channel)->update([
         'desc' => $request['desc'],
-        'games' => $request['games']
+        'games' => $request['games'],
+        'twitch' => $request['twitch'],
+        'aparat' => $request['aparat'],
+        'instagram' => $request['instagram'],
+        'twitter' => $request['twitter']
       ]);
       if ($sql) {
         return redirect()->back()->with('message', 'توضیحات کانال شما با موفقیت ویرایش شد.');
