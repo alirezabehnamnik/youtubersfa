@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 use alchemyguy\YoutubeLaravelApi\ChannelService;
 use Youtube;
@@ -57,14 +58,20 @@ class FarsiController extends Controller
 
     public function requestSave(Request $request)
     {
-      $sql = Youtubers::where('url', $request["url"])->first();
-      $sqll = Requests::where('url', $request["url"])->first();
+      $url = $request['url'];
+      $condition = Str::startsWith($url, 'UC');
+      $lenght = strlen($url);
+      if (!$condition || $lenght != 24) {
+        return redirect()->back()->with('error', 'فرمت آی دی کانال صحیح نمی باشد! لطفا آی دی را بررسی و مجددا امتحان کنید');
+      }
+      $sql = Youtubers::where('url', $url)->first();
+      $sqll = Requests::where('url', $url)->first();
       if ($sql || $sqll) {
         return redirect()->back()->with('error', 'این کانال قبلا ثبت شده است و وجود دارد یا درحال بررسی می باشد!');
       } else {
         unset($request['_token']);
         $sql = Requests::create([
-            'url' => $request['url'],
+            'url' => $url,
         ]);
         return redirect()->back()->with('message', 'کانال با موفقیت ثبت شد.');
       }
