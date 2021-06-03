@@ -51,6 +51,9 @@ class ProfileController extends Controller
 
     public function saveChannelEdit(Request $request)
     {
+      if (count($request['games']) > 8) {
+        return redirect()->back()->with('error', 'شما حداکثر می توانید 8 بازی انتخاب کنید!');
+      }
       $sql = Youtubers::where('url', Auth::user()->channel)->update([
         'desc' => $request['desc'],
         'games' => $request['games'],
