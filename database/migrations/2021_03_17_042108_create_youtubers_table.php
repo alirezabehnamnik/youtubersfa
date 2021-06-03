@@ -18,8 +18,8 @@ class CreateYoutubersTable extends Migration
             $table->integer('code');
             $table->string('title');
             $table->string('avatar');
-            $table->Integer('subs')->nullable();
-            $table->Integer('views')->nullable();
+            $table->bigInteger('subs')->nullable();
+            $table->bigInteger('views')->nullable();
             $table->longText('desc');
             $table->string('url');
             $table->string('games')->nullable();
