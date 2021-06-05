@@ -147,11 +147,12 @@
                                   <label class="form-check-label" for="defaultCheck{{$g->id}}">{{$g->name}}</label>
                                 </div>
                               @endforeach
-                                @error('games')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
+                              
+                              @error('games')
+                                  <span class="invalid-feedback" role="alert">
+                                      <strong>{{ $message }}</strong>
+                                  </span>
+                              @enderror
                             </div>
                         </div>
 
