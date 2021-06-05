@@ -31,6 +31,12 @@
                 <label class="col-md-2 col-form-label text-md-right" for="url">{{ __('آی دی کانال:') }}</label>
                 <div class="col-md-6">
                     <input id="url" type="text" class="form-control @error('url') is-invalid @enderror" name="url" autocomplete="url">
+                    @error('url')
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                        </span>
+                    @enderror
+                    <hr>
                     <small>
                       شما باید فقط آی دی کانال را در این قسمت وارد کنید.
                       <br>
@@ -39,35 +45,13 @@
                       <br>
                       آی دی کانال شما , قسمت قرمز رنگ می باشد.
                     </small>
-
-                    @error('url')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
                 </div>
             </div>
 
-            <div class="form-group row">
-                <label for="category_id" class="col-md-2 col-form-label text-md-right">{{ __('دسته بندی:') }} </label>
-
-                <div class="col-md-6">
-
-                  <select class="form-control @error('category_id') is-invalid @enderror" id="category_id" name="category_id">
-                    <option>---  انتخاب کنید ---</option>
-                    @foreach ($categories as $c)
-                    <option value="{{$c->id}}">{{$c->name}}</option>
-                    @endforeach
-                  </select>
-
-                  <small> دسته بندی پیشنهادی را انتخاب کنید </small>
-
-                    @error('category_id')
-                        <span class="invalid-feedback" role="alert">
-                            <strong>{{ $message }}</strong>
-                        </span>
-                    @enderror
-                </div>
+            <div class="form-group mr-5">
+              {!! NoCaptcha::renderJs() !!}
+              {!! NoCaptcha::display() !!}
+              <span class="text-danger"><strong>{{ $errors->first('g-recaptcha-response') }}</strong></span>
             </div>
 
             <hr>

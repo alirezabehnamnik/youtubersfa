@@ -177,6 +177,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         Alaouy\Youtube\YoutubeServiceProvider::class,
         alchemyguy\YoutubeLaravelApi\YoutubeLaravelApiServiceProvider::class,
+        anhskohbo\NoCaptcha\NoCaptchaServiceProvider::class,
 
     ],
 
@@ -234,6 +235,8 @@ return [
         // JDate
         'jDate' => Morilog\Jalali\Facades\jDate::class,
         'jDateTime' => Morilog\Jalali\Facades\jDateTime::class,
+        // Google Re-Captcha
+        'NoCaptcha' => Anhskohbo\NoCaptcha\Facades\NoCaptcha::class,
     ],
 
 ];

@@ -58,6 +58,10 @@ class FarsiController extends Controller
 
     public function requestSave(Request $request)
     {
+      request()->validate([
+        'url' => 'required',
+        'g-recaptcha-response' => 'required|captcha',
+        ]);
       $url = $request['url'];
       $condition = Str::startsWith($url, 'UC');
       $lenght = strlen($url);

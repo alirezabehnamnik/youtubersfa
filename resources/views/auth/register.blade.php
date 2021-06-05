@@ -82,10 +82,16 @@
                                 <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
                             </div>
                         </div>
+                        <hr>
+                        <div class="form-group mr-5">
+                          {!! NoCaptcha::renderJs() !!}
+                          {!! NoCaptcha::display() !!}
+                          <span class="text-danger"><strong>{{ $errors->first('g-recaptcha-response') }}</strong></span>
+                        </div>
 
                         <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
+                            <div class="col-md-12 text-center">
+                                <button type="submit" class="btn btn-primary login-button">
                                     {{ __('ثبت نام') }}
                                 </button>
                             </div>
