@@ -38,7 +38,6 @@ Route::get('/', 'Main\FarsiController@index')->name('home');
 Route::get('/s/', 'Main\FarsiController@search')->name('search');
 Route::get('/r/{id}-{type}', 'Main\FarsiController@redirect')->name('redirect');
 Route::get('/category/{id}','Main\FarsiController@showCategory')->name('categories');
-Route::get('/tags/{id}','Main\FarsiController@showTag')->name('tags');
 Route::get('/fav/{id}','Main\FarsiController@toggleFav')->name('favorite');
 Route::get('/rate/{id}-{type}','Main\FarsiController@rate')->name('rate');
   // Tabs
@@ -52,7 +51,6 @@ Route::get('/{id}/activities','Main\FarsiController@showActivities')->name('acti
 Route::get('/en', 'Main\EnglishController@index')->name('en_home');
 Route::get('/en/s/', 'Main\EnglishController@search')->name('en_search');
 Route::get('/en/category/{id}','Main\EnglishController@showCategory')->name('en_categories');
-Route::get('/en/tags/{id}','Main\EnglishController@showTag')->name('en_tags');
 
 // Profile Routes
 Route::group(['prefix' => 'profile', 'middleware' => 'auth'] , function() {
@@ -75,9 +73,6 @@ Route::group(['prefix' => 'store'] , function() {
     Route::post('/pay' , 'Main\StoreController@pay')->name('store_pay');
     Route::post('/pay/back' , 'Main\StoreController@payBack')->name('store_pay_back');
 });
-
-// Get Tags base on category
-Route::get('/cat/{id}','Admin\AdminController@getTags');
 
 // Admin Route
 Route::group(['prefix' => 'admin'] , function() {
@@ -131,14 +126,6 @@ Route::group(['prefix' => 'admin'] , function() {
             Route::post('/e/save' , 'Admin\AdminController@saveEditCat')->name('admin_save_ecat');
             Route::get('/add' , 'Admin\AdminController@addCat')->name('admin_acat');
             Route::post('/a/save' , 'Admin\AdminController@saveAddCat')->name('admin_save_acat');
-        });
-        Route::group(['prefix' => 'tags', 'middleware' => 'admin'] , function() {
-            Route::get('/' , 'Admin\AdminController@showTags')->name('admin_tags');
-            Route::get('/d/{id}/{status}' , 'Admin\AdminController@toggleTag')->name('admin_ttag');
-            Route::get('/e/{id}' , 'Admin\AdminController@editTag')->name('admin_etag');
-            Route::post('/e/save' , 'Admin\AdminController@saveEditTag')->name('admin_save_etag');
-            Route::get('/add' , 'Admin\AdminController@addTag')->name('admin_atag');
-            Route::post('/a/save' , 'Admin\AdminController@saveAddTag')->name('admin_save_atag');
         });
         Route::group(['prefix' => 'users', 'middleware' => 'admin'] , function() {
             Route::get('/' , 'Admin\UserController@show')->name('admin_users');

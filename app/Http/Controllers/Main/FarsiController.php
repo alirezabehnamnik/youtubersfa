@@ -128,13 +128,6 @@ class FarsiController extends Controller
       return view('search.cat', ['data' => $data, 'name' => $name->name]);
     }
 
-    public function showTag($id)
-    {
-      $tag = Tags::where('id', $id)->first();
-      $data = Youtubers::where('region', 'fa')->whereRaw("JSON_CONTAINS(tags, '[\"$id\"]' )")->paginate(6);
-      return view('search.tag', ['data' => $data, 'name' => $tag->name]);
-    }
-
     public function showActivities($id)
     {
         $update = Settings::first('updating');
@@ -171,13 +164,6 @@ class FarsiController extends Controller
       } else {
         return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }
-    }
-
-    public static function getTagsName($ids)
-    {
-      $ids = json_decode($ids);
-      $data = Tags::whereIn('id', $ids)->get();
-      return $data;
     }
 
     public function toggleFav($id)

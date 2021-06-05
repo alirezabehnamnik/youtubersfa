@@ -8,18 +8,12 @@ use Youtube;
 use App\Models\Requests;
 use App\Models\Youtubers;
 use App\Models\Categories;
-use App\Models\Tags;
 use App\Models\User;
 
 use Intervention\Image\ImageManagerStatic as Image;
 
 class AdminController extends Controller
 {
-
-    public function getTags($id) {
-      $tags = Tags::where('category_id', $id)->get();
-      return response()->json($tags);
-    }
 
     public function showManage()
     {
@@ -80,68 +74,6 @@ class AdminController extends Controller
       ]);
       if ($sql) {
         return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-      } else {
-        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-      }
-    }
-
-    public function showTags()
-    {
-      $data = Tags::paginate(20);
-      return view('admin.manage.tags.index', ['data' => $data]);
-    }
-
-    public function toggleTag($id,$status)
-    {
-      if ($status == 1) {
-        $enb = 0;
-      } elseif ($status == 0) {
-        $enb = 1;
-      }
-      $sql = Tags::where('id', $id)->update([
-          'enabled' => $enb,
-      ]);
-      if ($sql) {
-        return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-      } else {
-        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-      }
-    }
-
-    public function editTag($id)
-    {
-      $data = Tags::where('id', $id)->first();
-      $categories = Categories::get();
-      return view('admin.manage.tags.edit', ['data' => $data, 'categories' => $categories]);
-    }
-
-    public function saveEditTag(Request $request)
-    {
-      $sql = Categories::where('id', $request['id'])->update([
-          'name' => $request['title'],
-      ]);
-      if ($sql) {
-        return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-      } else {
-        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-      }
-    }
-
-    public function addTag()
-    {
-      $categories = Categories::get();
-      return view('admin.manage.tags.add', ['categories' => $categories]);
-    }
-
-    public function saveAddTag(Request $request)
-    {
-      unset($request['_token']);
-      $sql = Tags::create([
-          'name' => $request['title'],
-          'category_id' => $request['category_id'],
-      ]);
-      if ($sql) {
-        return redirect()->back()->with('message', 'دسته بندی با موفقیت افزوده شد.');
       } else {
         return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }

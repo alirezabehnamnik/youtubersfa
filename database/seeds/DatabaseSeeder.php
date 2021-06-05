@@ -13,7 +13,6 @@ class DatabaseSeeder extends Seeder
     {
         // $this->call(UserSeeder::class);
         // $this->call(CategoriesSeeder::class);
-        // $this->call(TagsSeeder::class);
         // $this->call(AdminSeeder::class);
         // $this->call(SettingSeeder::class);
         // $this->call(VipRanksSeeder::class);

@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Models;
-use App\Models\Tags;
 use Illuminate\Database\Eloquent\Model;
 
 class Categories extends Model
@@ -17,8 +16,4 @@ class Categories extends Model
       'name'
     ];
 
-    public function Tags()
-    {
-        return $this->hasMany(Tags::class, 'category_id');
-    }
 }

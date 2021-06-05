@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Youtubers;
 use App\Models\Requests;
 use App\Models\Categories;
-use App\Models\Tags;
 use App\Models\Activities;
 use alchemyguy\YoutubeLaravelApi\ChannelService;
 use Youtube;
@@ -100,13 +99,6 @@ class EnglishController extends Controller
       $data = Youtubers::where('region', 'en')->where('category_id', $id)->paginate(6);
       $name = Categories::select('name')->where('id', $id)->first();
       return view('search.cat', ['data' => $data, 'name' => $name->name]);
-    }
-
-    public function showTag($id)
-    {
-      $tag = Tags::where('id', $id)->first();
-      $data = Youtubers::where('region', 'en')->where('category_id', $tag->category_id)->paginate(6);
-      return view('search.tag', ['data' => $data, 'name' => $tag->name]);
     }
 
     public function showActivities($id)
