@@ -35,23 +35,17 @@ class AdminController extends Controller
     public function toggleCat($id,$status)
     {
       if ($status == 1) {
-        $sql = Categories::where('id', $id)->update([
-            'enabled' => 0,
-        ]);
-        if ($sql) {
-          return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-        } else {
-          return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-        }
+        $enb = 0;
       } elseif ($status == 0) {
-        $sql = Categories::where('id', $id)->update([
-            'enabled' => 1,
-        ]);
-        if ($sql) {
-          return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-        } else {
-          return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-        }
+        $enb = 1;
+      }
+      $sql = Categories::where('id', $id)->update([
+          'enabled' => $enb,
+      ]);
+      if ($sql) {
+        return redirect()->back()->with('message', 'بروزرسانی انجام شد');
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }
     }
 
@@ -100,23 +94,17 @@ class AdminController extends Controller
     public function toggleTag($id,$status)
     {
       if ($status == 1) {
-        $sql = Tags::where('id', $id)->update([
-            'enabled' => 0,
-        ]);
-        if ($sql) {
-          return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-        } else {
-          return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-        }
+        $enb = 0;
       } elseif ($status == 0) {
-        $sql = Tags::where('id', $id)->update([
-            'enabled' => 1,
-        ]);
-        if ($sql) {
-          return redirect()->back()->with('message', 'بروزرسانی انجام شد');
-        } else {
-          return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
-        }
+        $enb = 1;
+      }
+      $sql = Tags::where('id', $id)->update([
+          'enabled' => $enb,
+      ]);
+      if ($sql) {
+        return redirect()->back()->with('message', 'بروزرسانی انجام شد');
+      } else {
+        return redirect()->back()->with('error', 'خطایی رخ داده است لطفا مجددا تلاش کنید!');
       }
     }
 
