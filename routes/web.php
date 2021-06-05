@@ -133,6 +133,14 @@ Route::group(['prefix' => 'admin'] , function() {
             Route::get('/vip/{id}' , 'Admin\UserController@editVip')->name('admin_edit_vip');
             Route::post('/vip/save' , 'Admin\UserController@saveEditVip')->name('admin_save_edit_vip');
         });
+        Route::group(['prefix' => 'games', 'middleware' => 'admin'] , function() {
+            Route::get('/' , 'Admin\AdminController@showGames')->name('admin_games');
+            Route::get('/d/{id}/{status}' , 'Admin\AdminController@toggleGame')->name('admin_tgame');
+            Route::get('/e/{id}' , 'Admin\AdminController@editGame')->name('admin_egame');
+            Route::post('/e/save' , 'Admin\AdminController@saveEditGame')->name('admin_save_egame');
+            Route::get('/add' , 'Admin\AdminController@addGame')->name('admin_agame');
+            Route::post('/a/save' , 'Admin\AdminController@saveAddGame')->name('admin_save_agame');
+        });
     });
     Route::group(['prefix' => 'ticket', 'middleware' => 'admin'] , function() {
         Route::get('/{status}' , 'Admin\TicketController@show')->name('admin_ticket');

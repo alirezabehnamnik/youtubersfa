@@ -54,7 +54,7 @@
                   <label for="title" class="col-md-2 col-form-label text-md-right">{{ __(' فایل ') }}</label>
 
                   <div class="col-md-6">
-                    <input type="file" class="@error('video') is-invalid @enderror" name="video" id="title">
+                    <input type="file" class="@error('video') is-invalid @enderror" name="video" id="title" accept="video/*">
 
                     @error('video')
                       <span class="invalid-feedback" role="alert">
