@@ -16149,6 +16149,10 @@ a:hover {
   text-decoration: none !important;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .required {
   color: red;
 }
@@ -16969,6 +16973,9 @@ a:hover {
 .ticket-box {
   background-color: #1f1f1f;
 }
+.ticket-box hr {
+  border-top: 1px solid rgba(0, 0, 0, 0.3);
+}
 
 .ticket-header {
   padding: 0.75rem 1.25rem;
@@ -16994,6 +17001,19 @@ rrrrrr .ck[dir=rtl],
 
 .ck-content {
   height: 15em;
+}
+
+.ticket-avatar {
+  color: #FFF;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  height: 30px;
+  padding: 7px 0;
+  text-align: center;
+  text-transform: uppercase;
+  width: 30px;
+  border-radius: 100%;
 }
 
 .hidden {

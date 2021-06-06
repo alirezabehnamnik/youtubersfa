@@ -8,6 +8,10 @@ a:hover {
   text-decoration: none !important;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .required {
   color: red;
 }
