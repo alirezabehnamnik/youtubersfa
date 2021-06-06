@@ -131,9 +131,15 @@
             </a>
 
             @if (Auth::user() && !Auth::user()->access_token)
-              <div class="search-bar">
-                <a href="{{route('auth')}}" class="btn btn-md btn-primary"> <i class="fab fa-google" aria-hidden="true"></i> اتصال به حساب گوگل </a>
-              </div>
+
+              <a href="{{route('auth')}}">
+                <li class="side-item bg-primary">
+                  <div class="side-icon">
+                    <i class="fab fa-google"></i>
+                  </div>
+                   اتصال به حساب گوگل
+                </li>
+              </a>
             @endif
 
           @endif
