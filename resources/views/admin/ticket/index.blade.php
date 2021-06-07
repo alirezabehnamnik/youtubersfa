@@ -7,6 +7,8 @@
 
   @include('layouts.alert')
 
+  <a href="{{route('admin_ticket_new')}}" class="btn btn-md btn-primary"> <i class="fas fa-plus" aria-hidden="true"></i> ایجاد تیکت </a>
+  <hr>
   <div class="col-sm-12 search-bar">
     <form class="form-inline" method="GET" action="{{ route('admin_ticket_search', ['status' => $status])}}">
       <input class="search-field" name="search" type="text" placeholder="جستجو..." aria-label="جستجو" value="{{ request()->get('search') }}"/>

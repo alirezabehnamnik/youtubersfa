@@ -143,8 +143,10 @@ Route::group(['prefix' => 'admin'] , function() {
         });
     });
     Route::group(['prefix' => 'ticket', 'middleware' => 'admin'] , function() {
-        Route::get('/{status}' , 'Admin\TicketController@show')->name('admin_ticket');
-        Route::get('/{status}/search' , 'Admin\TicketController@search')->name('admin_ticket_search');
+        Route::get('/new' , 'Admin\TicketController@showCreate')->name('admin_ticket_new');
+        Route::post('/new' , 'Admin\TicketController@saveCreate')->name('admin_ticket_new_save');
+        Route::get('/s/{status}' , 'Admin\TicketController@show')->name('admin_ticket');
+        Route::get('/s/{status}/search' , 'Admin\TicketController@search')->name('admin_ticket_search');
         Route::get('/show/{id}' , 'Admin\TicketController@showTicket')->name('admin_ticket_show');
         Route::post('/show/{id}/save' , 'Admin\TicketController@saveAnswer')->name('admin_ticket_save_answer');
         Route::get('/close/{id}' , 'Admin\TicketController@closeTicket')->name('admin_ticket_close');
