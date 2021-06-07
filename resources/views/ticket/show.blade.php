@@ -11,11 +11,17 @@
     <div class="col-md-9">
       <div class="row">
         <div class="col-12">
-          <div class="card ticket-box border-primary" style="border-left: 3px solid">
+          <div class="card ticket-box border-{{$data->admin_id ? 'warning' : 'primary'}}" style="border-left: 3px solid">
             <div class="card-body">
-              <span data-toggle="tooltip" data-placement="top" title="{{$data->admin_id ? 'مدیریت' : 'کاربر'}}">
-                <span class="ticket-avatar {{$data->admin_id ? 'bg-warning' : 'bg-primary'}}"> {{mb_substr($data->User->username  , 0, 1)}} </span> {{$data->User->username}}
+              @if ($data->admin_id)
+              <span data-toggle="tooltip" data-placement="top" title="مدیریت">
+                <span class="ticket-avatar bg-warning" style="color: rgba(0,0,0,0.8);"> {{mb_substr($data->Admin->username  , 0, 1)}} </span> {{$data->Admin->username}}
               </span>
+              @elseif ($data->user_id)
+              <span data-toggle="tooltip" data-placement="top" title="کاربر">
+                <span class="ticket-avatar bg-primary"> {{mb_substr($data->User->username  , 0, 1)}} </span> {{$data->User->username}}
+              </span>
+              @endif
               <span style="float:left;direction: ltr;color:#ffffff4d;"> {{jdate($data->created_at)->format('m/d H:m:s')}} </span>
               <hr>
               <br>
@@ -164,8 +170,11 @@
             <i class="fas fa-user-circle" aria-hidden="true"></i>
             فرستنده:
             <span class="float-left">
-              {{$data->User->username }}
-              <span class="ticket-avatar float bg-primary"> {{mb_substr($data->User->username  , 0, 1)}} </span>
+              @if ($data->admin_id)
+                {{$data->Admin->username }} <span class="ticket-avatar float bg-warning" style="color: rgba(0,0,0,0.8 )"> {{mb_substr($data->Admin->username  , 0, 1)}} </span>
+              @elseif ($data->user_id)
+                {{$data->User->username }} <span class="ticket-avatar float bg-primary"> {{mb_substr($data->User->username  , 0, 1)}} </span>
+              @endif
             </span>
           </div>
           <hr>

@@ -35,6 +35,10 @@ class Tickets extends Model
     }
     public function Admin()
     {
+      if ($this->admin_id) {
+        return $this->hasOne(Admin::class, 'id', 'admin_id');
+      } else {
         return $this->hasOne(Admin::class, 'id');
+      }
     }
 }
