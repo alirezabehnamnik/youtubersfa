@@ -16,7 +16,7 @@ class TicketAnswers extends Model
    * @var array
    */
   protected $fillable = [
-    'is_admin', 'ticket_id', 'message', 'attachments'
+    'user_id', 'admin_id', 'ticket_id', 'message', 'attachments'
   ];
 
   protected $casts = [

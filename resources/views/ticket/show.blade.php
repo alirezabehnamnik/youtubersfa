@@ -13,8 +13,8 @@
         <div class="col-12">
           <div class="card ticket-box border-primary" style="border-left: 3px solid">
             <div class="card-body">
-              <span data-toggle="tooltip" data-placement="top" title="{{$data->is_admin ? 'مدیریت' : 'کاربر'}}">
-                <span class="ticket-avatar {{$data->is_admin ? 'bg-warning' : 'bg-primary'}}"> {{mb_substr($data->User->username  , 0, 1)}} </span> {{$data->User->username}}
+              <span data-toggle="tooltip" data-placement="top" title="{{$data->admin_id ? 'مدیریت' : 'کاربر'}}">
+                <span class="ticket-avatar {{$data->admin_id ? 'bg-warning' : 'bg-primary'}}"> {{mb_substr($data->User->username  , 0, 1)}} </span> {{$data->User->username}}
               </span>
               <span style="float:left;direction: ltr;color:#ffffff4d;"> {{jdate($data->created_at)->format('m/d H:m:s')}} </span>
               <hr>
@@ -44,11 +44,11 @@
         @foreach ($answers as $v)
           <div class="row">
             <div class="col-12">
-              <div class="card ticket-box border-{{$v->is_admin ? 'warning' : 'primary'}}" style="border-left: 3px solid">
+              <div class="card ticket-box border-{{$v->admin_id ? 'warning' : 'primary'}}" style="border-left: 3px solid">
                 <div class="card-body">
-                  <span data-toggle="tooltip" data-placement="top" title="{{$v->is_admin ? 'مدیریت' : 'کاربر'}}">
-                    @if ($v->is_admin)
-                      <span class="ticket-avatar bg-warning" style="color: rgba(0,0,0,0.8);"> A </span> Admin
+                  <span data-toggle="tooltip" data-placement="top" title="{{$v->admin_id ? 'مدیریت' : 'کاربر'}}">
+                    @if ($v->admin_id)
+                      <span class="ticket-avatar bg-warning" style="color: rgba(0,0,0,0.8);"> {{mb_substr($data->Admin->username  , 0, 1)}} </span> {{$data->Admin->username}}
                     @else
                       <span class="ticket-avatar bg-primary"> {{mb_substr($data->User->username  , 0, 1)}} </span> {{$data->User->username}}
                     @endif

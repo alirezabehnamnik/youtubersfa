@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 use App\Models\Departments;
 use App\Models\User;
+use App\Models\Admin;
 
 class Tickets extends Model
 {
@@ -17,7 +18,7 @@ class Tickets extends Model
      * @var array
      */
     protected $fillable = [
-      'user_id', 'department_id', 'title', 'question', 'attachments', 'status'
+      'user_id', 'admin_id', 'department_id', 'title', 'question', 'attachments', 'status'
     ];
 
     protected $casts = [
@@ -31,5 +32,9 @@ class Tickets extends Model
     public function User()
     {
         return $this->hasOne(User::class, 'id', 'user_id');
+    }
+    public function Admin()
+    {
+        return $this->hasOne(Admin::class, 'id');
     }
 }

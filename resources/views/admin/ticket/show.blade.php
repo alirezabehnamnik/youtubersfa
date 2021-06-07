@@ -46,11 +46,11 @@
         <div class="col-12">
           <div class="card ticket-box">
             <div class="ticket-header">
-              <span class="ticket-name {{$v->is_admin ? 'bg-warning' : 'bg-primary'}}">
-                @if ($v->is_admin == 0)
+              <span class="ticket-name {{$v->admin_id ? 'bg-warning' : 'bg-primary'}}">
+                @if ($v->user_id)
                   <i class="fas fa-user" aria-hidden="true"></i> کاربر {{$data->User->username}}
-                @elseif ($v->is_admin == 1)
-                  <i class="fas fa-user-tie" aria-hidden="true"></i> مدیریت
+                @elseif ($v->admin_id)
+                  <i class="fas fa-user-tie" aria-hidden="true"></i> مدیریت {{$data->Admin->username}}
                 @endif
               </span>
               <span style="float:left;direction: ltr"> {{jdate($v->created_at)->format('Y/m/d H:m:s')}} </span>

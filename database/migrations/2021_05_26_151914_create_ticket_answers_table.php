@@ -15,7 +15,10 @@ class CreateTicketAnswersTable extends Migration
     {
         Schema::create('ticket_answers', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('is_admin');
+            $table->unsignedBigInteger('user_id');
+            $table->foreign('user_id')->references('id')->on('users')->nullable();
+            $table->unsignedBigInteger('admin_id');
+            $table->foreign('admin_id')->references('id')->on('admins')->nullable();
             $table->unsignedBigInteger('ticket_id');
             $table->foreign('ticket_id')->references('id')->on('tickets');
             $table->longtext('message');

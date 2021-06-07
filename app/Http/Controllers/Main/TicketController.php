@@ -109,7 +109,7 @@ class TicketController extends Controller
         }
       }
       $sql = TicketAnswers::create([
-          'is_admin' => 0,
+          'user_id' => $user->id,
           'ticket_id' => $id,
           'message' => $request['message'],
           'attachments' => $array,
