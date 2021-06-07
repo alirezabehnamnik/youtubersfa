@@ -22,7 +22,7 @@
 
                 <div class="col-md-7">
 
-                  <select class="form-control @error('user_id') is-invalid @enderror" name="user_id">
+                  <select id="select2" class="form-control @error('user_id') is-invalid @enderror" name="user_id">
                     <option value=""> انتخاب کنید </option>
                     @foreach ($users as $d)
                       <option value="{{$d->id}}"> {{$d->username}} ({{$d->name}}) </option>

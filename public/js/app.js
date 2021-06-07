@@ -1875,6 +1875,10 @@ $(document).ready(function () {
     language: "fa",
     multiple: true
   });
+  $('#select2').select2({
+    theme: 'bootstrap4',
+    language: "fa"
+  });
   $('.collapse-sidenav').click(function (e) {
     e.stopPropagation();
     $(".sidebar").toggleClass("showSideNav");
