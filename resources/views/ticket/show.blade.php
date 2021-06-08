@@ -211,6 +211,7 @@
               {{$data->Department->name}}
             </span>
           </div>
+          @if ($data->status != 5 && $data->status != 4)
           <hr>
           <div class="ticket-row text-center">
             <a href="#accordion">
@@ -222,6 +223,7 @@
                 بستن تیکت
             </a>
           </div>
+          @endif
         </div>
 
       </div>
