@@ -61,4 +61,14 @@ class OAuthController extends Controller
       }
     }
 
+    public function disconnect()
+    {
+      $sql = User::where('id', Auth::user()->id)->update([
+        'access_token' => null
+      ]);
+      if ($sql) {
+        return redirect('profile')->with('message', 'You successfully disconnected your Google account.');
+      }
+    }
+
 }

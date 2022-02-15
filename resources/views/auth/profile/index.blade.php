@@ -88,6 +88,7 @@
                       </button>
                       @if (Auth::user()->access_token)
                         <a href="{{route('auth')}}" class="btn btn-md btn-warning login-button"> <i class="fab fa-google" aria-hidden="true"></i> اتصال مجدد به حساب گوگل </a>
+                        <a href="{{route('desync')}}" class="btn btn-md btn-danger login-button"> <i class="fab fa-google" aria-hidden="true"></i> قطع ارتباط با حساب گوگل </a>
                       @endif
                   </div>
               </div>
