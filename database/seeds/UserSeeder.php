@@ -20,6 +20,8 @@ class UserSeeder extends Seeder
        'username' => 'Admin',
        'password' => Hash::make('Alireza13751376@'),
        'email' => 'Admin',
+       'access_token' => '-',
+       'channel' => '-',
        'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
        'updated_at' => Carbon::now()->format('Y-m-d H:i:s')
      ]);

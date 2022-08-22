@@ -14,6 +14,7 @@ class SettingSeeder extends Seeder
       DB::table('settings')->insert(
       [
        'updating' => 0,
+       'version' => 1,
      ]);
     }
 }
