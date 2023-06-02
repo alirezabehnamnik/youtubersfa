@@ -12,6 +12,16 @@ html {
   scroll-behavior: smooth;
 }
 
+hr.v2 {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to left, rgb(34 34 34 / 0%), #9f9f9f, rgb(34 34 34 / 0%));
+    background-image: -webkit-linear-gradient(to left, rgb(34 34 34 / 0%), #9f9f9f, rgb(34 34 34 / 0%));
+    background-image: -moz-linear-gradient(to left, rgb(34 34 34 / 0%), #9f9f9f, rgb(34 34 34 / 0%));
+    background-image: -ms-linear-gradient(to left, rgb(34 34 34 / 0%), #9f9f9f, rgb(34 34 34 / 0%));
+    background-image: -o-linear-gradient(to left, rgb(34 34 34 / 0%), #9f9f9f, rgb(34 34 34 / 0%));
+}
+
 .required {
   color: red;
 }

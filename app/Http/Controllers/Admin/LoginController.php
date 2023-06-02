@@ -16,18 +16,17 @@ class LoginController extends Controller
     public function login(Request $request)
     {
       $input = $request->all();
-
       $this->validate($request, [
-          'username' => 'required',
-          'password' => 'required',
+        'username' => 'required',
+        'password' => 'required',
       ]);
 
-      if(Auth::guard('admins')->attempt(array('username' => $input['username'], 'password' => $input['password'])))
+      $fieldType = filter_var($input['username'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+      if(Auth::guard('admins')->attempt(array($fieldType => $input['username'], 'password' => $input['password'])))
       {
           return redirect()->route('admin_manage');
       }else{
-          return redirect()->route('admin_show_login')
-              ->with('error','نام کاربری و یا رمزعبور اشتباه است.');
+          return redirect()->route('admin_show_login')->with('error','نام کاربری و یا رمزعبور اشتباه است.');
       }
     }
 

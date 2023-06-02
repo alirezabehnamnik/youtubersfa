@@ -34,7 +34,7 @@
         <div class="sidebar-logo">
            YoutuberFa <img src="/images/ytfa.png" width="32" alt="">
         </div>
-        <hr>
+        <hr class="v2">
         <div class="sidebar-tabs">
 
           <a href="{{route('home')}}">

@@ -16153,6 +16153,13 @@ html {
   scroll-behavior: smooth;
 }
 
+hr.v2 {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(to left, rgba(34, 34, 34, 0), #9f9f9f, rgba(34, 34, 34, 0));
+  background-image: -o-linear-gradient(to left, rgba(34, 34, 34, 0), #9f9f9f, rgba(34, 34, 34, 0));
+}
+
 .required {
   color: red;
 }
