@@ -76,8 +76,6 @@ class RequestController extends Controller
             'description' => $v->snippet->description,
             'videoId' => $v->contentDetails->upload->videoId,
             'views' => $video->statistics->viewCount,
-            'likes' => $video->statistics->likeCount,
-            'dislikes' => $video->statistics->dislikeCount,
             'comments' => $video->statistics->commentCount
         ]);
         if (!$act) {

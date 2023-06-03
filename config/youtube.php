@@ -10,5 +10,5 @@
 */
 
 return [
-    'key' => env('YOUTUBE_API_KEY', 'AIzaSyAAoWMN7MCNswDuDLQNnt4f-xQBFaqatOg')
+    'key' => env('YOUTUBE_API_KEY')
 ];
