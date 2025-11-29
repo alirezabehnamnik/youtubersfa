@@ -1,61 +1,311 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+<h1 align="center">🎥 YoutubersFa – YouTube Creators Directory & Stats Platform</h1>
 
 <p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
+  <strong>A Laravel-based platform for listing, tracking, and managing YouTube creators, their content, and community interactions.</strong><br>
+  <em>Published as a portfolio project. Not licensed for commercial or production use.</em>
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/Framework-Laravel-red?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Language-PHP%20%7C%20MySQL-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Frontend-Blade%20%7C%20Bootstrap-blueviolet?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Domain-YouTube%20Creators-success?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Status-Showcase%20Only-yellow?style=for-the-badge">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**YoutubersFa** is a Laravel-powered web application for discovering, organizing, and analyzing YouTube creators.  
+It focuses on:
 
-## Learning Laravel
+- Listing YouTube channels (creators) with detailed metadata  
+- Tracking their latest videos and basic stats  
+- Providing rating, favorites, VIP benefits, and click tracking  
+- Offering an integrated support system and a small digital shop module for selling products/codes  
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+This repository is published **exclusively as a portfolio sample** to demonstrate database design, Laravel backend structure, and integration with external video platforms.  
+It is **not licensed for commercial, personal, or production use**.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## ✨ Features
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### 🎬 YouTuber Directory
 
-### Premium Partners
+- Store and manage YouTube channels with:
+  - Title, avatar, description, region
+  - Subscriber and total view counts
+  - Channel URL / ID
+  - Category (e.g., Gaming, Comedy, Music)
+  - Games the creator plays (via a separate `games` table)
+- Top & VIP flags for highlighting special creators
+- Enable/disable channels for moderation
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[OP.GG](https://op.gg)**
+### 📺 Channel Activities & Video Stats
 
-## Contributing
+- Store recent video activities per creator:
+  - `publishedAt`, `title`, `description`, `videoId`
+  - Basic stats: views, likes, dislikes, comments
+- Per-creator activity listing and details pages
+- Click tracking for:
+  - Channel card views
+  - Activity (video list) views
+  - Direct video clicks
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### ⭐ Ratings & Favorites
 
-## Code of Conduct
+- Per-user rating system:
+  - Users can rate creators (e.g., 1–5)
+  - Ratings stored per user & youtuber
+- Favorites support via a favorites field in `users`:
+  - Save and highlight favorite creators for quick access
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 🕹 Games & Categories
 
-## Security Vulnerabilities
+- `categories` table for high-level content type:
+  - Example: Gaming, Comedy, Music
+- `games` table for supported games:
+  - Example: Dota 2, CS:GO, Valorant, Minecraft, etc.
+- Creators can be tagged with one or more games for better discovery
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 💎 VIP Ranks & Subscription Payments
 
-## License
+- VIP ranks system (`vip_ranks`):
+  - Multiple tiers (e.g., bronze, silver, gold, special)
+  - Upload limits (number of allowed uploads/requests)
+  - Different prices and multi-month pricing
+- Payments table linked to users and VIP ranks:
+  - Stores payment price, duration/months, authority codes, and status
+- Users can be associated with a VIP rank to unlock extra features
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 📝 Channel Requests & Upload Logs
+
+- `requests` table:
+  - Users can submit a channel ID/URL to request adding a new creator
+  - Optional category and tags
+- `upload_logs` table:
+  - Track user uploads (e.g., submitted videos or content)
+  - Logged per user with video name and timestamps
+
+### 💬 Ticketing & Support System
+
+- Departments (`departments`):
+  - Example: Technical Support, Billing, Management
+- Tickets:
+  - Users can submit tickets with title, question, attachments, and department
+  - Status field for ticket lifecycle
+- Ticket answers:
+  - Replies from users/admins
+  - Attachments support
+- Full linkage to users and admins for support workflows
+
+### 🛍 Optional Shop Module
+
+- Shop categories and sub-categories
+- Shop products:
+  - Name, code, inventory, price
+  - Features (dynamic attributes), tags
+  - Minimum quantity, description, files, tax configuration
+- Shop payments:
+  - Linked to users and products
+  - Store generated codes and payment status
+
+### 👤 Users & Admins
+
+- Separate `users` and `admins` tables
+- Users:
+  - Name, username, email, password, channel, favorites, VIP rank
+  - Access token field for integrating with external services (e.g., video platform APIs)
+- Admins:
+  - Name, username, email, password
+  - Flag field for roles/permissions (JSON-based)
+
+---
+
+## 🛠 Tech Stack
+
+| Category   | Technology          |
+|-----------|---------------------|
+| Backend   | Laravel (PHP)       |
+| Frontend  | Blade, Bootstrap    |
+| Database  | MySQL               |
+| Domain    | YouTube Creators & Channels |
+| Encoding  | UTF8MB4 (multi-language safe) |
+| Auth      | Laravel auth (users & admins) |
+
+---
+
+## 🧱 Architecture (Simplified)
+
+```text
+YoutubersFa/
+ ├── app/
+ │   ├── Models/
+ │   │   ├── Youtuber.php
+ │   │   ├── Activity.php
+ │   │   ├── Category.php
+ │   │   ├── Game.php
+ │   │   ├── Rating.php
+ │   │   ├── Click.php
+ │   │   ├── VipRank.php
+ │   │   ├── Payment.php
+ │   │   ├── Shop/
+ │   │   │   ├── ShopCategory.php
+ │   │   │   ├── ShopSubCategory.php
+ │   │   │   ├── ShopProduct.php
+ │   │   │   └── ShopPayment.php
+ │   │   ├── Ticket.php
+ │   │   ├── TicketAnswer.php
+ │   │   ├── Request.php
+ │   │   ├── UploadLog.php
+ │   │   ├── User.php
+ │   │   └── Admin.php
+ │   ├── Http/
+ │   │   └── Controllers/
+ │   │       ├── Front/
+ │   │       │   ├── HomeController.php
+ │   │       │   ├── YoutuberController.php
+ │   │       │   └── ActivityController.php
+ │   │       ├── Auth/
+ │   │       └── Admin/
+ │   └── Services/
+ ├── resources/
+ │   └── views/
+ │       ├── front/
+ │       │   ├── home.blade.php
+ │       │   ├── youtubers/
+ │       │   └── activities/
+ │       ├── admin/
+ │       └── auth/
+ ├── public/
+ ├── routes/
+ │   └── web.php
+ ├── database/
+ │   ├── migrations/
+ │   └── seeders/
+ ├── README.md
+ └── .env.example
+```
+
+_(File and class names are representative of the schema and typical Laravel conventions.)_
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+> This setup is intended for **local development / review only**  
+> and is **not** meant for production deployment.
+
+### Requirements
+
+- PHP 8+  
+- Composer  
+- MySQL  
+- Git  
+
+---
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/alirezabehnamnik/youtubersfa.git
+cd youtubersfa
+```
+
+_(Adjust the repository URL and folder name if needed.)_
+
+---
+
+### 2️⃣ Create a new `.env` file
+
+```bash
+cp .env.example .env
+```
+
+Update your database credentials and other required keys in `.env`.
+
+---
+
+### 3️⃣ Install dependencies
+
+```bash
+composer install
+```
+
+---
+
+### 4️⃣ Generate application key
+
+```bash
+php artisan key:generate
+```
+
+---
+
+### 5️⃣ Run migrations
+
+```bash
+php artisan migrate
+```
+
+If you want to preload sample data, add and run seeders:
+
+```bash
+php artisan db:seed
+```
+
+---
+
+### 6️⃣ Start the development server
+
+```bash
+php artisan serve
+```
+
+Then open:
+
+```
+http://localhost:8000
+```
+
+---
+
+## 🧹 Useful Artisan Commands
+
+```bash
+php artisan migrate:fresh
+php artisan optimize
+php artisan config:clear
+php artisan route:list
+```
+
+---
+
+## ⚠ License & Usage Restrictions
+
+This project is **NOT open-source**.  
+It is provided strictly for **portfolio and educational purposes**.
+
+You MAY NOT:
+
+- Use it commercially  
+- Deploy it publicly  
+- Resell or redistribute the code  
+- Use it as-is in production environments  
+
+You MAY:
+
+- Read and learn from the code  
+- Inspect the database design and relationships  
+- Use it as a talking point in interviews  
+
+---
+
+## 👤 Author
+
+**Alireza Behnamnik**  
+Full Stack Developer  
+Email: info@Alirezabehnamnik.com  
+Portfolio: https://Alirezabehnamnik.com
