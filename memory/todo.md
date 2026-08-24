@@ -1,5 +1,57 @@
 # Todo / Session Log
 
+## Session 3 — 2026-08-24, user requested full 0→100% build
+
+User asked to finish all 8 phases straight through, then re-serve/commit/
+report admin credentials at the very end. Working phase by phase, committing
+after each, keeping this file updated for resumability if interrupted.
+
+### Phase 1 (Public directory browsing) — done
+
+- `src/lib/format.ts` (compact number formatting), `src/lib/hash.ts` (IP
+  hashing for click dedupe, needs `CLICK_HASH_SALT` — added to `.env` +
+  `.env.example`), `src/lib/validations/directory.ts` (search/filter/sort
+  zod schema + `DIRECTORY_PAGE_SIZE`).
+- `src/server/queries/youtubers.ts` — all directory read queries
+  (list/get for youtubers, categories, games, tags).
+- shadcn/ui primitives pulled via `npx shadcn add` (card, input, select,
+  badge, skeleton, separator, dropdown-menu, table, textarea, tabs, avatar,
+  alert, checkbox, label, switch, dialog, pagination). **No `form`
+  component exists in this Base-UI registry** — wire react-hook-form
+  directly against these primitives per-form instead of a shadcn `<Form>`
+  wrapper.
+- `src/components/channels/*`: `youtuber-card(-skeleton)`, `youtuber-grid`,
+  `filter-bar` (client, URL-search-param-driven, `hide` prop to omit the
+  dimension a scoped route already fixes), `pagination-control`,
+  `activity-list`, `growth-chart` (dependency-free inline SVG sparkline —
+  no charting lib added), `social-links`, `tracked-link` (client, fires
+  `POST /api/clicks` via `sendBeacon` on external-link click, doesn't block
+  navigation).
+- `src/app/api/clicks/route.ts` — records a `Click` row, deduped per
+  (youtuberId, type, ipHash) within a 24h window.
+- `src/components/site-header.tsx` + `locale-switcher.tsx` — added to
+  `[locale]/layout.tsx`; will grow auth-aware links in Phase 2.
+- Pages: `[locale]/page.tsx` rewritten as the directory home (filters +
+  grid + pagination, replacing the Phase-0 placeholder),
+  `channels/[slug]/page.tsx` (detail + activity + growth chart + social
+  links), `categories/[slug]`, `games/[slug]`, `tags/[slug]` (same
+  grid/filter/pagination, scoped, with their dimension's select hidden).
+  `loading.tsx` skeletons on all of the above.
+- `next.config.ts`: added `images.remotePatterns` for YouTube's avatar/
+  thumbnail hosts.
+- Two real bugs caught and fixed via `npx tsc --noEmit` / `npx eslint src`
+  (not just eyeballing): `lucide-react@1.x` has no brand icons anymore
+  (see gotchas.md), and the classic `useEffect`-mount-detection pattern
+  trips this project's `react-hooks/set-state-in-effect` lint rule — fixed
+  with `useSyncExternalStore` in `src/lib/use-has-mounted.ts`.
+- **Known, accepted limitation**: `notFound()` on a route with `loading.tsx`
+  returns HTTP 200 (not 404) because the response is already streaming —
+  documented Next 16 behavior, not a bug. See gotchas.md. Deferred; revisit
+  in Phase 8 if real 404 status becomes a hard requirement.
+- Verified via `curl` against the running dev server (not just typecheck):
+  home, filtered home, channel detail, category/game/tag pages all 200 and
+  render real seeded content in both locales.
+
 ## Session 2 — 2026-08-24, resumed
 
 User chose: hand-write the migration SQL (not a reset). Done:

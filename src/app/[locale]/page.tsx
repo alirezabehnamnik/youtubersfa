@@ -1,29 +1,76 @@
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { getTranslations, getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { directorySearchParamsSchema } from "@/lib/validations/directory";
+import {
+  listYoutubers,
+  listCategories,
+  listGames,
+  listTags,
+} from "@/server/queries/youtubers";
+import { YoutuberGrid } from "@/components/channels/youtuber-grid";
+import { FilterBar } from "@/components/channels/filter-bar";
+import { PaginationControl } from "@/components/channels/pagination-control";
 
-export default function HomePage() {
-  const t = useTranslations("HomePage");
+export default async function HomePage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const rawParams = await searchParams;
+  const parsed = directorySearchParamsSchema.parse({
+    q: firstValue(rawParams.q),
+    category: firstValue(rawParams.category),
+    game: firstValue(rawParams.game),
+    tag: firstValue(rawParams.tag),
+    sort: firstValue(rawParams.sort),
+    page: firstValue(rawParams.page),
+  });
+
+  const t = await getTranslations("Directory");
+  const currentLocale = await getLocale();
+
+  const [{ items, total, page, pageCount }, categories, games, tags] =
+    await Promise.all([
+      listYoutubers(parsed),
+      listCategories(),
+      listGames(),
+      listTags(),
+    ]);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 bg-background px-6 py-32 text-center">
-      <div className="absolute end-4 top-4">
-        <ThemeToggle />
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <p className="text-muted-foreground">{t("description")}</p>
       </div>
-      <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-        {t("title")}
-      </h1>
-      <p className="max-w-md text-lg text-muted-foreground">
-        {t("description")}
+
+      <FilterBar
+        categories={categories.map((c) => ({
+          slug: c.slug,
+          label: currentLocale === "fa" ? c.nameFa : c.nameEn,
+        }))}
+        games={games.map((g) => ({ slug: g.slug, label: g.name }))}
+        tags={tags.map((tg) => ({ slug: tg.slug, label: tg.name }))}
+      />
+
+      <p className="text-sm text-muted-foreground">
+        {t("resultsCount", { count: total })}
       </p>
-      <nav className="flex gap-4 text-sm font-medium">
-        <Link href="/" locale="fa" className="text-primary hover:underline">
-          فارسی
-        </Link>
-        <Link href="/" locale="en" className="text-primary hover:underline">
-          English
-        </Link>
-      </nav>
+
+      <YoutuberGrid items={items} />
+
+      <PaginationControl
+        page={page}
+        pageCount={pageCount}
+        basePath="/"
+        searchParams={rawParams as Record<string, string | undefined>}
+      />
     </div>
   );
+}
+
+function firstValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
 }

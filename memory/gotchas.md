@@ -28,6 +28,45 @@ it, edits are lost) says this explicitly and points at
   `next lint` command is removed — use the `eslint` CLI directly (already
   reflected in `package.json`'s `"lint": "eslint"`).
 
+## `notFound()` returns HTTP 200 when the route segment streams
+
+Any route with a `loading.tsx` sibling (or that suspends under a `Suspense`
+boundary) starts streaming the response as soon as the fallback renders —
+headers (incl. status) are sent at that point. If `page.tsx` then calls
+`notFound()`, the not-found UI renders correctly and Next injects
+`<meta name="robots" content="noindex">`, but **the HTTP status is still
+200**, not 404, because it's physically too late to change it. This is
+documented, expected Next 16 behavior
+(`node_modules/next/dist/docs/.../file-conventions/loading.md#status-codes`),
+not a bug — confirmed by testing `src/app/[locale]/channels/[slug]` and
+`categories/[slug]`, both of which have a `loading.tsx`. A genuinely
+unmatched route (no dynamic segment matches at all) still 404s correctly.
+
+Currently accepted as-is (the noindex tag prevents indexing despite the 200).
+If real 404 status ever becomes a hard requirement (compliance/analytics),
+the docs' suggested fix is a `proxy`-level existence check that rewrites to
+a not-found route before the response starts — not yet implemented, would
+add a DB round-trip to `proxy` for every dynamic-segment request.
+
+## Lucide-react 1.x dropped brand/logo icons
+
+`lucide-react` here is `^1.33.0`, a much newer major than most training data
+assumes. Brand icons like `Twitch`, `Instagram`, `Twitter` **no longer
+exist** in the export list — only the generic/outline icon set remains.
+Check `node_modules/lucide-react/dist/lucide-react.d.ts` for `@name` tags
+before assuming an icon exists; we substitute generic icons (`Radio`,
+`Camera`, `AtSign`, `Link2`) with text labels for social links instead.
+
+## eslint-plugin-react-hooks flags the classic mount-detection pattern
+
+`useEffect(() => setMounted(true), [])` (the standard hydration-safe
+"has this mounted on the client yet" pattern) trips
+`react-hooks/set-state-in-effect` in this project's ESLint config — it's
+treated as a lint **error**, not a warning, so `next lint`/`eslint` fails
+the build on it. Use `useSyncExternalStore` instead (see
+`src/lib/use-has-mounted.ts`) — subscribe is a no-op, `getSnapshot` returns
+`true`, `getServerSnapshot` returns `false`.
+
 ## Prisma 7 — major breaking changes vs. older Prisma knowledge
 
 Confirmed by reading the actual installed docs/skills

@@ -1,6 +1,49 @@
 {
-  "HomePage": {
+  "Nav": {
+    "brand": "یوتیوبرزفا",
+    "directory": "دایرکتوری",
+    "categories": "دسته‌بندی‌ها",
+    "dashboard": "پیشخوان",
+    "admin": "مدیریت",
+    "login": "ورود",
+    "register": "ثبت‌نام",
+    "logout": "خروج",
+    "favorites": "علاقه‌مندی‌ها",
+    "tickets": "پشتیبانی",
+    "profile": "پروفایل"
+  },
+  "Directory": {
     "title": "یوتیوبرزفا",
-    "description": "دایرکتوری یوتیوبرهای فارسی‌زبان"
+    "description": "دایرکتوری یوتیوبرهای فارسی‌زبان",
+    "searchPlaceholder": "جستجوی کانال‌ها…",
+    "category": "دسته‌بندی",
+    "game": "بازی",
+    "tag": "برچسب",
+    "sort": "مرتب‌سازی",
+    "allCategories": "همه دسته‌بندی‌ها",
+    "allGames": "همه بازی‌ها",
+    "allTags": "همه برچسب‌ها",
+    "sortTop": "برترین",
+    "sortSubscribers": "بیشترین دنبال‌کننده",
+    "sortNewest": "جدیدترین",
+    "empty": "کانالی یافت نشد.",
+    "resultsCount": "{count} کانال",
+    "top": "برتر",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "pageOf": "صفحه {page} از {pageCount}",
+    "pagination": "صفحه‌بندی"
+  },
+  "Channel": {
+    "subscribers": "دنبال‌کننده",
+    "views": "بازدید",
+    "activity": "فعالیت‌های اخیر",
+    "noActivity": "هنوز ویدیویی وجود ندارد.",
+    "notFound": "کانال پیدا نشد.",
+    "favorite": "افزودن به علاقه‌مندی‌ها",
+    "unfavorite": "حذف از علاقه‌مندی‌ها",
+    "rateUp": "مفید بود",
+    "rateDown": "مفید نبود",
+    "growth": "رشد"
   }
 }

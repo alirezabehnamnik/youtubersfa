@@ -1,6 +1,49 @@
 {
-  "HomePage": {
+  "Nav": {
+    "brand": "YoutubersFa",
+    "directory": "Directory",
+    "categories": "Categories",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "favorites": "Favorites",
+    "tickets": "Support",
+    "profile": "Profile"
+  },
+  "Directory": {
     "title": "YoutubersFa",
-    "description": "Directory of Persian-speaking YouTube creators"
+    "description": "Directory of Persian-speaking YouTube creators",
+    "searchPlaceholder": "Search channels…",
+    "category": "Category",
+    "game": "Game",
+    "tag": "Tag",
+    "sort": "Sort",
+    "allCategories": "All categories",
+    "allGames": "All games",
+    "allTags": "All tags",
+    "sortTop": "Top",
+    "sortSubscribers": "Most subscribers",
+    "sortNewest": "Newest",
+    "empty": "No channels found.",
+    "resultsCount": "{count, plural, =0 {No channels} one {# channel} other {# channels}}",
+    "top": "Top",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pageCount}",
+    "pagination": "Pagination"
+  },
+  "Channel": {
+    "subscribers": "Subscribers",
+    "views": "Views",
+    "activity": "Recent activity",
+    "noActivity": "No videos yet.",
+    "notFound": "Channel not found.",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "rateUp": "Helpful",
+    "rateDown": "Not helpful",
+    "growth": "Growth"
   }
 }
