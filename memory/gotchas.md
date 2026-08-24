@@ -1,5 +1,58 @@
 # Gotchas
 
+## `direction: ltr` on a span breaks mixed word+digit RTL strings — only isolate pure digits
+
+The `.tabular-stat` utility (`direction: ltr; unicode-bidi: isolate;
+font-variant-numeric: tabular-nums;`, added in Session 5 for §9 of the Kimi
+design guide) is only safe on a span containing **pure digits** — a plain
+number with no surrounding words. Applied to `formatCompactNumber()`'s
+fa-IR output (e.g. `"۸۹۰ هزار"`, 890 thousand) it visually reversed the
+Persian unit word and the number to `"هزار ۸۹۰"` — user caught this from a
+live screenshot. Root cause: normal RTL text already handles embedded LTR
+digit runs correctly via the browser's own bidi algorithm (digits render as
+a left-to-right island positioned correctly within the right-to-left flow);
+forcing the *whole* container to `direction: ltr` overrides that and
+reorders the RTL word relative to the digit run instead of just stabilizing
+the digits' internal order.
+
+**Rule going forward**: never wrap a compact/localized number-plus-word
+string (anything through `formatCompactNumber()`, or a price followed by a
+currency word like `t("toman")`/`تومان`) in `.tabular-stat` as one span. If
+you want tabular alignment on a price display, split it —
+`<span className="tabular-stat">{price.toLocaleString()}</span> {t("toman")}`
+— so only the digit run is isolated and the currency word stays a normal
+sibling in natural document order. Fixed instances: `YoutuberCard`'s
+subscriber/view stats, `GrowthChart`'s current-count header, and every shop
+price display (`shop/[cat]/[subcat]`, `shop/orders`, `shop/products/[slug]`).
+
+## Base UI's `<Select>` shows the raw stored value unless given an `items` map
+
+Every `Select` in this app (7 usages: the directory `FilterBar`, and six
+admin/ticket/request forms) rendered the trigger showing the literal stored
+value (`"all"`, `"top"`, a cuid) instead of the selected option's translated
+label — caught from a live screenshot showing literal `"all"`/`"top"` text
+in the filter pills. Base UI's `Select.Value` is a dumb label — unlike
+Radix, it does **not** automatically look up the matching `Select.Item`'s
+children to render as the trigger text. It needs either a `children`
+render-function (`<Select.Value>{(v) => labels[v]}</Select.Value>`), or
+(the fix used everywhere here) an `items` prop on `Select.Root` itself:
+`Record<string, ReactNode>` mapping value → label, which `SelectValue`
+then resolves from automatically:
+
+```tsx
+<Select
+  items={Object.fromEntries(options.map((o) => [o.value, o.label]))}
+  value={value}
+  onValueChange={onChange}
+>
+```
+
+**This is not optional or Select-instance-specific** — every future
+`Select` in this codebase needs an `items` map from day one, or it will
+silently show raw values with no type error and no visual sign anything's
+wrong until someone actually looks at a populated dropdown. Grep for
+`<Select\b` before assuming an existing one is correct.
+
 ## React Compiler treats `Date.now()`/`new Date()` inside render/`useMemo` as an error, not a warning
 
 Hit while building the growth chart's time-range filter (`GrowthChart`,

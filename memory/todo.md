@@ -1,5 +1,89 @@
 # Todo / Session Log
 
+## Session 6 — 2026-08-24, bug fixes + footer/about/contact/advanced-filter
+
+User caught two real regressions from Session 5's `tabular-stat` and `Select`
+work by screenshotting the live site, plus asked for a batch of new features.
+Fixed the bugs first, then built the features (user picked scope via
+AskUserQuestion for the ambiguous ones — card redesign direction and
+advanced-filter dimensions).
+
+**Bugs found and fixed:**
+- `tabular-stat`'s `direction: ltr` forced on `formatCompactNumber()` output
+  (e.g. fa-IR "۸۹۰ هزار") visually reversed the Persian unit word and the
+  digits ("هزار ۸۹۰"). Root cause: forcing LTR direction on content whose
+  natural reading order is RTL-with-embedded-LTR-digits breaks the browser's
+  own (correct) bidi resolution. **Fix, and the rule going forward**:
+  `tabular-stat` only belongs on a span containing *pure digits* — never
+  wrap a compact/localized number-plus-word string in it. Split price
+  displays into `<span className="tabular-stat">{digits}</span> {word}`
+  instead of wrapping both together. See `memory/gotchas.md`.
+- Base UI's `<Select>` needs a `value`→label `items` map or `SelectValue`
+  displays the *raw stored value* ("all", "top") instead of the selected
+  item's label — this was live-broken on the directory filter bar (screenshot
+  showed literal "all"/"top" pills) and, once checked, in all 6 other `Select`
+  usages across the app (admin/ticket/request forms) too — same fix applied
+  everywhere: `<Select items={Object.fromEntries(options.map(o => [o.value,
+  o.label]))} ...>`. Documented in gotchas.md so this isn't rediscovered form
+  by form.
+
+**New features:**
+- Home button (icon in header + first entry in the mobile drawer).
+- `SiteFooter` — copyright line + About/Contact links, wired into
+  `[locale]/layout.tsx` after `<main>`.
+- `/about` (real copy about what the directory does) and `/contact`
+  (Telegram/Discord — hand-written Simple-Icons-style SVGs with real brand
+  colors, since lucide-react 1.x has no brand icons — plus email), each
+  link driven by a `NEXT_PUBLIC_*` env var and hidden entirely when unset
+  (mirrors the existing recaptcha degrade-gracefully pattern). **Real
+  Telegram/Discord/email values still need to be set** in `.env` —
+  currently empty, so the Contact page shows nothing but its "not configured"
+  message until the user supplies them.
+- "Ultra advanced filter" (`advanced-filter-sheet.tsx`): subscriber/view
+  count range, region (Iran/Global), VIP-only/Top-only toggles, and
+  multi-select tags/games (upgraded `tag`/`game` URL params from single slug
+  to comma-separated list — the simple `FilterBar` selects still only ever
+  write one value, the advanced sheet's checkboxes can write several to the
+  same param). New `directorySearchParamsSchema` fields, new `listYoutubers`
+  where-clause branches, and the new params had to be threaded through los
+  *four* directory-listing pages ([locale]/page.tsx +
+  categories/games/tags/[slug]) since each hand-extracts its own field list
+  from `rawParams` rather than spreading the whole object.
+- Channel cards enhanced per user's picks ("too plain/flat" +
+  "not enough info shown"): banner 96px→112px, avatar 64px→80px, added
+  `ring-1 ring-foreground/10` + stronger hover (lift+shadow+ring-primary),
+  tag chips row (up to 3), and a rating-percentage indicator (only shown
+  when `ratingUpCount + ratingDownCount > 0` — no seeded channel has any
+  ratings yet, so this doesn't visibly render against current seed data,
+  but the code path is verified via the existing denormalized counters).
+  Required adding `tags` to the `listYoutubers`/favorites-page queries and
+  exporting `YoutuberCardData` from `youtuber-card.tsx` instead of
+  duplicating the type in `youtuber-grid.tsx`.
+- Vazirmatn switched from `next/font/google` to
+  `@fontsource-variable/vazirmatn` (new dependency, confirmed with the user
+  first) — the font was already self-hosted at *runtime* either way; the
+  actual gap this closes is that `next build` no longer needs internet
+  access to fetch it from Google once, which matters for this project's
+  Docker builds. `--font-vazirmatn` is now a plain `:root` CSS variable
+  (`"Vazirmatn Variable"`) instead of a next/font-injected one — had to
+  remove the same google-fetched Vazirmatn from `global-not-found.tsx` too
+  (it independently imported its own copy), otherwise that page would still
+  need network at build time and would fight the `:root` definition for
+  which font-family wins.
+
+**Verification**: `tsc --noEmit` clean, `eslint src` 0 errors (same 6
+pre-existing warnings), `vitest run` 22/22, a full `next build` (75 routes,
+all compiled — this is the first real production-build check since Session
+5's changes landed, and it caught nothing new), and live `curl` checks
+confirming the direction fix, the label fix, and that the advanced filters
+actually narrow the result count (6→2 channels with
+`minSubs=1000&vip=1&region=IRAN` against seed data).
+
+**Not done / explicitly deferred**: didn't re-audit the rest of Phase 4-7 of
+the Kimi guide this session — this was a bug-fix + feature-request session,
+not a continuation of that phased rollout. Kimi Phase 4-7 status is
+unchanged from Session 5's summary above.
+
 ## Session 5 — 2026-08-24, Kimi Agent design guide implementation (Phase 1-3)
 
 User got a 104-section visual design guide from Kimi Agent (I wrote the prompt
