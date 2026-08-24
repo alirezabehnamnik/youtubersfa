@@ -250,6 +250,7 @@ model Youtuber {
   slug        String        @unique
   title       String
   avatarUrl   String?
+  bannerUrl   String?
   channelId   String        @unique
   description String?       @db.Text
 

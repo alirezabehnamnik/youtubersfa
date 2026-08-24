@@ -267,6 +267,7 @@
     "title": "عنوان",
     "channelId": "شناسه کانال",
     "avatarUrl": "آدرس آواتار",
+    "bannerUrl": "آدرس بنر",
     "description": "توضیحات",
     "subscriberCount": "تعداد دنبال‌کننده",
     "viewCount": "تعداد بازدید",

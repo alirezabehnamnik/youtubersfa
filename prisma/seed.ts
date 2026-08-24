@@ -81,8 +81,8 @@ async function main() {
 
   const sampleChannels = [
     {
-      slug: "sample-gamer-one",
-      title: "Sample Gamer One",
+      slug: "dota-legends-fa",
+      title: "Dota Legends",
       channelId: "UCsample000000000000001",
       category: "gaming",
       gameNames: ["Dota 2", "CS:GO"],
@@ -93,8 +93,8 @@ async function main() {
       isVip: true,
     },
     {
-      slug: "sample-gamer-two",
-      title: "Sample Gamer Two",
+      slug: "valo-nights",
+      title: "Valo Nights",
       channelId: "UCsample000000000000002",
       category: "gaming",
       gameNames: ["Valorant", "Apex Legends"],
@@ -105,8 +105,8 @@ async function main() {
       isVip: false,
     },
     {
-      slug: "sample-comedy-show",
-      title: "Sample Comedy Show",
+      slug: "khandevoone",
+      title: "خنده‌وونه",
       channelId: "UCsample000000000000003",
       category: "comedy",
       gameNames: [],
@@ -117,8 +117,8 @@ async function main() {
       isVip: false,
     },
     {
-      slug: "sample-music-channel",
-      title: "Sample Music Channel",
+      slug: "sound-of-tehran",
+      title: "Sound of Tehran",
       channelId: "UCsample000000000000004",
       category: "music",
       gameNames: [],
@@ -129,8 +129,8 @@ async function main() {
       isVip: true,
     },
     {
-      slug: "sample-tech-reviews",
-      title: "Sample Tech Reviews",
+      slug: "tech-baz",
+      title: "تک‌باز",
       channelId: "UCsample000000000000005",
       category: "tech",
       gameNames: [],
@@ -141,8 +141,8 @@ async function main() {
       isVip: false,
     },
     {
-      slug: "sample-daily-vlog",
-      title: "Sample Daily Vlog",
+      slug: "roozegar-vlog",
+      title: "روزگار",
       channelId: "UCsample000000000000006",
       category: "vlog",
       gameNames: [],
@@ -156,21 +156,27 @@ async function main() {
 
   for (const ch of sampleChannels) {
     const category = categories.find((c) => c.slug === ch.category)!;
+    const avatarUrl = `https://api.dicebear.com/9.x/thumbs/png?seed=${ch.slug}&size=400&backgroundColor=f3f4f6`;
+    const bannerUrl = `https://placehold.co/1200x400/7a1414/f5f5f5/png?text=${encodeURIComponent(ch.title)}`;
+    const sharedFields = {
+      slug: ch.slug,
+      title: ch.title,
+      avatarUrl,
+      bannerUrl,
+      description: `${ch.title} — seeded sample channel for local development.`,
+      categoryId: category.id,
+      isTop: ch.isTop,
+      isVip: ch.isVip,
+      subscriberCount: ch.subs,
+      viewCount: BigInt(ch.views),
+    };
     const youtuber = await prisma.youtuber.upsert({
       where: { channelId: ch.channelId },
-      update: {},
+      update: sharedFields,
       create: {
-        slug: ch.slug,
-        title: ch.title,
+        ...sharedFields,
         channelId: ch.channelId,
-        avatarUrl: null,
-        description: `${ch.title} — seeded sample channel for local development.`,
-        categoryId: category.id,
         region: "IRAN",
-        isTop: ch.isTop,
-        isVip: ch.isVip,
-        subscriberCount: ch.subs,
-        viewCount: BigInt(ch.views),
       },
     });
 
@@ -194,26 +200,40 @@ async function main() {
       });
     }
 
+    const videoTitles = [
+      `New upload from ${ch.title}`,
+      `${ch.title} — behind the scenes`,
+      `${ch.title} livestream highlights`,
+    ];
     for (let i = 0; i < 3; i++) {
       const videoId = `${ch.channelId}-video-${i}`;
+      const activityFields = {
+        title: videoTitles[i],
+        description: "Seeded sample video for local development.",
+        thumbnailUrl: `https://placehold.co/640x360/1a1a1a/e5e5e5/png?text=${encodeURIComponent(`Video ${i + 1}`)}`,
+        viewCount: Math.floor(ch.views / 200) + i * 1000,
+        likeCount: Math.floor(ch.views / 5000),
+        commentCount: Math.floor(ch.views / 20000),
+      };
       await prisma.activity.upsert({
         where: { youtuberId_videoId: { youtuberId: youtuber.id, videoId } },
-        update: {},
+        update: activityFields,
         create: {
           youtuberId: youtuber.id,
           videoId,
-          title: `${ch.title} — Sample Video ${i + 1}`,
-          description: "Seeded sample video for local development.",
           publishedAt: new Date(Date.now() - i * 1000 * 60 * 60 * 24 * 3),
-          viewCount: Math.floor(ch.views / 200) + i * 1000,
-          likeCount: Math.floor(ch.views / 5000),
-          commentCount: Math.floor(ch.views / 20000),
+          ...activityFields,
         },
       });
     }
 
-    // A short synthetic growth history so trend charts have something to draw.
-    for (let day = 30; day >= 0; day -= 5) {
+    // A short synthetic growth history so trend charts have something to
+    // draw. No natural unique key on (youtuberId, capturedAt) to upsert
+    // against, so guard against re-seeding duplicating this every run.
+    const hasSnapshots = await prisma.channelStatSnapshot.findFirst({
+      where: { youtuberId: youtuber.id },
+    });
+    for (let day = hasSnapshots ? -1 : 30; day >= 0; day -= 5) {
       await prisma.channelStatSnapshot.create({
         data: {
           youtuberId: youtuber.id,

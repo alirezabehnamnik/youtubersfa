@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { getShopCategoryBySlug } from "@/server/queries/shop";
 
 export default async function ShopCategoryPage({
@@ -18,12 +17,12 @@ export default async function ShopCategoryPage({
       <h1 className="text-2xl font-semibold tracking-tight">{category.name}</h1>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {category.subCategories.map((sub) => (
-          <Link key={sub.id} href={`/shop/${category.slug}/${sub.slug}`}>
-            <Card className="transition-shadow hover:shadow-md">
-              <CardHeader>
-                <CardTitle>{sub.name}</CardTitle>
-              </CardHeader>
-            </Card>
+          <Link
+            key={sub.id}
+            href={`/shop/${category.slug}/${sub.slug}`}
+            className="rounded-xl bg-card p-4 font-heading font-semibold ring-1 ring-foreground/10 transition-all duration-200 hover:-translate-y-0.5 hover:ring-primary/40"
+          >
+            {sub.name}
           </Link>
         ))}
       </div>

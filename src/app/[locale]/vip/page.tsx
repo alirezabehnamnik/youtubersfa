@@ -1,8 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Check } from "lucide-react";
+import { Check, Crown } from "lucide-react";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PurchaseVipButton } from "@/components/payments/purchase-vip-button";
 
 export default async function VipStorePage({
@@ -24,25 +23,44 @@ export default async function VipStorePage({
         <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {ranks.map((rank) => (
-          <Card key={rank.id}>
-            <CardHeader>
-              <CardTitle>{rank.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {ranks.map((rank, i) => {
+          const featured = i === ranks.length - 1;
+          return (
+            <div
+              key={rank.id}
+              className={
+                featured
+                  ? "relative flex flex-col gap-5 rounded-xl bg-gradient-to-b from-primary/10 to-card p-5 ring-2 ring-primary"
+                  : "relative flex flex-col gap-5 rounded-xl bg-card p-5 ring-1 ring-foreground/10"
+              }
+            >
+              <div className="flex items-center gap-2">
+                <span
+                  className={
+                    featured
+                      ? "flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground"
+                      : "flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary"
+                  }
+                >
+                  <Crown className="size-4.5" />
+                </span>
+                <h3 className="font-heading text-lg font-semibold">{rank.title}</h3>
+              </div>
+
               <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Check className="size-4 text-primary" />
+                <Check className="size-4 shrink-0 text-primary" />
                 {rank.uploadQuota === 0
                   ? t("unlimitedUploads")
                   : t("uploadsPerMonth", { count: rank.uploadQuota })}
               </p>
-              <div className="flex flex-col gap-2">
-                <p className="text-lg font-semibold">
-                  {rank.price1Month.toLocaleString()} {t("toman")}
+
+              <div className="mt-auto flex flex-col gap-2">
+                <p className="text-2xl font-semibold tabular-nums">
+                  {rank.price1Month.toLocaleString()}
                   <span className="text-sm font-normal text-muted-foreground">
                     {" "}
-                    / {t("perMonth")}
+                    {t("toman")} / {t("perMonth")}
                   </span>
                 </p>
                 <PurchaseVipButton
@@ -51,12 +69,12 @@ export default async function VipStorePage({
                   isLoggedIn={Boolean(session?.user)}
                 />
               </div>
-              <div className="flex flex-col gap-2 border-t pt-3">
-                <p className="text-lg font-semibold">
-                  {rank.price3Month.toLocaleString()} {t("toman")}
+              <div className="flex flex-col gap-2 border-t border-border pt-4">
+                <p className="text-2xl font-semibold tabular-nums">
+                  {rank.price3Month.toLocaleString()}
                   <span className="text-sm font-normal text-muted-foreground">
                     {" "}
-                    / {t("per3Months")}
+                    {t("toman")} / {t("per3Months")}
                   </span>
                 </p>
                 <PurchaseVipButton
@@ -65,9 +83,9 @@ export default async function VipStorePage({
                   isLoggedIn={Boolean(session?.user)}
                 />
               </div>
-            </CardContent>
-          </Card>
-        ))}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

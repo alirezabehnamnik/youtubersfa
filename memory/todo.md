@@ -331,6 +331,70 @@ top-level session summary for what's genuinely done vs. what still needs
 real external credentials (Google OAuth, Zarinpal, YouTube API key,
 SMTP, reCAPTCHA) to exercise its last mile live.
 
+## Session 4 — 2026-08-24, design overhaul (post 0→100% build)
+
+User feedback after the full build: design was "ugly and simple", no
+avatars/banners actually showing, theme was monochrome black/white
+instead of YouTube's red/black, and the locale switcher was a full
+dropdown picker when a plain toggle would do. Loaded
+`taste-skill:redesign-skill` and worked through its audit. Changes:
+
+- **Schema**: added `Youtuber.bannerUrl` (nullable, migration
+  `20260824130425_add_youtuber_banner_url`) — didn't exist before, so
+  there was structurally no way to show a channel banner regardless of
+  card design.
+- **Color system** (`src/app/globals.css`): `--primary` is now a red in
+  the YouTube family (`oklch(0.55 0.223 27)` light / `oklch(0.6 0.223 27)`
+  dark — deliberately close to YouTube's actual red per the user's explicit
+  reference, not desaturated down to generic-safe per the skill's usual
+  guidance, since here the brand reference was explicit and specific).
+  Dark mode background darkened toward YouTube's near-black
+  (`oklch(0.125 0 0)`, was `0.145`). Also fixed a real "second accent
+  color" bug the skill's audit would flag: dark-mode `--sidebar-primary`
+  was a leftover shadcn-default **blue** (`oklch(0.488 0.243 264.376)`),
+  unrelated to anything else in the palette — now red like everything
+  else. `--ring`/chart tokens updated to match.
+- **YoutuberCard** (`src/components/channels/youtuber-card.tsx`) rebuilt
+  from the generic bordered-box-with-header shadcn `Card` pattern the
+  skill explicitly flags into a banner-topped card: banner image (or a
+  red-tinted gradient fallback when `bannerUrl` is null — never blank)
+  with a dark bottom gradient for text contrast, a large avatar
+  overlapping the banner/content boundary (`-mt-8`, `ring-4 ring-card`),
+  VIP as a small filled flag-badge over the banner instead of a generic
+  pill, hover lift (`-translate-y-0.5` + tinted shadow, not a flat
+  `shadow-md`). Matching skeleton loader and channel-detail-page hero
+  (bigger version of the same banner+overlap-avatar pattern) updated to
+  match. VIP/shop category+subcategory link-cards also de-genericized
+  (dropped the bare `Card` wrapper, added hover state) while I was in
+  there, though those weren't the primary complaint.
+- **LocaleSwitcher** rewritten from a `Select` dropdown (listing both
+  locales) to a single button showing the *other* locale's name — one
+  click swaps, per the user's explicit "just a switcher, not a picker."
+- **Seed data**: sample channel names changed from generic "Sample Gamer
+  One" placeholders to more realistic ones (some Persian) — the skill
+  flags generic placeholder content as its own weakness, and it made the
+  redesign harder to actually evaluate live. Re-seeding now actually
+  *updates* existing rows (`update: sharedFields`, was `update: {}` —
+  the previous no-op meant re-running seed after a data-shape change
+  silently did nothing to already-seeded rows). Also fixed
+  `ChannelStatSnapshot` seeding to guard against duplicating the growth-
+  chart history on every re-seed (no natural unique key to upsert
+  against — added a `findFirst` check instead), unrelated to this
+  session's ask but hit while re-seeding repeatedly.
+- Admin `YoutuberForm`/validations/action updated for the new
+  `bannerUrl` field end to end.
+- Verified with real running data throughout (not just visual code
+  review, since no browser/screenshot tool is available in this
+  environment): confirmed via `curl` that avatar/banner images actually
+  resolve through Next's image optimizer (200, not the picsum 403s
+  above), that the compiled CSS's `--primary` token is genuinely red
+  (`#d50318`/`#e7292b` fallbacks), that the locale switcher renders as a
+  single button labeled with the other locale (not a listbox), and that
+  the admin edit form has the new banner field — via a minted admin
+  session, same technique as prior phases. **Could not take an actual
+  screenshot or view the rendered page** — the user should look at it
+  live at `localhost:3000` and say what still doesn't land.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/

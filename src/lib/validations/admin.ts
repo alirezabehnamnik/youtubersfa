@@ -32,6 +32,7 @@ export const youtuberSchema = z.object({
   slug: z.string().trim().regex(slugPattern, "admin.slugInvalid"),
   title: z.string().trim().min(1).max(160),
   avatarUrl: z.string().trim().url().optional().or(z.literal("")),
+  bannerUrl: z.string().trim().url().optional().or(z.literal("")),
   channelId: z.string().trim().min(1).max(80),
   description: z.string().trim().max(2000).optional().or(z.literal("")),
   subscriberCount: z.number().int().min(0),

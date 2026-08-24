@@ -267,6 +267,7 @@
     "title": "Title",
     "channelId": "Channel ID",
     "avatarUrl": "Avatar URL",
+    "bannerUrl": "Banner URL",
     "description": "Description",
     "subscriberCount": "Subscriber count",
     "viewCount": "View count",

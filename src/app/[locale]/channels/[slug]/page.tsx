@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { Users, Eye } from "lucide-react";
@@ -26,7 +27,11 @@ export async function generateMetadata({
     openGraph: {
       title: youtuber.title,
       description: youtuber.description ?? undefined,
-      images: youtuber.avatarUrl ? [youtuber.avatarUrl] : undefined,
+      images: youtuber.bannerUrl
+        ? [youtuber.bannerUrl]
+        : youtuber.avatarUrl
+          ? [youtuber.avatarUrl]
+          : undefined,
     },
   };
 }
@@ -63,33 +68,57 @@ export default async function ChannelPage({
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <Avatar size="lg" className="size-20">
-          <AvatarImage src={youtuber.avatarUrl ?? undefined} alt={youtuber.title} />
-          <AvatarFallback>{youtuber.title.slice(0, 2)}</AvatarFallback>
-        </Avatar>
-        <div className="flex flex-1 flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">
-              {youtuber.title}
-            </h1>
-            {youtuber.isVip ? <Badge>VIP</Badge> : null}
-          </div>
-          <Badge variant="outline" className="w-fit">
-            {categoryName}
-          </Badge>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Users className="size-4" />
-              {formatCompactNumber(youtuber.subscriberCount, currentLocale)}{" "}
-              {t("subscribers")}
+      <div className="flex flex-col">
+        <div className="relative h-36 w-full overflow-hidden rounded-xl bg-gradient-to-br from-primary/70 via-primary/40 to-neutral-900 sm:h-52">
+          {youtuber.bannerUrl ? (
+            <Image
+              src={youtuber.bannerUrl}
+              alt=""
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover"
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+          {youtuber.isVip ? (
+            <span className="absolute end-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground shadow-sm">
+              VIP
             </span>
-            <span className="flex items-center gap-1">
-              <Eye className="size-4" />
-              {formatCompactNumber(youtuber.viewCount, currentLocale)}{" "}
-              {t("views")}
-            </span>
+          ) : null}
+        </div>
+
+        <div className="flex flex-col gap-4 px-1 sm:flex-row sm:items-end sm:gap-6">
+          <Avatar className="-mt-12 size-24 shrink-0 ring-4 ring-background sm:size-28">
+            <AvatarImage src={youtuber.avatarUrl ?? undefined} alt={youtuber.title} />
+            <AvatarFallback className="bg-primary/15 text-2xl font-semibold text-primary">
+              {youtuber.title.slice(0, 2)}
+            </AvatarFallback>
+          </Avatar>
+
+          <div className="flex flex-1 flex-col gap-2 pt-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="font-heading text-2xl font-semibold tracking-tight">
+                {youtuber.title}
+              </h1>
+              <Badge variant="outline">{categoryName}</Badge>
+            </div>
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1">
+                <Users className="size-4" />
+                {formatCompactNumber(youtuber.subscriberCount, currentLocale)}{" "}
+                {t("subscribers")}
+              </span>
+              <span className="flex items-center gap-1">
+                <Eye className="size-4" />
+                {formatCompactNumber(youtuber.viewCount, currentLocale)}{" "}
+                {t("views")}
+              </span>
+            </div>
           </div>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 px-1">
           {youtuber.description ? (
             <p className="max-w-2xl text-sm text-muted-foreground">
               {youtuber.description}

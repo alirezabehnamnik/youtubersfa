@@ -11,12 +11,24 @@ export async function saveYoutuber(input: unknown) {
   const parsed = youtuberSchema.safeParse(input);
   if (!parsed.success) return { success: false as const, error: "admin.invalidInput" };
 
-  const { id, gameIds, tagIds, avatarUrl, description, twitchUrl, aparatUrl, instagramUrl, twitterUrl, ...rest } =
-    parsed.data;
+  const {
+    id,
+    gameIds,
+    tagIds,
+    avatarUrl,
+    bannerUrl,
+    description,
+    twitchUrl,
+    aparatUrl,
+    instagramUrl,
+    twitterUrl,
+    ...rest
+  } = parsed.data;
 
   const data = {
     ...rest,
     avatarUrl: avatarUrl || null,
+    bannerUrl: bannerUrl || null,
     description: description || null,
     twitchUrl: twitchUrl || null,
     aparatUrl: aparatUrl || null,

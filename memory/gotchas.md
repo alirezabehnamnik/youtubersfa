@@ -120,6 +120,29 @@ only `next dev` + `curl`, before considering a phase done — dev mode's
 looser enforcement let all three of these ship unnoticed through several
 phases of otherwise-thorough live verification.
 
+## picsum.photos is not reliable enough to depend on from this environment
+
+Tried first for seed-data avatar/banner placeholder images (it's the
+source the `taste-skill:redesign-skill` itself suggests). Worked initially
+(`curl` returned 200), then — mid-session, no config change on our end —
+started hard-rejecting requests with 403, including **server-side fetches
+made by Next's own image optimizer** (logged as `upstream image response
+failed for https://picsum.photos/... 403`), not just our own `curl`
+checks. Confirmed with repeated requests across several different seeds,
+all 403, while `api.dicebear.com` and `placehold.co` stayed consistently
+200 in the same checks. Root cause unconfirmed (bot detection triggered by
+this environment's request pattern is the likely suspect) but the
+practical conclusion is: **don't trust picsum.photos to actually work for
+this app's users** — a real visitor's browser would hit the same
+server-side proxy fetch and get the same broken image. Switched to
+`api.dicebear.com/9.x/thumbs/png` (channel avatars — a purpose-built
+avatar generator besides being more reliable, arguably a better fit than
+random photos anyway) and `placehold.co` (channel banners + video
+thumbnails, branded with the actual channel/video name as overlay text
+instead of an unrelated stock photo). If any future seed/demo work needs
+another placeholder image source, verify it with a few repeated `curl`
+checks first — a single 200 doesn't prove it'll stay reliable.
+
 ## Video upload proxies through our server, not a resumable direct upload
 
 `uploadVideo` (`src/server/actions/upload.ts`) is a Server Action that

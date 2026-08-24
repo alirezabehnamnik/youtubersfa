@@ -24,6 +24,7 @@ export default async function NewYoutuberPage({
           slug: "",
           title: "",
           avatarUrl: "",
+          bannerUrl: "",
           channelId: "",
           description: "",
           subscriberCount: 0,

@@ -112,6 +112,10 @@ export function YoutuberForm({
             <Label htmlFor="avatarUrl">{t("avatarUrl")}</Label>
             <Input id="avatarUrl" {...register("avatarUrl")} />
           </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="bannerUrl">{t("bannerUrl")}</Label>
+            <Input id="bannerUrl" {...register("bannerUrl")} />
+          </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
             <Label htmlFor="description">{t("description")}</Label>
             <Textarea id="description" rows={3} {...register("description")} />

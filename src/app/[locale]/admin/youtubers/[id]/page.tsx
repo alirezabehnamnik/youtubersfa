@@ -30,6 +30,7 @@ export default async function EditYoutuberPage({
           slug: youtuber.slug,
           title: youtuber.title,
           avatarUrl: youtuber.avatarUrl ?? "",
+          bannerUrl: youtuber.bannerUrl ?? "",
           channelId: youtuber.channelId,
           description: youtuber.description ?? "",
           subscriberCount: youtuber.subscriberCount,
