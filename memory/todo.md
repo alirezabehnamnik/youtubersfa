@@ -161,6 +161,45 @@
   be exercised end-to-end in this environment (same category of gap as
   Google OAuth in Phase 4).
 
+### Phase 6 (YouTube sync automation) — done
+
+- `src/server/youtube/sync.ts` — three jobs, shared by both trigger paths:
+  - `syncChannelStats()`: batches up to 50 `Youtuber.channelId`s per
+    `channels.list` call (1 quota unit regardless of batch size), updates
+    `subscriberCount`/`viewCount`/`avatarUrl` and appends a
+    `ChannelStatSnapshot` row per channel per run — this is what makes the
+    growth chart built in Phase 1 actually grow over time in production.
+  - `syncChannelActivities()`: **uses the uploads playlist via
+    `playlistItems.list` (1 quota unit) instead of `search.list` (100
+    units)** — the explicit fix for the old app's expensive sync — then
+    batches `videos.list` for view/like/comment counts, upserts `Activity`
+    on `(youtuberId, videoId)`.
+  - `expireVipRanks()`: actually scheduled and run now (old app wrote this
+    logic but never invoked it) — nulls `vipRankId` past `vipExpiresAt`
+    and fires a `VIP_EXPIRED` notification per user.
+  - Per-item/per-batch `try/catch` throughout — one bad channel or API
+    hiccup doesn't abort the whole run. `SyncState` (singleton row,
+    `isSyncing` set/cleared in a `finally`) tracks quota usage with a
+    daily reset.
+- `worker/index.ts` — standalone process (`npm run worker`, `tsx`),
+  schedules the three jobs via `node-cron` 4.x (`noOverlap: true` per
+  task). Not part of the Next.js request lifecycle. Production
+  `docker/Dockerfile.worker` still deferred to Phase 8 per the plan.
+- `/api/cron/sync` — bearer-secret-guarded (`CRON_SECRET`) fallback POST
+  route running the same three jobs sequentially (not `Promise.all` —
+  they'd race the same `SyncState` quota-reset check).
+- **Verified for real, not just typecheck**: `npx tsx worker/index.ts`
+  boots cleanly and confirms the `@/*` path alias resolves correctly
+  outside the Next.js build (worker is a sibling of `src/`, imports it via
+  a relative path but transitively pulls in `@/server/db` etc.). Hit
+  `/api/cron/sync` directly with `curl` — confirmed 401 with no/wrong
+  bearer token, and a real 200 run against the seeded DB: it queried the
+  6 real (non-`pending-`) seeded youtubers, the YouTube API calls failed
+  gracefully (no `YOUTUBE_API_KEY` configured — same category of gap as
+  Google OAuth/Zarinpal in Phases 4–5) without crashing the route or
+  leaving `SyncState.isSyncing` stuck `true`, and returned a correct JSON
+  summary. Inspected `sync_state` in Postgres directly to confirm.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/
