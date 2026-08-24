@@ -91,7 +91,43 @@
     "newPassword": "رمز عبور جدید",
     "save": "ذخیره",
     "profileUpdated": "پروفایل بروزرسانی شد.",
-    "passwordUpdated": "رمز عبور بروزرسانی شد."
+    "passwordUpdated": "رمز عبور بروزرسانی شد.",
+    "upload": "آپلود"
+  },
+  "Upload": {
+    "title": "آپلود ویدیو",
+    "channelConnection": "اتصال کانال یوتیوب",
+    "connectChannel": "اتصال کانال یوتیوب",
+    "disconnect": "قطع اتصال",
+    "channelLinked": "متصل:",
+    "uploadVideo": "آپلود ویدیو",
+    "videoTitle": "عنوان",
+    "videoDescription": "توضیحات",
+    "videoFile": "فایل ویدیو",
+    "upload": "آپلود",
+    "uploading": "در حال آپلود…",
+    "uploadSuccess": "ویدیو با موفقیت آپلود شد.",
+    "history": "تاریخچه آپلود",
+    "noUploads": "هنوز آپلودی انجام نشده است.",
+    "status": "وضعیت",
+    "statusPENDING": "در انتظار",
+    "statusSUCCESS": "موفق",
+    "statusFAILED": "ناموفق",
+    "linkSuccess": "کانال یوتیوب با موفقیت متصل شد.",
+    "linkError": "اتصال کانال یوتیوب ناموفق بود. دوباره تلاش کنید.",
+    "vipRequired": "آپلود ویدیو یک ویژگی VIP است — برای استفاده، یک طرح VIP خریداری کنید.",
+    "date": "تاریخ"
+  },
+  "upload": {
+    "loginRequired": "لطفاً ابتدا وارد شوید.",
+    "invalidTitle": "لطفاً یک عنوان وارد کنید (حداکثر ۱۰۰ کاراکتر).",
+    "fileRequired": "لطفاً یک فایل ویدیو انتخاب کنید.",
+    "fileTooLarge": "این فایل بیش از حد بزرگ است.",
+    "invalidFileType": "لطفاً یک فایل ویدیو انتخاب کنید.",
+    "channelNotLinked": "ابتدا کانال یوتیوب خود را متصل کنید.",
+    "vipRequired": "آپلود ویدیو یک ویژگی VIP است.",
+    "quotaExceeded": "شما به سقف آپلود طرح VIP خود رسیده‌اید.",
+    "uploadFailed": "آپلود ناموفق بود. دوباره تلاش کنید."
   },
   "Requests": {
     "title": "ثبت کانال",
@@ -164,7 +200,12 @@
     "actor": "انجام‌دهنده",
     "action": "عملیات",
     "entity": "موجودیت",
-    "date": "تاریخ"
+    "date": "تاریخ",
+    "vipRanks": "رتبه‌های VIP",
+    "uploadQuota": "سقف آپلود",
+    "price1Month": "قیمت ۱ ماهه",
+    "price3Month": "قیمت ۳ ماهه",
+    "unlimited": "نامحدود"
   },
   "Channel": {
     "subscribers": "دنبال‌کننده",

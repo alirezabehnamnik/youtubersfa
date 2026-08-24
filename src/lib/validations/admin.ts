@@ -50,6 +50,17 @@ export const youtuberSchema = z.object({
 });
 export type YoutuberInput = z.infer<typeof youtuberSchema>;
 
+export const vipRankSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().trim().regex(slugPattern, "admin.slugInvalid"),
+  title: z.string().trim().min(1).max(80),
+  uploadQuota: z.number().int().min(0),
+  price1Month: z.number().int().min(0),
+  price3Month: z.number().int().min(0),
+  enabled: z.boolean(),
+});
+export type VipRankInput = z.infer<typeof vipRankSchema>;
+
 export const rejectRequestSchema = z.object({
   id: z.string().min(1),
   reason: z.string().trim().max(500).optional(),

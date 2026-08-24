@@ -9,6 +9,7 @@ import {
   Inbox,
   Users,
   ScrollText,
+  Crown,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -21,6 +22,7 @@ const ITEMS = [
   { href: "/admin/games" as const, icon: Gamepad2, key: "games" },
   { href: "/admin/tags" as const, icon: Tags, key: "tags" },
   { href: "/admin/requests" as const, icon: Inbox, key: "requests" },
+  { href: "/admin/vip-ranks" as const, icon: Crown, key: "vipRanks" },
   { href: "/admin/users" as const, icon: Users, key: "users" },
   { href: "/admin/audit-log" as const, icon: ScrollText, key: "auditLog" },
 ];

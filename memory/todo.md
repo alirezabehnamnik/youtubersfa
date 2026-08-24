@@ -80,6 +80,48 @@
   break `zodResolver` + `useForm<Schema>` because they make the schema's
   input and output types diverge.
 
+### Phase 4 (Channel linking + uploads) — done
+
+- `src/lib/crypto.ts` — AES-256-GCM encrypt/decrypt for tokens at rest,
+  keyed by `CHANNEL_LINK_ENCRYPTION_KEY` (32-byte hex, already in `.env`).
+- `src/server/youtube/client.ts` — separate OAuth2 client from login
+  (`YOUTUBE_OAUTH_CLIENT_ID/SECRET/REDIRECT_URL`, upload+readonly scopes).
+- `/api/channel-link` (initiate: CSRF `state` + `locale` in httpOnly
+  cookies, `access_type=offline&prompt=consent` so a refresh token is
+  always issued) → `/api/channel-link/callback` (verifies state, exchanges
+  code, resolves the linked channel's id, encrypts+upserts `ChannelLink`).
+  **Fixes the old app's bug**: separate from login OAuth, stores a
+  refresh token (not just access token), so it doesn't silently break on
+  expiry.
+- `src/server/youtube/upload.ts` — real `videos.insert` call via
+  `googleapis`; auto-refreshes the access token via google-auth-library's
+  `tokens` event and persists the refreshed token back to the DB.
+- `src/server/actions/upload.ts` — `uploadVideo` Server Action: validates
+  title/file/size/mimetype, requires an active VIP rank AND a linked
+  channel, enforces `VipRank.uploadQuota` (0 = unlimited) against a real
+  count of `UploadLog` rows with `status: SUCCESS`, and — **the actual old-
+  app bug fix** — writes `SUCCESS`/`FAILED` based on the real YouTube API
+  response, never silently reports success on failure.
+- `next.config.ts`: `experimental.serverActions.bodySizeLimit: "500mb"` to
+  allow video files through the action. **Known scaling limitation**
+  (documented in gotchas.md): this proxies the whole file through our own
+  server rather than a resumable direct-to-YouTube upload — fine for the
+  Docker/self-hosted target in the plan, would need reworking for a
+  serverless host with stricter body limits.
+- `dashboard/upload` page: connect/disconnect channel, upload form,
+  upload history, VIP-gate messaging.
+- Admin VIP-rank CRUD (`admin/vip-ranks`, `VipRankManager`) — was entirely
+  missing in the old admin panel.
+- **Verified with real data**, not just typecheck: minted session JWTs for
+  both the seeded admin and the seeded non-VIP test user (technique in
+  gotchas.md) and confirmed via `curl` that (a) the non-VIP user actually
+  sees the VIP-required gate on `/dashboard/upload` — proving the quota/
+  VIP check really runs against the DB, not just renders unconditionally —
+  and (b) `/api/channel-link` produces a correctly-formed Google OAuth URL
+  with state/locale cookies set. The token-exchange step itself needs real
+  `YOUTUBE_OAUTH_CLIENT_ID/SECRET` to test further, which aren't
+  configured in this dev environment.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/

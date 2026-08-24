@@ -91,7 +91,43 @@
     "newPassword": "New password",
     "save": "Save",
     "profileUpdated": "Profile updated.",
-    "passwordUpdated": "Password updated."
+    "passwordUpdated": "Password updated.",
+    "upload": "Upload"
+  },
+  "Upload": {
+    "title": "Video upload",
+    "channelConnection": "YouTube channel connection",
+    "connectChannel": "Connect YouTube channel",
+    "disconnect": "Disconnect",
+    "channelLinked": "Connected:",
+    "uploadVideo": "Upload a video",
+    "videoTitle": "Title",
+    "videoDescription": "Description",
+    "videoFile": "Video file",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "uploadSuccess": "Video uploaded successfully.",
+    "history": "Upload history",
+    "noUploads": "No uploads yet.",
+    "status": "Status",
+    "statusPENDING": "Pending",
+    "statusSUCCESS": "Success",
+    "statusFAILED": "Failed",
+    "linkSuccess": "YouTube channel connected successfully.",
+    "linkError": "Couldn't connect your YouTube channel. Please try again.",
+    "vipRequired": "Video uploads are a VIP feature — purchase a VIP plan to unlock this.",
+    "date": "Date"
+  },
+  "upload": {
+    "loginRequired": "Please log in first.",
+    "invalidTitle": "Please enter a title (max 100 characters).",
+    "fileRequired": "Please choose a video file.",
+    "fileTooLarge": "That file is too large.",
+    "invalidFileType": "Please choose a video file.",
+    "channelNotLinked": "Connect your YouTube channel first.",
+    "vipRequired": "Video uploads are a VIP feature.",
+    "quotaExceeded": "You've reached your VIP plan's upload limit.",
+    "uploadFailed": "Upload failed. Please try again."
   },
   "Requests": {
     "title": "Submit a channel",
@@ -164,7 +200,12 @@
     "actor": "Actor",
     "action": "Action",
     "entity": "Entity",
-    "date": "Date"
+    "date": "Date",
+    "vipRanks": "VIP ranks",
+    "uploadQuota": "Upload quota",
+    "price1Month": "1-month price",
+    "price3Month": "3-month price",
+    "unlimited": "Unlimited"
   },
   "Channel": {
     "subscribers": "Subscribers",

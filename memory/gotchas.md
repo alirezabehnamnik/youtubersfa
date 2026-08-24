@@ -73,6 +73,21 @@ worth reading before touching auth types again.
    both — convert `Date → ISOString` once, in the Credentials provider's
    `authorize()` return, not later in the `jwt` callback.
 
+## Video upload proxies through our server, not a resumable direct upload
+
+`uploadVideo` (`src/server/actions/upload.ts`) is a Server Action that
+receives the whole video file in the request body and streams it to
+YouTube via `googleapis` from inside our own server process. This needed
+`experimental.serverActions.bodySizeLimit: "500mb"` in `next.config.ts`
+(default is 1MB). It works and gives real success/failure per upload, but
+it ties up server resources for the whole upload duration and won't work
+on hosts with hard body-size caps below that (e.g. Vercel's serverless
+functions) — it's fine for this project's Docker/self-hosted target. A
+more scalable version would have the server create a resumable YouTube
+upload session and hand the client a URL to PUT chunks to directly,
+bypassing our server entirely — not implemented; revisit if this ever
+needs to run somewhere with tighter request limits or much larger files.
+
 ## Verifying auth-gated pages without a browser: mint a real session JWT
 
 No browser automation tool is available in this environment, so `curl`
