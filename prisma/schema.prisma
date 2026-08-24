@@ -1,0 +1,671 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- Enums ----------
+
+enum UserRole {
+  USER
+  ADMIN
+  SUPERADMIN
+}
+
+enum ChannelRegion {
+  IRAN
+  GLOBAL
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RatingValue {
+  UP
+  DOWN
+}
+
+enum ClickType {
+  PROFILE
+  WEBSITE
+  TWITCH
+  APARAT
+  INSTAGRAM
+  TWITTER
+  VIDEO
+}
+
+enum PaymentKind {
+  VIP
+  SHOP
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  FAILED
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FULFILLED
+  CANCELLED
+}
+
+enum UploadStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum TicketStatus {
+  OPEN
+  ADMIN_REPLIED
+  USER_REPLIED
+  PENDING
+  CLOSED
+}
+
+enum NotificationType {
+  TICKET_REPLY
+  REQUEST_APPROVED
+  REQUEST_REJECTED
+  VIP_EXPIRING
+  VIP_EXPIRED
+}
+
+enum Locale {
+  FA
+  EN
+}
+
+// ---------- Auth.js (login only) ----------
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ---------- Identity ----------
+
+model User {
+  id             String    @id @default(cuid())
+  name           String
+  username       String    @unique
+  email          String    @unique
+  emailVerified  DateTime?
+  hashedPassword String?
+  image          String?
+  role           UserRole  @default(USER)
+
+  vipRankId    String?
+  vipRank      VipRank?   @relation(fields: [vipRankId], references: [id], onDelete: SetNull)
+  vipExpiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts    Account[]
+  sessions    Session[]
+  channelLink ChannelLink?
+  favorites   Favorite[]
+  ratings     Rating[]
+
+  submittedRequests ChannelRequest[] @relation("RequestSubmitter")
+  reviewedRequests  ChannelRequest[] @relation("RequestReviewer")
+
+  payments   Payment[]
+  shopOrders ShopOrder[]
+  uploadLogs UploadLog[]
+
+  tickets         Ticket[]        @relation("UserTickets")
+  assignedTickets Ticket[]        @relation("AdminAssignedTickets")
+  userMessages    TicketMessage[] @relation("UserTicketMessages")
+  adminMessages   TicketMessage[] @relation("AdminTicketMessages")
+
+  notifications Notification[]
+  auditLogs     AuditLog[]
+
+  @@map("users")
+}
+
+// Separate from Account (login identity): stores the OAuth grant used to
+// upload videos to a user's linked YouTube channel, including a refresh
+// token, so it doesn't silently expire the way the old app's access-token-only
+// storage did.
+model ChannelLink {
+  id               String    @id @default(cuid())
+  userId           String    @unique
+  provider         String    @default("google")
+  youtubeChannelId String
+  accessTokenEnc   String    @db.Text
+  refreshTokenEnc  String    @db.Text
+  scope            String
+  expiresAt        DateTime
+  connectedAt      DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("channel_links")
+}
+
+model Favorite {
+  id         String   @id @default(cuid())
+  userId     String
+  youtuberId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  youtuber Youtuber @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, youtuberId])
+  @@map("favorites")
+}
+
+// ---------- Directory domain ----------
+
+model Category {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  nameFa  String
+  nameEn  String
+  enabled Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  youtubers        Youtuber[]
+  channelRequests  ChannelRequest[]
+
+  @@map("categories")
+}
+
+model Game {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  enabled Boolean @default(true)
+
+  youtubers YoutuberGame[]
+
+  @@map("games")
+}
+
+model Tag {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  enabled Boolean @default(true)
+
+  youtubers YoutuberTag[]
+
+  @@map("tags")
+}
+
+model Youtuber {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  avatarUrl   String?
+  channelId   String        @unique
+  description String?       @db.Text
+
+  subscriberCount Int    @default(0)
+  viewCount       BigInt @default(0)
+
+  categoryId String
+  region     ChannelRegion @default(IRAN)
+
+  isTop   Boolean @default(false)
+  isVip   Boolean @default(false)
+  enabled Boolean @default(true)
+
+  twitchUrl     String?
+  aparatUrl     String?
+  instagramUrl  String?
+  twitterUrl    String?
+
+  // Denormalized counters, maintained transactionally on rating writes —
+  // avoids the old app's N+1 per-card COUNT() query on every page render.
+  ratingUpCount   Int @default(0)
+  ratingDownCount Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  category      Category               @relation(fields: [categoryId], references: [id])
+  games         YoutuberGame[]
+  tags          YoutuberTag[]
+  activities    Activity[]
+  snapshots     ChannelStatSnapshot[]
+  ratings       Rating[]
+  clicks        Click[]
+  favorites     Favorite[]
+
+  @@index([categoryId])
+  @@index([region])
+  @@map("youtubers")
+}
+
+model YoutuberGame {
+  youtuberId String
+  gameId     String
+
+  youtuber Youtuber @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+  game     Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([youtuberId, gameId])
+  @@map("youtuber_games")
+}
+
+model YoutuberTag {
+  youtuberId String
+  tagId      String
+
+  youtuber Youtuber @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+  tag      Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([youtuberId, tagId])
+  @@map("youtuber_tags")
+}
+
+// Unique on (youtuberId, videoId) enables upsert-based incremental sync
+// instead of the old app's truncate-and-reinsert-everything-every-run.
+model Activity {
+  id            String   @id @default(cuid())
+  youtuberId    String
+  videoId       String
+  title         String
+  description   String?  @db.Text
+  publishedAt   DateTime
+  thumbnailUrl  String?
+  viewCount     Int      @default(0)
+  likeCount     Int      @default(0)
+  commentCount  Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  youtuber Youtuber @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+  clicks   Click[]
+
+  @@unique([youtuberId, videoId])
+  @@index([youtuberId, publishedAt])
+  @@map("activities")
+}
+
+// Append-only. The old app only ever overwrote the latest stats, so no
+// growth/trend chart was possible — this table is what makes that possible.
+model ChannelStatSnapshot {
+  id              String   @id @default(cuid())
+  youtuberId      String
+  subscriberCount Int
+  viewCount       BigInt
+  capturedAt      DateTime @default(now())
+
+  youtuber Youtuber @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+
+  @@index([youtuberId, capturedAt])
+  @@map("channel_stat_snapshots")
+}
+
+model Rating {
+  id         String      @id @default(cuid())
+  userId     String
+  youtuberId String
+  value      RatingValue
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  youtuber Youtuber @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, youtuberId])
+  @@map("ratings")
+}
+
+model Click {
+  id         String    @id @default(cuid())
+  youtuberId String
+  activityId String?
+  type       ClickType
+  ipHash     String
+  createdAt  DateTime  @default(now())
+
+  youtuber Youtuber  @relation(fields: [youtuberId], references: [id], onDelete: Cascade)
+  activity Activity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  @@index([youtuberId, type, ipHash, createdAt])
+  @@map("clicks")
+}
+
+// Adds a real review workflow (status/reviewer/reason) the old `requests`
+// table lacked entirely.
+model ChannelRequest {
+  id              String        @id @default(cuid())
+  channelUrlOrId  String
+  categoryId      String?
+  tagNames        String[]
+  submitterEmail  String?
+  submitterId     String?
+  locale          Locale
+  status          RequestStatus @default(PENDING)
+  rejectionReason String?
+  reviewedById    String?
+  reviewedAt      DateTime?
+
+  createdAt DateTime @default(now())
+
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  submitter  User?     @relation("RequestSubmitter", fields: [submitterId], references: [id], onDelete: SetNull)
+  reviewedBy User?     @relation("RequestReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@map("channel_requests")
+}
+
+// ---------- VIP / payments / shop ----------
+
+model VipRank {
+  id           String  @id @default(cuid())
+  name         String  @unique
+  title        String
+  uploadQuota  Int     @default(0) // 0 = unlimited
+  price1Month  Int
+  price3Month  Int
+  enabled      Boolean @default(true)
+
+  users User[]
+
+  @@map("vip_ranks")
+}
+
+model ShopCategory {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  enabled Boolean @default(true)
+
+  subCategories ShopSubCategory[]
+
+  @@map("shop_categories")
+}
+
+model ShopSubCategory {
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  name       String
+  categoryId String
+  enabled    Boolean @default(true)
+
+  category ShopCategory  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products ShopProduct[]
+
+  @@map("shop_sub_categories")
+}
+
+model ShopProduct {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  name           String
+  code           String   @unique
+  inventory      Int      @default(0)
+  price          Int
+  description    String?  @db.Text
+  tags           String[]
+  minimumQty     Int      @default(1)
+  taxPercent     Int?
+  subCategoryId  String
+  enabled        Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  subCategory ShopSubCategory       @relation(fields: [subCategoryId], references: [id], onDelete: Cascade)
+  features    ShopProductFeature[]
+  orders      ShopOrder[]
+
+  @@map("shop_products")
+}
+
+model ShopProductFeature {
+  id         String  @id @default(cuid())
+  productId  String
+  name       String
+  type       String
+  required   Boolean @default(false)
+
+  product ShopProduct          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  options ShopFeatureOption[]
+
+  @@map("shop_product_features")
+}
+
+model ShopFeatureOption {
+  id        String @id @default(cuid())
+  featureId String
+  value     String
+
+  feature ShopProductFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@map("shop_feature_options")
+}
+
+// Splits "order" from "payment" where the old shop_payments table conflated
+// the two.
+model ShopOrder {
+  id         String      @id @default(cuid())
+  userId     String
+  productId  String
+  quantity   Int         @default(1)
+  totalPrice Int
+  code       String      @unique
+  status     OrderStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product ShopProduct @relation(fields: [productId], references: [id])
+  payment Payment?
+
+  @@map("shop_orders")
+}
+
+// One abstraction backs both VIP purchases and shop checkout. amount is
+// always computed server-side (never trusted from the client) — fixes the
+// old app's hardcoded-charge-amount bug.
+model Payment {
+  id          String        @id @default(cuid())
+  userId      String
+  kind        PaymentKind
+  vipRankId   String?
+  months      Int?
+  shopOrderId String?       @unique
+  amount      Int
+  authority   String        @unique
+  refId       String?
+  status      PaymentStatus @default(PENDING)
+  verifiedAt  DateTime?
+
+  createdAt DateTime @default(now())
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shopOrder ShopOrder? @relation(fields: [shopOrderId], references: [id], onDelete: SetNull)
+
+  @@map("payments")
+}
+
+model UploadLog {
+  id             String       @id @default(cuid())
+  userId         String
+  videoName      String
+  youtubeVideoId String?
+  status         UploadStatus @default(PENDING)
+  errorMessage   String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("upload_logs")
+}
+
+// ---------- Support / ops ----------
+
+model Department {
+  id      String  @id @default(cuid())
+  slug    String  @unique
+  name    String
+  enabled Boolean @default(true)
+
+  tickets Ticket[]
+
+  @@map("departments")
+}
+
+// Unifies the old app's split ticket.question + ticket_answers into one
+// ordered thread.
+model Ticket {
+  id              String       @id @default(cuid())
+  userId          String?
+  assignedAdminId String?
+  departmentId    String
+  title           String
+  status          TicketStatus @default(OPEN)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user          User?           @relation("UserTickets", fields: [userId], references: [id], onDelete: SetNull)
+  assignedAdmin User?           @relation("AdminAssignedTickets", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  department    Department      @relation(fields: [departmentId], references: [id])
+  messages      TicketMessage[]
+
+  @@map("tickets")
+}
+
+model TicketMessage {
+  id            String   @id @default(cuid())
+  ticketId      String
+  authorUserId  String?
+  authorAdminId String?
+  message       String   @db.Text
+
+  createdAt DateTime @default(now())
+
+  ticket      Ticket             @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorUser  User?              @relation("UserTicketMessages", fields: [authorUserId], references: [id], onDelete: SetNull)
+  authorAdmin User?              @relation("AdminTicketMessages", fields: [authorAdminId], references: [id], onDelete: SetNull)
+  attachments TicketAttachment[]
+
+  @@map("ticket_messages")
+}
+
+model TicketAttachment {
+  id              String @id @default(cuid())
+  ticketMessageId String
+  url             String
+  filename        String
+  mimeType        String
+  size            Int
+
+  ticketMessage TicketMessage @relation(fields: [ticketMessageId], references: [id], onDelete: Cascade)
+
+  @@map("ticket_attachments")
+}
+
+// Real site configuration, replacing the old `settings` table which was
+// just a sync-in-progress flag.
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// Operational sync status + YouTube API quota tracking (singleton row).
+model SyncState {
+  id              String    @id @default(cuid())
+  isSyncing       Boolean   @default(false)
+  lastSyncedAt    DateTime?
+  quotaUsedToday  Int       @default(0)
+  quotaResetAt    DateTime?
+
+  @@map("sync_state")
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  actorUserId  String
+  action       String
+  entityType   String
+  entityId     String
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType
+  payload   Json?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
