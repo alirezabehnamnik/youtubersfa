@@ -150,6 +150,45 @@
     "paymentSuccess": "پرداخت موفق بود — از خرید شما متشکریم!",
     "paymentError": "پرداخت ناموفق بود. دوباره تلاش کنید."
   },
+  "Tickets": {
+    "myTickets": "تیکت‌های من",
+    "allTickets": "همه تیکت‌ها",
+    "newTicket": "تیکت جدید",
+    "subject": "موضوع",
+    "department": "دپارتمان",
+    "status": "وضعیت",
+    "statusOPEN": "باز",
+    "statusADMIN_REPLIED": "پاسخ داده شده",
+    "statusUSER_REPLIED": "در انتظار پاسخ",
+    "statusPENDING": "در انتظار",
+    "statusCLOSED": "بسته شده",
+    "message": "پیام",
+    "submit": "ارسال",
+    "replyPlaceholder": "پاسخ خود را بنویسید…",
+    "reply": "پاسخ",
+    "support": "پشتیبانی",
+    "user": "کاربر",
+    "assignedTo": "مسئول",
+    "assignToMe": "به من واگذار کن",
+    "close": "بستن تیکت"
+  },
+  "tickets": {
+    "loginRequired": "لطفاً ابتدا وارد شوید.",
+    "invalidInput": "لطفاً فیلدها را بررسی و دوباره تلاش کنید.",
+    "notFound": "تیکت پیدا نشد.",
+    "forbidden": "شما اجازه انجام این کار را ندارید.",
+    "departmentRequired": "لطفاً یک دپارتمان انتخاب کنید."
+  },
+  "Notifications": {
+    "title": "اعلان‌ها",
+    "empty": "هنوز اعلانی وجود ندارد.",
+    "markAllRead": "علامت‌گذاری همه به‌عنوان خوانده‌شده",
+    "typeTICKET_REPLY": "پاسخ جدید برای تیکت پشتیبانی شما",
+    "typeREQUEST_APPROVED": "درخواست کانال شما تأیید شد",
+    "typeREQUEST_REJECTED": "درخواست کانال شما رد شد",
+    "typeVIP_EXPIRING": "طرح VIP شما به‌زودی منقضی می‌شود",
+    "typeVIP_EXPIRED": "طرح VIP شما منقضی شده است"
+  },
   "payments": {
     "loginRequired": "لطفاً ابتدا وارد شوید.",
     "invalidVipRank": "این طرح VIP دیگر در دسترس نیست.",
@@ -257,7 +296,9 @@
     "subCategoryRequired": "زیردسته الزامی است.",
     "price": "قیمت",
     "inventory": "موجودی",
-    "minimumQty": "حداقل تعداد"
+    "minimumQty": "حداقل تعداد",
+    "departments": "دپارتمان‌ها",
+    "tickets": "تیکت‌ها"
   },
   "Channel": {
     "subscribers": "دنبال‌کننده",

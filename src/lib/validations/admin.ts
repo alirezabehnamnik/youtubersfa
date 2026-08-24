@@ -92,6 +92,14 @@ export const shopProductSchema = z.object({
 });
 export type ShopProductInput = z.infer<typeof shopProductSchema>;
 
+export const departmentSchema = z.object({
+  id: z.string().optional(),
+  slug: z.string().trim().regex(slugPattern, "admin.slugInvalid"),
+  name: z.string().trim().min(1).max(80),
+  enabled: z.boolean(),
+});
+export type DepartmentInput = z.infer<typeof departmentSchema>;
+
 export const rejectRequestSchema = z.object({
   id: z.string().min(1),
   reason: z.string().trim().max(500).optional(),

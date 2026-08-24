@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { UserNav } from "@/components/user-nav";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { buttonVariants } from "@/components/ui/button";
 
 export function SiteHeader() {
@@ -35,6 +36,7 @@ export function SiteHeader() {
           </Link>
           <LocaleSwitcher />
           <ThemeToggle />
+          <NotificationBell />
           <UserNav />
         </div>
       </div>

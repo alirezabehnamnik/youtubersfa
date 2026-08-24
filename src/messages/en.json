@@ -150,6 +150,45 @@
     "paymentSuccess": "Payment successful — thank you for your order!",
     "paymentError": "Payment failed. Please try again."
   },
+  "Tickets": {
+    "myTickets": "My tickets",
+    "allTickets": "All tickets",
+    "newTicket": "New ticket",
+    "subject": "Subject",
+    "department": "Department",
+    "status": "Status",
+    "statusOPEN": "Open",
+    "statusADMIN_REPLIED": "Replied",
+    "statusUSER_REPLIED": "Awaiting reply",
+    "statusPENDING": "Pending",
+    "statusCLOSED": "Closed",
+    "message": "Message",
+    "submit": "Submit",
+    "replyPlaceholder": "Write a reply…",
+    "reply": "Reply",
+    "support": "Support",
+    "user": "User",
+    "assignedTo": "Assigned to",
+    "assignToMe": "Assign to me",
+    "close": "Close ticket"
+  },
+  "tickets": {
+    "loginRequired": "Please log in first.",
+    "invalidInput": "Please check the fields and try again.",
+    "notFound": "Ticket not found.",
+    "forbidden": "You don't have permission to do that.",
+    "departmentRequired": "Please choose a department."
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "markAllRead": "Mark all read",
+    "typeTICKET_REPLY": "New reply on your support ticket",
+    "typeREQUEST_APPROVED": "Your channel request was approved",
+    "typeREQUEST_REJECTED": "Your channel request was rejected",
+    "typeVIP_EXPIRING": "Your VIP plan is expiring soon",
+    "typeVIP_EXPIRED": "Your VIP plan has expired"
+  },
   "payments": {
     "loginRequired": "Please log in first.",
     "invalidVipRank": "This VIP plan is no longer available.",
@@ -257,7 +296,9 @@
     "subCategoryRequired": "Subcategory is required.",
     "price": "Price",
     "inventory": "Inventory",
-    "minimumQty": "Minimum quantity"
+    "minimumQty": "Minimum quantity",
+    "departments": "Departments",
+    "tickets": "Tickets"
   },
   "Channel": {
     "subscribers": "Subscribers",

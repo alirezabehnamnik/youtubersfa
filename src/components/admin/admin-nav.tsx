@@ -13,6 +13,8 @@ import {
   Store,
   Layers,
   Package,
+  Building2,
+  LifeBuoy,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -29,6 +31,8 @@ const ITEMS = [
   { href: "/admin/shop/categories" as const, icon: Store, key: "shopCategories" },
   { href: "/admin/shop/sub-categories" as const, icon: Layers, key: "shopSubCategories" },
   { href: "/admin/shop/products" as const, icon: Package, key: "shopProducts" },
+  { href: "/admin/departments" as const, icon: Building2, key: "departments" },
+  { href: "/admin/tickets" as const, icon: LifeBuoy, key: "tickets" },
   { href: "/admin/users" as const, icon: Users, key: "users" },
   { href: "/admin/audit-log" as const, icon: ScrollText, key: "auditLog" },
 ];

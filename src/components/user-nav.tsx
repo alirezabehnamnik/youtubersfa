@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { LayoutDashboard, Heart, User, Shield, LogOut } from "lucide-react";
+import { LayoutDashboard, Heart, User, Shield, LogOut, LifeBuoy } from "lucide-react";
 import { auth } from "@/server/auth";
 import { signOutAction } from "@/server/actions/auth";
 import { Link } from "@/i18n/navigation";
@@ -63,6 +63,14 @@ export async function UserNav() {
             <Link href="/dashboard/favorites">
               <Heart />
               {t("favorites")}
+            </Link>
+          }
+        />
+        <DropdownMenuItem
+          render={
+            <Link href="/dashboard/tickets">
+              <LifeBuoy />
+              {t("tickets")}
             </Link>
           }
         />

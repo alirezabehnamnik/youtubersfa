@@ -200,6 +200,45 @@
   leaving `SyncState.isSyncing` stuck `true`, and returned a correct JSON
   summary. Inspected `sync_state` in Postgres directly to confirm.
 
+### Phase 7 (Support ticketing + notifications) — done
+
+- Admin department CRUD (`admin/departments`) — reuses `SimpleTaxonomyManager`
+  from Phase 3 as-is (identical `{slug, name, enabled}` shape to Game/Tag).
+- `src/server/actions/tickets.ts` — `createTicket`, `replyToTicket` (single
+  action for both sides: checks `session.user.role` to decide
+  `authorUserId` vs `authorAdminId` and to pick the resulting status
+  `USER_REPLIED`/`ADMIN_REPLIED`; a non-admin can only reply to their own
+  ticket), `closeTicket`/`assignTicketToMe` (admin-only). Unifies the old
+  app's separate question/answer tables into one ordered `TicketMessage`
+  thread, per the plan.
+- `src/server/notifications.ts` — `createNotification()`, wired into:
+  ticket replies (notifies the other party — the ticket owner if an admin
+  replied, the assigned admin if the user replied), and the Phase-3
+  request-approval/rejection actions (`REQUEST_APPROVED`/
+  `REQUEST_REJECTED` to `submitterId` when the requester was logged in).
+  `VIP_EXPIRED` was already wired in Phase 6. **`VIP_EXPIRING`** (an
+  advance-warning notification some days before actual expiry) is in the
+  schema's enum but has no producer — deliberate scope cut, would need its
+  own cron job; noted here rather than silently missing.
+- `NotificationBell` (server component, fetches unread count + last 10)
+  wraps `NotificationDropdown` (client) in the site header — mark-one/
+  mark-all-read, links into the relevant ticket/request/VIP page.
+- Dashboard (`dashboard/tickets`, `.../new`, `.../[id]`) and admin
+  (`admin/tickets`, `.../[id]`) ticket UIs share `TicketMessages` (thread
+  display) — ownership-checked with `notFound()` on the dashboard side,
+  open to any admin on the admin side.
+- **Scope cut, not an oversight**: `TicketAttachment` exists in the schema
+  but has no upload UI in this pass — no file storage (S3/MinIO) is wired
+  up yet. Ticket threads are text-only for now.
+- **Verified with real data**: minted sessions for both the seeded admin
+  and non-admin test user, seeded a real ticket + message directly in
+  Postgres, and confirmed via `curl` that both the dashboard and admin
+  thread views render the actual seeded title/message text (not just
+  200s) — then did the same for a notification, confirming its translated
+  label reaches the rendered page through the full DB → server component →
+  client component path. Deleted the scratch ticket/message/notification
+  rows afterward so they don't pollute the demo seed data.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/

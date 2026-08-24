@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/server/db";
 import { requireAdmin } from "@/server/require-admin";
 import { logAudit } from "@/server/audit";
+import { createNotification } from "@/server/notifications";
 import { rejectRequestSchema } from "@/lib/validations/admin";
 
 function slugify(input: string) {
@@ -73,6 +74,15 @@ export async function approveChannelRequest(id: string) {
     entityId: id,
     metadata: { youtuberId: youtuber.id },
   });
+
+  if (request.submitterId) {
+    await createNotification({
+      userId: request.submitterId,
+      type: "REQUEST_APPROVED",
+      payload: { channelUrlOrId: request.channelUrlOrId, youtuberSlug: slug },
+    });
+  }
+
   revalidatePath("/[locale]/admin/requests", "page");
   return { success: true as const, youtuberId: youtuber.id };
 }
@@ -105,6 +115,15 @@ export async function rejectChannelRequest(input: unknown) {
     entityType: "ChannelRequest",
     entityId: parsed.data.id,
   });
+
+  if (request.submitterId) {
+    await createNotification({
+      userId: request.submitterId,
+      type: "REQUEST_REJECTED",
+      payload: { channelUrlOrId: request.channelUrlOrId, reason: parsed.data.reason },
+    });
+  }
+
   revalidatePath("/[locale]/admin/requests", "page");
   return { success: true as const };
 }
