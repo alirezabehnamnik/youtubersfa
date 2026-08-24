@@ -1,4 +1,14 @@
 {
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "backHome": "Back to home"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again"
+  },
   "Nav": {
     "brand": "YoutubersFa",
     "directory": "Directory",
@@ -94,7 +104,8 @@
     "save": "Save",
     "profileUpdated": "Profile updated.",
     "passwordUpdated": "Password updated.",
-    "upload": "Upload"
+    "upload": "Upload",
+    "tickets": "Support"
   },
   "Upload": {
     "title": "Video upload",
@@ -177,7 +188,8 @@
     "invalidInput": "Please check the fields and try again.",
     "notFound": "Ticket not found.",
     "forbidden": "You don't have permission to do that.",
-    "departmentRequired": "Please choose a department."
+    "departmentRequired": "Please choose a department.",
+    "rateLimited": "Too many requests. Please try again later."
   },
   "Notifications": {
     "title": "Notifications",

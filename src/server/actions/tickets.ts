@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
 import { createNotification } from "@/server/notifications";
+import { rateLimit } from "@/lib/rate-limit";
 import { createTicketSchema, replyTicketSchema } from "@/lib/validations/tickets";
 
 function isAdminRole(role?: string) {
@@ -19,6 +20,14 @@ export async function createTicket(input: unknown) {
   const parsed = createTicketSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false as const, error: "tickets.invalidInput" };
+  }
+
+  const limited = rateLimit(`ticket-create:${session.user.id}`, {
+    limit: 5,
+    windowMs: 60 * 60 * 1000,
+  });
+  if (!limited.success) {
+    return { success: false as const, error: "tickets.rateLimited" };
   }
 
   const ticket = await db.ticket.create({
@@ -56,6 +65,14 @@ export async function replyToTicket(input: unknown) {
   const isAdmin = isAdminRole(session.user.role);
   if (!isAdmin && ticket.userId !== session.user.id) {
     return { success: false as const, error: "tickets.forbidden" };
+  }
+
+  const limited = rateLimit(`ticket-reply:${session.user.id}`, {
+    limit: 20,
+    windowMs: 60 * 60 * 1000,
+  });
+  if (!limited.success) {
+    return { success: false as const, error: "tickets.rateLimited" };
   }
 
   await db.$transaction([

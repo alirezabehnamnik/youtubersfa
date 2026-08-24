@@ -5,6 +5,21 @@ import type { PaymentKind } from "@/generated/prisma/enums";
 
 const VIP_MONTHS = { 1: "price1Month", 3: "price3Month" } as const;
 
+// Extended (not replaced) from whichever is later — "now" if the user has
+// no active VIP or it already lapsed, their current expiry if they're
+// renewing early. Pure and DB-free so it's directly unit-testable; see
+// src/server/payments/service.test.ts.
+export function computeVipExpiry(
+  currentExpiresAt: Date | null,
+  months: number,
+  now = new Date(),
+): Date {
+  const base = currentExpiresAt && currentExpiresAt > now ? currentExpiresAt : now;
+  const next = new Date(base);
+  next.setMonth(next.getMonth() + months);
+  return next;
+}
+
 export async function computeVipAmount(vipRankId: string, months: 1 | 3) {
   const rank = await db.vipRank.findUnique({ where: { id: vipRankId } });
   if (!rank || !rank.enabled) return null;
@@ -129,10 +144,7 @@ export async function verifyAndFulfillPayment(authority: string) {
 
     if (payment.kind === "VIP" && payment.vipRankId && payment.months) {
       const user = await tx.user.findUnique({ where: { id: payment.userId } });
-      const activeExpiry =
-        user?.vipExpiresAt && user.vipExpiresAt > new Date() ? user.vipExpiresAt : new Date();
-      const newExpiry = new Date(activeExpiry);
-      newExpiry.setMonth(newExpiry.getMonth() + payment.months);
+      const newExpiry = computeVipExpiry(user?.vipExpiresAt ?? null, payment.months);
 
       await tx.user.update({
         where: { id: payment.userId },

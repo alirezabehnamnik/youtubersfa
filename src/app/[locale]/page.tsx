@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
 import { directorySearchParamsSchema } from "@/lib/validations/directory";
@@ -10,6 +11,7 @@ import {
 import { YoutuberGrid } from "@/components/channels/youtuber-grid";
 import { FilterBar } from "@/components/channels/filter-bar";
 import { PaginationControl } from "@/components/channels/pagination-control";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default async function HomePage({
   params,
@@ -46,14 +48,16 @@ export default async function HomePage({
         <p className="text-muted-foreground">{t("description")}</p>
       </div>
 
-      <FilterBar
-        categories={categories.map((c) => ({
-          slug: c.slug,
-          label: currentLocale === "fa" ? c.nameFa : c.nameEn,
-        }))}
-        games={games.map((g) => ({ slug: g.slug, label: g.name }))}
-        tags={tags.map((tg) => ({ slug: tg.slug, label: tg.name }))}
-      />
+      <Suspense fallback={<Skeleton className="h-10 w-full" />}>
+        <FilterBar
+          categories={categories.map((c) => ({
+            slug: c.slug,
+            label: currentLocale === "fa" ? c.nameFa : c.nameEn,
+          }))}
+          games={games.map((g) => ({ slug: g.slug, label: g.name }))}
+          tags={tags.map((tg) => ({ slug: tg.slug, label: tg.name }))}
+        />
+      </Suspense>
 
       <p className="text-sm text-muted-foreground">
         {t("resultsCount", { count: total })}

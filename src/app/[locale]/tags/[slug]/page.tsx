@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { directorySearchParamsSchema } from "@/lib/validations/directory";
@@ -11,6 +13,15 @@ import {
 import { YoutuberGrid } from "@/components/channels/youtuber-grid";
 import { FilterBar } from "@/components/channels/filter-bar";
 import { PaginationControl } from "@/components/channels/pagination-control";
+import { Skeleton } from "@/components/ui/skeleton";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/tags/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const tag = await getTagBySlug(slug);
+  return tag ? { title: tag.name } : {};
+}
 
 export default async function TagPage({
   params,
@@ -46,15 +57,17 @@ export default async function TagPage({
     <div className="flex flex-col gap-6">
       <h1 className="text-2xl font-semibold tracking-tight">{tag.name}</h1>
 
-      <FilterBar
-        categories={categories.map((c) => ({
-          slug: c.slug,
-          label: currentLocale === "fa" ? c.nameFa : c.nameEn,
-        }))}
-        games={games.map((g) => ({ slug: g.slug, label: g.name }))}
-        tags={tags.map((tg) => ({ slug: tg.slug, label: tg.name }))}
-        hide={["tag"]}
-      />
+      <Suspense fallback={<Skeleton className="h-10 w-full" />}>
+        <FilterBar
+          categories={categories.map((c) => ({
+            slug: c.slug,
+            label: currentLocale === "fa" ? c.nameFa : c.nameEn,
+          }))}
+          games={games.map((g) => ({ slug: g.slug, label: g.name }))}
+          tags={tags.map((tg) => ({ slug: tg.slug, label: tg.name }))}
+          hide={["tag"]}
+        />
+      </Suspense>
 
       <p className="text-sm text-muted-foreground">
         {t("resultsCount", { count: total })}

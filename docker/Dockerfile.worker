@@ -1,0 +1,27 @@
+# The sync worker (node-cron jobs) — see worker/index.ts. Runs via tsx
+# rather than a compiled build; simpler than adding a second build target
+# for a small long-running script, and tsx's overhead only matters at
+# startup, not for the process's lifetime.
+
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+# See docker/Dockerfile.web for why `npm install`, not `npm ci`, here.
+RUN npm install --no-audit --no-fund
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 worker
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json ./
+COPY tsconfig.json ./
+COPY prisma ./prisma
+COPY worker ./worker
+COPY src ./src
+
+RUN npx prisma generate
+
+USER worker
+CMD ["npx", "tsx", "worker/index.ts"]

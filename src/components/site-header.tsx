@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -5,6 +6,7 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { UserNav } from "@/components/user-nav";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { buttonVariants } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function SiteHeader() {
   const t = useTranslations("Nav");
@@ -34,7 +36,9 @@ export function SiteHeader() {
           >
             {t("submitChannel")}
           </Link>
-          <LocaleSwitcher />
+          <Suspense fallback={<Skeleton className="h-8 w-20" />}>
+            <LocaleSwitcher />
+          </Suspense>
           <ThemeToggle />
           <NotificationBell />
           <UserNav />

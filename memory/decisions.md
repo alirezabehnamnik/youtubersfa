@@ -81,16 +81,28 @@ case that file is ever cleaned up.
 
 ### Build phasing (from the approved plan)
 
-0. Foundation — scaffold, Tailwind+shadcn/ui, Prisma+Postgres, schema,
-   next-intl FA/EN + RTL/LTR layout, dark mode, seed data. **← in progress**
-1. Public directory browsing
-2. Auth + user features (favorites, ratings, channel-request form, profile)
-3. Admin panel core (categories/games/tags/youtubers CRUD, request
-   moderation, users, audit log)
-4. Channel linking + uploads (custom OAuth, quota enforcement)
-5. Payments (VIP + shop) via one `PaymentService` + Zarinpal
-6. YouTube sync automation (worker + node-cron, trend charts)
-7. Support ticketing + notifications
-8. Polish, SEO, hardening, tests
+All 8 phases complete as of 2026-08-24 (session 3, in response to the
+user's explicit "finish everything, 0 to 100%" request). Each phase's
+commit and verification detail lives in `memory/todo.md`; this list is
+now a historical record of the plan, not a status tracker.
 
-See `memory/todo.md` for exactly where things stand within Phase 0.
+0. Foundation — scaffold, Tailwind+shadcn/ui, Prisma+Postgres, schema,
+   next-intl FA/EN + RTL/LTR layout, dark mode, seed data. **✓ done**
+1. Public directory browsing **✓ done**
+2. Auth + user features (favorites, ratings, channel-request form, profile) **✓ done**
+3. Admin panel core (categories/games/tags/youtubers CRUD, request
+   moderation, users, audit log) **✓ done**
+4. Channel linking + uploads (custom OAuth, quota enforcement) **✓ done**
+5. Payments (VIP + shop) via one `PaymentService` + Zarinpal **✓ done**
+6. YouTube sync automation (worker + node-cron, trend charts) **✓ done**
+7. Support ticketing + notifications **✓ done**
+8. Polish, SEO, hardening, tests **✓ done**
+
+Genuinely untested end-to-end (needs real third-party credentials not
+present in this dev environment): live Google OAuth (login + channel
+linking), live YouTube Data API calls, live Zarinpal charges, live SMTP
+delivery, live reCAPTCHA verification. All of these were built to degrade
+gracefully without credentials and their surrounding code paths (DB
+writes, error handling, UI states) were verified live — see
+`memory/todo.md` phase-by-phase for exactly what was and wasn't
+exercised.

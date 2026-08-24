@@ -1,15 +1,8 @@
 import { google } from "googleapis";
 import { db } from "@/server/db";
+import { chunk } from "@/lib/array";
 
 const youtube = google.youtube({ version: "v3", auth: process.env.YOUTUBE_API_KEY });
-
-function chunk<T>(items: T[], size: number): T[][] {
-  const chunks: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    chunks.push(items.slice(i, i + size));
-  }
-  return chunks;
-}
 
 async function getSyncState() {
   const existing = await db.syncState.findFirst();

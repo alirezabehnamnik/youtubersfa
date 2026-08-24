@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { Users, Eye } from "lucide-react";
@@ -11,6 +12,24 @@ import { ChannelActions } from "@/components/channels/channel-actions";
 import { formatCompactNumber } from "@/lib/format";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/channels/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const youtuber = await getYoutuberBySlug(slug);
+  if (!youtuber) return {};
+
+  return {
+    title: youtuber.title,
+    description: youtuber.description ?? undefined,
+    openGraph: {
+      title: youtuber.title,
+      description: youtuber.description ?? undefined,
+      images: youtuber.avatarUrl ? [youtuber.avatarUrl] : undefined,
+    },
+  };
+}
 
 export default async function ChannelPage({
   params,

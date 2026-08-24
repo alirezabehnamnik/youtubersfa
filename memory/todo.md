@@ -239,6 +239,98 @@
   client component path. Deleted the scratch ticket/message/notification
   rows afterward so they don't pollute the demo seed data.
 
+### Phase 8 (Polish, SEO, hardening, tests) — done, all 8 phases complete
+
+- **SEO**: `src/app/sitemap.ts` (all locales × static routes + every
+  enabled youtuber/category/game/tag — **must stay `export const dynamic
+  = "force-dynamic"`**, see gotchas.md, it queries the DB and Next tries
+  to prerender sitemap.ts at build time otherwise, which breaks the
+  Docker build with no real DB available then), `src/app/robots.ts`
+  (disallows `/api/`, `/*/dashboard`, `/*/admin`). `generateMetadata` on
+  the root `[locale]/layout.tsx` (locale-aware title/description/OG,
+  `metadataBase`) and on `channels/[slug]`, `categories/[slug]`,
+  `games/[slug]`, `tags/[slug]` — the slug lookups are wrapped in React's
+  `cache()` so metadata + the page component share one DB query instead
+  of two per request.
+- **Error/not-found boundaries**: `[locale]/not-found.tsx` (themed,
+  handles explicit `notFound()` calls from app code) +
+  `[locale]/error.tsx` (client, catches render errors) +
+  `src/app/global-not-found.tsx` + `experimental.globalNotFound: true` in
+  next.config.ts (handles genuinely-unmatched routes, including an
+  invalid locale segment, which never reaches `[locale]/layout.tsx` at
+  all — see gotchas.md for why **both** files are needed, verified with
+  `curl` that each path renders the right one).
+- **Rate limiting audit**: added to `createTicket`/`replyToTicket` (spam
+  vector I'd left ungated in Phase 7); register/login/forgot-password/
+  channel-request already had it from Phase 2.
+- **Unit tests** (`npm run test`, Vitest, 22 tests / 5 files): rather than
+  mock Prisma for the payments/sync business logic the plan called out as
+  most bug-prone, extracted the genuinely pure pieces into directly
+  testable functions — `computeVipExpiry` (VIP renewal date math, now
+  exported from `payments/service.ts`) and `chunk` (batch-splitting, now
+  shared at `src/lib/array.ts`, used by both `youtube/sync.ts` and
+  testable at the exact YouTube API batch size of 50) — plus
+  `crypto.ts`/`rate-limit.ts`/`format.ts` which were already pure. The
+  full transactional flows (real Zarinpal verify, real DB fulfillment)
+  are covered by the live `curl`-based verification done throughout
+  Phases 1–7 instead of automated tests — a deliberate scope choice, not
+  an oversight.
+- **Production Dockerfiles**: `docker/Dockerfile.web` (multi-stage,
+  `output: "standalone"` in next.config.ts, final image ~373MB) and
+  `docker/Dockerfile.worker` (runs `worker/index.ts` via `tsx`).
+  `docker-compose.yml` gained `web`/`worker` services behind a
+  `production` profile (`docker compose --profile production up --build`)
+  so plain dev `docker compose up` is untouched; they override
+  `DATABASE_URL` to the in-network `postgres:5432` address rather than
+  `.env`'s host-facing `localhost:5433`. **Added `.dockerignore`** (didn't
+  exist — first build attempt tried to transfer node_modules as build
+  context, multiple GB and climbing).
+- **Real, hard-won verification** — building these images surfaced three
+  genuine bugs that `next dev` never caught, all now fixed and documented
+  in gotchas.md:
+  1. `npm ci` failing on a Windows-generated lockfile inside the Linux
+     container (missing `@emnapi/*` optional-dependency metadata) — fixed
+     by using `npm install` in the Dockerfiles instead.
+  2. `next build`'s static prerendering throwing `missing-suspense-with-
+     csr-bailout` for `useSearchParams()` in `LocaleSwitcher` and
+     `FilterBar` — neither is wrapped in `Suspense`, which dev mode never
+     enforces but production builds do. Fixed by wrapping both at every
+     call site.
+  3. A genuinely missing `Dashboard.tickets` message key — added the
+     `Tickets` namespace and `Nav.tickets`/`Admin.tickets` in Phase 7 but
+     never added the `Dashboard.tickets` key the sidebar nav actually
+     uses. `next-intl` throws hard on this during production static
+     generation; dev mode is far more forgiving. Fixed, and confirmed
+     `en.json`/`fa.json` now have **zero** key-set differences via a
+     one-off structural diff script.
+  4. `sitemap.ts` (see SEO section above) breaking the build with no real
+     DB at build time — fixed with `force-dynamic`.
+  After all four fixes: **both images build clean, and both were actually
+  run** (`docker run`, connected to the real dev Postgres via
+  `host.docker.internal`) — the web container served real seeded pages
+  (confirmed "Sample Gamer One" renders through it) and the worker
+  container booted and logged its startup line cleanly. Test
+  images/containers were removed afterward (`docker stop` +
+  `docker rmi`) — nothing test-related left running or tagged.
+- **README.md** rewritten from the create-next-app boilerplate into a
+  real project README: stack, local dev setup, what each optional env var
+  degrades to when unset, deployment (the profile-gated compose command
+  above, `migrate deploy` not `migrate dev`, the `/api/cron/sync`
+  fallback for hosts that can't run the worker), and the two known
+  scaling limitations (proxied video upload, in-process rate limiter) —
+  this doubles as the "deployment runbook" the plan called for; no
+  separate file, kept it in one place.
+- Final full-suite check before considering the phase done: `tsc
+  --noEmit`, `eslint src` (0 errors, same 6 pre-existing benign
+  react-hooks/incompatible-library warnings throughout the whole
+  project), `vitest run` (22/22), and a `curl` sweep of ~13 representative
+  routes across both locales, all 200.
+
+**This completes all 8 phases of the approved rebuild plan.** See the
+top-level session summary for what's genuinely done vs. what still needs
+real external credentials (Google OAuth, Zarinpal, YouTube API key,
+SMTP, reCAPTCHA) to exercise its last mile live.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/

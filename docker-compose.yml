@@ -11,5 +11,38 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  # Production-only services — behind a profile so a plain `docker compose
+  # up` (local dev, just needs postgres) never touches them. Run with:
+  #   docker compose --profile production up --build
+  web:
+    profiles: ["production"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Overrides .env's host-facing DATABASE_URL (localhost:5433, only
+      # valid from outside this compose network) with the in-network
+      # address — the postgres service's own port 5432, reached by
+      # service name rather than localhost.
+      DATABASE_URL: postgresql://youtubersfa:youtubersfa@postgres:5432/youtubersfa
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+  worker:
+    profiles: ["production"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.worker
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://youtubersfa:youtubersfa@postgres:5432/youtubersfa
+    depends_on:
+      - postgres
+
 volumes:
   postgres_data:

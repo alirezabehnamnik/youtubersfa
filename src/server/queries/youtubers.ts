@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { db } from "@/server/db";
 import type { Prisma } from "@/generated/prisma/client";
 import {
@@ -51,7 +52,9 @@ export async function listYoutubers(params: DirectorySearchParams) {
   };
 }
 
-export async function getYoutuberBySlug(slug: string) {
+// Wrapped in React's cache() so generateMetadata and the page component
+// (which both need this) share one DB query per request instead of two.
+export const getYoutuberBySlug = cache(async (slug: string) => {
   return db.youtuber.findUnique({
     where: { slug, enabled: true },
     include: {
@@ -62,7 +65,7 @@ export async function getYoutuberBySlug(slug: string) {
       snapshots: { orderBy: { capturedAt: "asc" } },
     },
   });
-}
+});
 
 export async function listCategories() {
   return db.category.findMany({
@@ -71,9 +74,9 @@ export async function listCategories() {
   });
 }
 
-export async function getCategoryBySlug(slug: string) {
+export const getCategoryBySlug = cache(async (slug: string) => {
   return db.category.findUnique({ where: { slug, enabled: true } });
-}
+});
 
 export async function listGames() {
   return db.game.findMany({
@@ -82,9 +85,9 @@ export async function listGames() {
   });
 }
 
-export async function getGameBySlug(slug: string) {
+export const getGameBySlug = cache(async (slug: string) => {
   return db.game.findUnique({ where: { slug, enabled: true } });
-}
+});
 
 export async function listTags() {
   return db.tag.findMany({
@@ -93,6 +96,6 @@ export async function listTags() {
   });
 }
 
-export async function getTagBySlug(slug: string) {
+export const getTagBySlug = cache(async (slug: string) => {
   return db.tag.findUnique({ where: { slug, enabled: true } });
-}
+});

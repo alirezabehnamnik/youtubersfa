@@ -73,6 +73,53 @@ worth reading before touching auth types again.
    both — convert `Date → ISOString` once, in the Credentials provider's
    `authorize()` return, not later in the `jwt` callback.
 
+## DB-backed metadata routes (`sitemap.ts`, etc.) need `force-dynamic` or the Docker build breaks
+
+`sitemap.js` is treated as a cacheable Route Handler and Next tries to
+**statically prerender it at build time** by default (confirmed in its
+own docs: "cached by default unless it uses a Request-time API or
+dynamic config option"). `src/app/sitemap.ts` queries Prisma directly —
+with no real database reachable during `docker build` (see
+`docker/Dockerfile.web`, which sets a placeholder `DATABASE_URL` since
+the build stage has no DB to talk to), that prerender attempt threw
+`ECONNREFUSED` and failed the entire image build. Fixed with `export
+const dynamic = "force-dynamic";` in `sitemap.ts`, which is also just
+correct behavior anyway — a sitemap backed by live data shouldn't be
+frozen at build time. Verified by running `next build` locally with an
+intentionally unreachable `DATABASE_URL` (not just the real dev DB) and
+confirming `/sitemap.xml` shows as dynamic (`ƒ`) in the build output, not
+static (`○`). **Any future route/page that reads the DB and could
+plausibly be statically generated needs the same check** — this class of
+bug is invisible in `next dev` and only surfaces in `next build`.
+
+## `next build`'s static generation catches real bugs `next dev` never will
+
+Discovered by actually building the production Docker image (not just
+running `next dev` throughout Phases 1–7) — three genuine, unrelated bugs
+surfaced only at `next build` time:
+
+1. `useSearchParams()` used directly in `LocaleSwitcher` and `FilterBar`
+   without a `Suspense` boundary — throws `missing-suspense-with-csr-
+   bailout` during static prerendering. `next dev` never enforces this.
+   Fixed by wrapping both at every call site (`site-header.tsx` for the
+   switcher; the home/`categories`/`games`/`tags` pages for the filter
+   bar).
+2. A missing `Dashboard.tickets` translation key (added the `Tickets`
+   namespace in Phase 7 but never added this specific key the sidebar nav
+   uses) — `next-intl` throws hard (`MISSING_MESSAGE`) during production
+   static generation; in dev it's far more forgiving. A quick Node
+   one-liner diffing the flattened key sets of `en.json`/`fa.json`
+   confirmed this was the only gap and that both files are now identical
+   in shape — worth re-running that check after any future large batch of
+   message-key edits, since dev mode won't catch a drift like this.
+3. The `sitemap.ts` build-time-DB issue above.
+
+**Lesson for future sessions on this project**: periodically run a real
+`next build` (or the Docker build, which exercises the same thing), not
+only `next dev` + `curl`, before considering a phase done — dev mode's
+looser enforcement let all three of these ship unnoticed through several
+phases of otherwise-thorough live verification.
+
 ## Video upload proxies through our server, not a resumable direct upload
 
 `uploadVideo` (`src/server/actions/upload.ts`) is a Server Action that
@@ -122,6 +169,33 @@ those go over Next's internal RSC action-invocation protocol (a
 `Next-Action` header + an encrypted per-build action id), which isn't
 practical to replicate by hand with curl. Mutation code paths still rely on
 typecheck + manual code review, not live execution, in this environment.
+
+## `not-found.tsx` under a dynamic-segment-only layout needs `global-not-found.js` too
+
+This app's only layout is `src/app/[locale]/layout.tsx` — a dynamic
+segment, no static root layout. That means two genuinely different 404
+paths exist and need two different files (both now present):
+
+- **Explicit `notFound()` called from inside app code** (e.g.
+  `channels/[slug]/page.tsx` when the DB lookup misses) renders the
+  themed `src/app/[locale]/not-found.tsx`, nested normally inside
+  `[locale]/layout.tsx` — full theme/RTL/fonts apply. Confirmed via
+  `curl` on `/fa/channels/does-not-exist`.
+- **A URL that doesn't match any route at all** — including an invalid
+  locale segment like `/xx/whatever`, where `[locale]/layout.tsx` itself
+  would have to call `notFound()` but can't even render enough to nest a
+  sibling `not-found.tsx` inside it — bypasses `[locale]/layout.tsx`
+  entirely. Before adding `experimental.globalNotFound: true` +
+  `src/app/global-not-found.tsx`, this fell through to Next's generic
+  unstyled 404. **After** enabling it, this path now applies to *every*
+  genuinely-unmatched route, not just bad locale segments — confirmed
+  `/fa/totally-bogus-route-xyz` (valid locale, no matching page) also
+  renders `global-not-found.tsx`, not the themed one. This is correct and
+  intentional per the Next 16 docs' own description of when to use
+  `global-not-found.js` ("root layout... top-level dynamic segments").
+  `global-not-found.tsx` can't use `next-themes` (it bypasses the
+  provider), so it only follows OS dark-mode preference, not a saved
+  theme — a deliberate, documented gap for a rarely-hit fallback page.
 
 ## `notFound()` returns HTTP 200 when the route segment streams
 
