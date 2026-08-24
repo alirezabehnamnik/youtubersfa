@@ -28,6 +28,29 @@ it, edits are lost) says this explicitly and points at
   `next lint` command is removed — use the `eslint` CLI directly (already
   reflected in `package.json`'s `"lint": "eslint"`).
 
+## zod schemas whose input/output types differ break `useForm<Schema>` + zodResolver
+
+Any zod field where the *input* type differs from the *output* type —
+`z.coerce.number()` (input `unknown`, output `number`) or
+`.default(...)`/`.array().default([])` (input `T | undefined`, output `T`)
+— makes `zodResolver(schema)` produce a `Resolver` that doesn't structurally
+match `useForm<z.infer<typeof schema>>()` (which is the *output* type).
+`@hookform/resolvers` v5 + this zod v4 combination surfaces this as a
+confusing generic-mismatch error on `resolver:` and on `handleSubmit`, not
+on the field itself. Hit twice building `youtuberSchema`
+(`src/lib/validations/admin.ts`): `subscriberCount`/`viewCount` used
+`z.coerce.number()`, `gameIds`/`tagIds` used `.default([])`.
+
+**Fix used**: don't rely on zod to coerce/default form fields whose type
+must round-trip through `useForm`. For numbers, keep the schema as
+`z.number()` and coerce in the DOM instead — `register("field", {
+valueAsNumber: true })`. For arrays, keep the schema as
+`z.array(z.string())` (no `.default`) and always pass an explicit `[]` in
+the component's `defaultValues`. If input/output really must differ,
+the alternative is `useForm<z.input<typeof schema>, any,
+z.output<typeof schema>>()` (three type params on newer
+`@hookform/resolvers`) — not used here, the DOM-coercion route was simpler.
+
 ## Auth.js v5 module augmentation: two non-obvious traps
 
 Documented in `src/types/next-auth.d.ts`. Both wasted real debugging time —
@@ -49,6 +72,41 @@ worth reading before touching auth types again.
    `session` callback fails to typecheck. Fix: keep it `string | null` on
    both — convert `Date → ISOString` once, in the Credentials provider's
    `authorize()` return, not later in the `jwt` callback.
+
+## Verifying auth-gated pages without a browser: mint a real session JWT
+
+No browser automation tool is available in this environment, so `curl`
+alone can only prove logged-out behavior (redirects). To actually load
+`/dashboard/**` or `/admin/**` and confirm they render real DB content (not
+just that route protection redirects correctly), mint a genuine Auth.js
+session token with `next-auth/jwt`'s `encode()` and send it as a cookie:
+
+```js
+// run with: npx tsx <script>.mjs (needs the generated Prisma client, so
+// place/run it at the project root, not an external scratch dir)
+import "dotenv/config";
+import { encode } from "next-auth/jwt";
+// ...load the target User row via Prisma...
+const token = await encode({
+  secret: process.env.AUTH_SECRET,
+  salt: "authjs.session-token", // the cookie name — that's the salt Auth.js v5 uses
+  token: { id, sub: id, name, email, picture: image, username, role, vipRankId, vipExpiresAt },
+});
+```
+
+Then `curl -b "authjs.session-token=$TOKEN" http://localhost:3000/fa/admin`.
+Cookie name is `authjs.session-token` on plain HTTP dev (no `__Secure-`
+prefix — that only applies over HTTPS). The `token` shape must match
+whatever `src/types/next-auth.d.ts` augments onto `JWT`. This proved real
+page rendering (actual seeded titles/emails/roles in the HTML) for every
+`/admin/**` and `/dashboard/**` route during Phase 3 — delete the script
+after use, never commit it, and never commit a minted token.
+
+What this does **not** cover: submitting forms / Server Actions, since
+those go over Next's internal RSC action-invocation protocol (a
+`Next-Action` header + an encrypted per-build action id), which isn't
+practical to replicate by hand with curl. Mutation code paths still rely on
+typecheck + manual code review, not live execution, in this environment.
 
 ## `notFound()` returns HTTP 200 when the route segment streams
 

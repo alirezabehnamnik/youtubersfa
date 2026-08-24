@@ -45,6 +45,41 @@
   are confirmed; the interactive form submission path is not
   independently browser-tested. Flagged to the user.
 
+### Phase 3 (Admin panel core) — done
+
+- `src/server/require-admin.ts` — defense-in-depth role check for Server
+  Actions (proxy.ts protects pages, not actions, which are directly
+  callable). `src/server/audit.ts` — `logAudit()`, called from every admin
+  mutation.
+- CRUD: `admin/categories`, `admin/games`, `admin/tags` (list + dialog
+  create/edit, `CategoryManager` + shared `SimpleTaxonomyManager` for the
+  two identical-shape entities), `admin/youtubers` (full page-based
+  create/edit — slug/title/channelId/avatar/description/counts/category/
+  region/social links/games+tags checkboxes/flags).
+- `admin/requests` — moderation list with approve/reject.
+  **Approve auto-creates a `Youtuber` row** (slug from the submitted
+  URL/ID, `enabled: false` as a placeholder until an admin fills in real
+  data or Phase 6 sync populates it) and requires the request to already
+  have a category (blocks with `admin.requestNeedsCategory` otherwise).
+- `admin/users` — role management, with real guardrails: only a
+  `SUPERADMIN` can grant `SUPERADMIN`, and a user can't change their own
+  role (both self-lockout and privilege-escalation prevention).
+- `admin/audit-log` — read-only list of everything the above wrote.
+- **Real verification, not just typecheck**: no browser tool is available,
+  so route-protection was checked via `curl` redirects (as in Phase 2) —
+  but this time I went further and minted a genuine Auth.js session JWT
+  with `next-auth/jwt`'s `encode()` (technique now documented in
+  `memory/gotchas.md`) to actually load every `/admin/**` page as the
+  seeded SUPERADMIN and confirm real seeded data renders (channel titles,
+  category names, user emails/roles) — not just that the page returns 200.
+  Server Action *submissions* still aren't exercised this way (Next's RSC
+  action protocol isn't practical to hand-replicate with curl) — that gap
+  is still open, same as Phase 2's forms.
+- Two real zod/react-hook-form typing bugs caught by `tsc`, not eyeballing
+  — see `memory/gotchas.md`: `z.coerce.number()` and `.default([])` both
+  break `zodResolver` + `useForm<Schema>` because they make the schema's
+  input and output types diverge.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/
