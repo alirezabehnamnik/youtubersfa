@@ -10,6 +10,9 @@ import {
   Users,
   ScrollText,
   Crown,
+  Store,
+  Layers,
+  Package,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -23,6 +26,9 @@ const ITEMS = [
   { href: "/admin/tags" as const, icon: Tags, key: "tags" },
   { href: "/admin/requests" as const, icon: Inbox, key: "requests" },
   { href: "/admin/vip-ranks" as const, icon: Crown, key: "vipRanks" },
+  { href: "/admin/shop/categories" as const, icon: Store, key: "shopCategories" },
+  { href: "/admin/shop/sub-categories" as const, icon: Layers, key: "shopSubCategories" },
+  { href: "/admin/shop/products" as const, icon: Package, key: "shopProducts" },
   { href: "/admin/users" as const, icon: Users, key: "users" },
   { href: "/admin/audit-log" as const, icon: ScrollText, key: "auditLog" },
 ];

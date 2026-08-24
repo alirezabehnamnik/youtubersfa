@@ -16,6 +16,18 @@ export function SiteHeader() {
         </Link>
         <div className="flex items-center gap-2">
           <Link
+            href="/vip"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            {t("vip")}
+          </Link>
+          <Link
+            href="/shop"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            {t("shop")}
+          </Link>
+          <Link
             href="/requests/new"
             className={buttonVariants({ variant: "ghost", size: "sm" })}
           >

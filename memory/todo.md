@@ -122,6 +122,45 @@
   `YOUTUBE_OAUTH_CLIENT_ID/SECRET` to test further, which aren't
   configured in this dev environment.
 
+### Phase 5 (Payments: VIP + shop) — done
+
+- `src/server/payments/zarinpal.ts` — raw REST client (no npm wrapper, per
+  the plan), Payment API v4, sandbox/live toggled by `ZARINPAL_SANDBOX`.
+  Amount is in Toman throughout.
+- `src/server/payments/service.ts` — the one `PaymentService` both VIP and
+  shop go through: `createVipPayment`/`createShopPayment` always compute
+  the amount server-side from the `VipRank`/`ShopOrder` row (**the direct
+  fix for the old app's hardcoded-charge-amount bug** — client never sends
+  a price), `verifyAndFulfillPayment` is idempotent on `status ===
+  "VERIFIED"` (safe against double callback hits) and, in one transaction,
+  marks the payment verified then fulfills it: VIP extends
+  `vipExpiresAt` from `max(now, existing expiry)` by 1 or 3 months; shop
+  decrements inventory with a `WHERE inventory >= quantity` floor-checked
+  `updateMany` (never goes negative under concurrent checkouts) and marks
+  the order `FULFILLED` (or leaves it `PAID` if inventory ran out between
+  order and payment).
+- `/api/payments/callback` — reads Zarinpal's `Authority`/`Status` query
+  params, handles the cancelled-by-user case before calling verify,
+  redirects to `dashboard` (VIP) or `shop/orders` (shop) with a
+  `?payment=success|error|cancelled` flag. **This actually verifies with
+  Zarinpal and fulfills** — the old app's callback was a `dd()` stub.
+- VIP store (`/vip`) with 1-/3-month purchase buttons; shop storefront
+  (`/shop` → category → subcategory → product) with a checkout form;
+  `/shop/orders` (order history + payment-result banner). Feature/option
+  selection (`ShopProductFeature`/`ShopFeatureOption`) is **display-only**
+  in this pass, not selectable at checkout — a deliberate scope cut, not
+  an oversight.
+- Admin CRUD for shop categories, subcategories, and products (was
+  entirely missing in the old admin panel — "full schema, zero checkout
+  code").
+- Verified with `curl`: VIP store renders real seeded ranks (both locales
+  and prices), admin shop pages all load, and the payment callback route
+  degrades gracefully (redirects with the right status flag) for a
+  missing authority and a cancelled/NOK status — without a real
+  `ZARINPAL_MERCHANT_ID` the live request/verify calls themselves can't
+  be exercised end-to-end in this environment (same category of gap as
+  Google OAuth in Phase 4).
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/

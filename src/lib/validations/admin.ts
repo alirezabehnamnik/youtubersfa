@@ -61,6 +61,37 @@ export const vipRankSchema = z.object({
 });
 export type VipRankInput = z.infer<typeof vipRankSchema>;
 
+export const shopCategorySchema = z.object({
+  id: z.string().optional(),
+  slug: z.string().trim().regex(slugPattern, "admin.slugInvalid"),
+  name: z.string().trim().min(1).max(80),
+  enabled: z.boolean(),
+});
+export type ShopCategoryInput = z.infer<typeof shopCategorySchema>;
+
+export const shopSubCategorySchema = z.object({
+  id: z.string().optional(),
+  slug: z.string().trim().regex(slugPattern, "admin.slugInvalid"),
+  name: z.string().trim().min(1).max(80),
+  categoryId: z.string().min(1, "admin.categoryRequired"),
+  enabled: z.boolean(),
+});
+export type ShopSubCategoryInput = z.infer<typeof shopSubCategorySchema>;
+
+export const shopProductSchema = z.object({
+  id: z.string().optional(),
+  slug: z.string().trim().regex(slugPattern, "admin.slugInvalid"),
+  name: z.string().trim().min(1).max(160),
+  code: z.string().trim().min(1).max(40),
+  inventory: z.number().int().min(0),
+  price: z.number().int().min(0),
+  description: z.string().trim().max(2000).optional().or(z.literal("")),
+  minimumQty: z.number().int().min(1),
+  subCategoryId: z.string().min(1, "admin.subCategoryRequired"),
+  enabled: z.boolean(),
+});
+export type ShopProductInput = z.infer<typeof shopProductSchema>;
+
 export const rejectRequestSchema = z.object({
   id: z.string().min(1),
   reason: z.string().trim().max(500).optional(),

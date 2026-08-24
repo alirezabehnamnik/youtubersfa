@@ -11,7 +11,9 @@
     "favorites": "Favorites",
     "tickets": "Support",
     "profile": "Profile",
-    "submitChannel": "Submit a channel"
+    "submitChannel": "Submit a channel",
+    "vip": "VIP",
+    "shop": "Shop"
   },
   "Directory": {
     "title": "YoutubersFa",
@@ -118,6 +120,47 @@
     "vipRequired": "Video uploads are a VIP feature — purchase a VIP plan to unlock this.",
     "date": "Date"
   },
+  "Vip": {
+    "title": "VIP plans",
+    "subtitle": "Unlock video uploads and more with a VIP plan",
+    "unlimitedUploads": "Unlimited uploads",
+    "uploadsPerMonth": "{count} uploads",
+    "toman": "Toman",
+    "perMonth": "month",
+    "per3Months": "3 months",
+    "buy1Month": "Buy 1 month",
+    "buy3Month": "Buy 3 months"
+  },
+  "Shop": {
+    "title": "Shop",
+    "toman": "Toman",
+    "outOfStock": "Out of stock",
+    "inStock": "{count} in stock",
+    "quantity": "Quantity",
+    "buyNow": "Buy now",
+    "myOrders": "My orders",
+    "orderCode": "Order",
+    "product": "Product",
+    "total": "Total",
+    "status": "Status",
+    "orderStatusPENDING": "Pending",
+    "orderStatusPAID": "Paid",
+    "orderStatusFULFILLED": "Fulfilled",
+    "orderStatusCANCELLED": "Cancelled",
+    "paymentSuccess": "Payment successful — thank you for your order!",
+    "paymentError": "Payment failed. Please try again."
+  },
+  "payments": {
+    "loginRequired": "Please log in first.",
+    "invalidVipRank": "This VIP plan is no longer available.",
+    "invalidOrder": "This order is no longer available.",
+    "invalidQuantity": "Please enter a valid quantity.",
+    "belowMinimumQty": "Quantity is below the minimum for this product.",
+    "outOfStock": "This product is out of stock.",
+    "gatewayError": "Couldn't reach the payment gateway. Please try again.",
+    "notFound": "Payment not found.",
+    "verificationFailed": "Payment verification failed."
+  },
   "upload": {
     "loginRequired": "Please log in first.",
     "invalidTitle": "Please enter a title (max 100 characters).",
@@ -205,7 +248,16 @@
     "uploadQuota": "Upload quota",
     "price1Month": "1-month price",
     "price3Month": "3-month price",
-    "unlimited": "Unlimited"
+    "unlimited": "Unlimited",
+    "shopCategories": "Shop categories",
+    "shopSubCategories": "Shop subcategories",
+    "shopProducts": "Shop products",
+    "productCode": "Product code",
+    "subCategory": "Subcategory",
+    "subCategoryRequired": "Subcategory is required.",
+    "price": "Price",
+    "inventory": "Inventory",
+    "minimumQty": "Minimum quantity"
   },
   "Channel": {
     "subscribers": "Subscribers",

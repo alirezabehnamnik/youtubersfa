@@ -11,7 +11,9 @@
     "favorites": "علاقه‌مندی‌ها",
     "tickets": "پشتیبانی",
     "profile": "پروفایل",
-    "submitChannel": "ثبت کانال"
+    "submitChannel": "ثبت کانال",
+    "vip": "VIP",
+    "shop": "فروشگاه"
   },
   "Directory": {
     "title": "یوتیوبرزفا",
@@ -118,6 +120,47 @@
     "vipRequired": "آپلود ویدیو یک ویژگی VIP است — برای استفاده، یک طرح VIP خریداری کنید.",
     "date": "تاریخ"
   },
+  "Vip": {
+    "title": "طرح‌های VIP",
+    "subtitle": "با خرید طرح VIP قابلیت آپلود ویدیو و امکانات بیشتر را فعال کنید",
+    "unlimitedUploads": "آپلود نامحدود",
+    "uploadsPerMonth": "{count} آپلود",
+    "toman": "تومان",
+    "perMonth": "ماه",
+    "per3Months": "۳ ماه",
+    "buy1Month": "خرید ۱ ماهه",
+    "buy3Month": "خرید ۳ ماهه"
+  },
+  "Shop": {
+    "title": "فروشگاه",
+    "toman": "تومان",
+    "outOfStock": "ناموجود",
+    "inStock": "{count} عدد موجود",
+    "quantity": "تعداد",
+    "buyNow": "خرید",
+    "myOrders": "سفارش‌های من",
+    "orderCode": "سفارش",
+    "product": "محصول",
+    "total": "مجموع",
+    "status": "وضعیت",
+    "orderStatusPENDING": "در انتظار",
+    "orderStatusPAID": "پرداخت شده",
+    "orderStatusFULFILLED": "تکمیل شده",
+    "orderStatusCANCELLED": "لغو شده",
+    "paymentSuccess": "پرداخت موفق بود — از خرید شما متشکریم!",
+    "paymentError": "پرداخت ناموفق بود. دوباره تلاش کنید."
+  },
+  "payments": {
+    "loginRequired": "لطفاً ابتدا وارد شوید.",
+    "invalidVipRank": "این طرح VIP دیگر در دسترس نیست.",
+    "invalidOrder": "این سفارش دیگر در دسترس نیست.",
+    "invalidQuantity": "لطفاً تعداد معتبری وارد کنید.",
+    "belowMinimumQty": "تعداد کمتر از حداقل مجاز برای این محصول است.",
+    "outOfStock": "این محصول ناموجود است.",
+    "gatewayError": "اتصال به درگاه پرداخت ناموفق بود. دوباره تلاش کنید.",
+    "notFound": "پرداخت یافت نشد.",
+    "verificationFailed": "تأیید پرداخت ناموفق بود."
+  },
   "upload": {
     "loginRequired": "لطفاً ابتدا وارد شوید.",
     "invalidTitle": "لطفاً یک عنوان وارد کنید (حداکثر ۱۰۰ کاراکتر).",
@@ -205,7 +248,16 @@
     "uploadQuota": "سقف آپلود",
     "price1Month": "قیمت ۱ ماهه",
     "price3Month": "قیمت ۳ ماهه",
-    "unlimited": "نامحدود"
+    "unlimited": "نامحدود",
+    "shopCategories": "دسته‌بندی‌های فروشگاه",
+    "shopSubCategories": "زیردسته‌های فروشگاه",
+    "shopProducts": "محصولات فروشگاه",
+    "productCode": "کد محصول",
+    "subCategory": "زیردسته",
+    "subCategoryRequired": "زیردسته الزامی است.",
+    "price": "قیمت",
+    "inventory": "موجودی",
+    "minimumQty": "حداقل تعداد"
   },
   "Channel": {
     "subscribers": "دنبال‌کننده",
