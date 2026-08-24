@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { UserNav } from "@/components/user-nav";
+import { buttonVariants } from "@/components/ui/button";
 
 export function SiteHeader() {
   const t = useTranslations("Nav");
@@ -13,8 +15,15 @@ export function SiteHeader() {
           {t("brand")}
         </Link>
         <div className="flex items-center gap-2">
+          <Link
+            href="/requests/new"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            {t("submitChannel")}
+          </Link>
           <LocaleSwitcher />
           <ThemeToggle />
+          <UserNav />
         </div>
       </div>
     </header>

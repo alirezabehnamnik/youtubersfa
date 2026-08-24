@@ -28,6 +28,28 @@ it, edits are lost) says this explicitly and points at
   `next lint` command is removed — use the `eslint` CLI directly (already
   reflected in `package.json`'s `"lint": "eslint"`).
 
+## Auth.js v5 module augmentation: two non-obvious traps
+
+Documented in `src/types/next-auth.d.ts`. Both wasted real debugging time —
+worth reading before touching auth types again.
+
+1. **`declare module "next-auth/jwt"` alone doesn't work.** That module
+   re-exports `JWT` from `@auth/core/jwt` via `export *`, and TypeScript's
+   declaration merging doesn't reliably follow that re-export — augmented
+   fields showed up as `unknown` inside the `jwt` callback. Fix: also
+   `declare module "@auth/core/jwt"` with the same fields (the real
+   declaration site).
+2. **Custom fields must have the *same type* on `User` and `Session.user`
+   if the names match** (we hit this with `vipExpiresAt`). The core
+   `session` callback's param type is an intersection of the JWT-strategy
+   and database-strategy overloads, which pulls in `AdapterUser` (it
+   `extends User`) alongside `Session`. If `User.vipExpiresAt` is `Date`
+   but `Session.user.vipExpiresAt` is `string`, the intersection produces
+   an uninhabitable `Date & string` type and every assignment in the
+   `session` callback fails to typecheck. Fix: keep it `string | null` on
+   both — convert `Date → ISOString` once, in the Credentials provider's
+   `authorize()` return, not later in the `jwt` callback.
+
 ## `notFound()` returns HTTP 200 when the route segment streams
 
 Any route with a `loading.tsx` sibling (or that suspends under a `Suspense`

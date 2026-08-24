@@ -1,5 +1,50 @@
 # Todo / Session Log
 
+### Phase 2 (Auth + user features) — done
+
+- `src/server/auth.ts` — Auth.js v5, Credentials (bcrypt) + Google
+  providers, JWT sessions carrying `role`/`vipRankId`/`vipExpiresAt`,
+  Prisma adapter. **Two non-obvious TS-augmentation traps hit and fixed —
+  see `memory/gotchas.md`** before touching `src/types/next-auth.d.ts`
+  again: (1) `next-auth/jwt` augmentation alone doesn't merge, must also
+  augment `@auth/core/jwt`; (2) `User.vipExpiresAt` and
+  `Session.user.vipExpiresAt` must be the *same type* (`string | null`,
+  not `Date`) or the core `session` callback's param type collapses into
+  an uninhabitable `Date & string`.
+- `src/proxy.ts` rewritten to wrap `auth()`: redirects `/dashboard/**` to
+  `/{locale}/login?callbackUrl=...` when signed out, `/admin/**` further
+  requires `ADMIN`/`SUPERADMIN` — verified with `curl` (307 redirects with
+  the right target, correct locale prefix).
+- `src/server/actions/auth.ts` (register/login/forgot/reset/sign-out),
+  `src/server/actions/interactions.ts` (favorite toggle, rating
+  up/down — denormalized `Youtuber.ratingUpCount/DownCount` kept in sync
+  transactionally), `src/server/actions/profile.ts`,
+  `src/server/actions/channel-request.ts`.
+- `src/server/email/{client,templates}.ts` — nodemailer wrapper that
+  no-ops with a console log when `SMTP_HOST` is unset (dev-friendly);
+  never pass `raw` to `sendMail` (see the nodemailer CVE note in
+  gotchas.md).
+- `src/lib/recaptcha.ts` — server-side verify, skips (returns true) when
+  `RECAPTCHA_SECRET_KEY` is unset; `src/components/recaptcha.tsx` —
+  client widget that renders nothing when `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`
+  is unset. Both keys empty in dev `.env` by design — forms work without
+  live keys, enforce for real once keys are set.
+- `src/lib/rate-limit.ts` — process-local sliding-window limiter (fine for
+  single-instance; swap for Redis if this ever scales out).
+- Pages: `(auth)/{login,register,forgot-password,reset-password}`,
+  `dashboard/{page,favorites,profile}` + `dashboard/layout.tsx` (sidebar
+  nav), `requests/new`. `site-header.tsx` now renders `UserNav` (avatar
+  dropdown when signed in, login/register links otherwise) and a
+  "submit a channel" link.
+- Channel detail page now has working favorite/rating buttons
+  (`ChannelActions`, client component, optimistic local state).
+- **Known limitation**: no browser automation tool is available in this
+  environment, so the auth *forms* (actually submitting login/register/
+  reset) were verified by typecheck + route/redirect behavior via `curl`,
+  not by driving a real browser. Routing, protection, and page rendering
+  are confirmed; the interactive form submission path is not
+  independently browser-tested. Flagged to the user.
+
 ## Session 3 — 2026-08-24, user requested full 0→100% build
 
 User asked to finish all 8 phases straight through, then re-serve/commit/

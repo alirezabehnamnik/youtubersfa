@@ -7,7 +7,10 @@ import { getYoutuberBySlug } from "@/server/queries/youtubers";
 import { ActivityList } from "@/components/channels/activity-list";
 import { SocialLinks } from "@/components/channels/social-links";
 import { GrowthChart } from "@/components/channels/growth-chart";
+import { ChannelActions } from "@/components/channels/channel-actions";
 import { formatCompactNumber } from "@/lib/format";
+import { auth } from "@/server/auth";
+import { db } from "@/server/db";
 
 export default async function ChannelPage({
   params,
@@ -17,6 +20,22 @@ export default async function ChannelPage({
 
   const youtuber = await getYoutuberBySlug(slug);
   if (!youtuber) notFound();
+
+  const session = await auth();
+  const [favorite, rating] = session?.user
+    ? await Promise.all([
+        db.favorite.findUnique({
+          where: {
+            userId_youtuberId: { userId: session.user.id, youtuberId: youtuber.id },
+          },
+        }),
+        db.rating.findUnique({
+          where: {
+            userId_youtuberId: { userId: session.user.id, youtuberId: youtuber.id },
+          },
+        }),
+      ])
+    : [null, null];
 
   const t = await getTranslations("Channel");
   const currentLocale = await getLocale();
@@ -58,6 +77,14 @@ export default async function ChannelPage({
             </p>
           ) : null}
           <SocialLinks youtuber={youtuber} />
+          <ChannelActions
+            youtuberId={youtuber.id}
+            isLoggedIn={Boolean(session?.user)}
+            initialFavorited={Boolean(favorite)}
+            initialRating={rating?.value ?? null}
+            ratingUpCount={youtuber.ratingUpCount}
+            ratingDownCount={youtuber.ratingDownCount}
+          />
         </div>
       </div>
 
