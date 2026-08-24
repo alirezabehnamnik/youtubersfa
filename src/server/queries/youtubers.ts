@@ -21,14 +21,31 @@ function buildOrderBy(
 }
 
 export async function listYoutubers(params: DirectorySearchParams) {
+  const subscriberCount: Prisma.IntFilter = {};
+  if (params.minSubs !== undefined) subscriberCount.gte = params.minSubs;
+  if (params.maxSubs !== undefined) subscriberCount.lte = params.maxSubs;
+
+  const viewCount: Prisma.BigIntFilter = {};
+  if (params.minViews !== undefined) viewCount.gte = BigInt(params.minViews);
+  if (params.maxViews !== undefined) viewCount.lte = BigInt(params.maxViews);
+
   const where: Prisma.YoutuberWhereInput = {
     enabled: true,
     ...(params.q
       ? { title: { contains: params.q, mode: "insensitive" } }
       : {}),
     ...(params.category ? { category: { slug: params.category } } : {}),
-    ...(params.game ? { games: { some: { game: { slug: params.game } } } } : {}),
-    ...(params.tag ? { tags: { some: { tag: { slug: params.tag } } } } : {}),
+    ...(params.game
+      ? { games: { some: { game: { slug: { in: params.game.split(",") } } } } }
+      : {}),
+    ...(params.tag
+      ? { tags: { some: { tag: { slug: { in: params.tag.split(",") } } } } }
+      : {}),
+    ...(params.region ? { region: params.region } : {}),
+    ...(params.vip ? { isVip: true } : {}),
+    ...(params.top ? { isTop: true } : {}),
+    ...(Object.keys(subscriberCount).length ? { subscriberCount } : {}),
+    ...(Object.keys(viewCount).length ? { viewCount } : {}),
   };
 
   const skip = (params.page - 1) * DIRECTORY_PAGE_SIZE;
@@ -39,7 +56,7 @@ export async function listYoutubers(params: DirectorySearchParams) {
       orderBy: buildOrderBy(params.sort),
       skip,
       take: DIRECTORY_PAGE_SIZE,
-      include: { category: true },
+      include: { category: true, tags: { include: { tag: true } } },
     }),
     db.youtuber.count({ where }),
   ]);

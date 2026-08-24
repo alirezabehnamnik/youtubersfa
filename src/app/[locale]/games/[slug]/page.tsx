@@ -38,6 +38,13 @@ export default async function GamePage({
     q: firstValue(rawParams.q),
     category: firstValue(rawParams.category),
     tag: firstValue(rawParams.tag),
+    region: firstValue(rawParams.region),
+    vip: firstValue(rawParams.vip),
+    top: firstValue(rawParams.top),
+    minSubs: firstValue(rawParams.minSubs),
+    maxSubs: firstValue(rawParams.maxSubs),
+    minViews: firstValue(rawParams.minViews),
+    maxViews: firstValue(rawParams.maxViews),
     sort: firstValue(rawParams.sort),
     page: firstValue(rawParams.page),
   });

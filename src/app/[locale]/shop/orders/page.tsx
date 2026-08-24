@@ -60,8 +60,9 @@ export default async function ShopOrdersPage({
               <TableCell className="font-mono text-xs">{order.code}</TableCell>
               <TableCell>{order.product.name}</TableCell>
               <TableCell>{order.quantity}</TableCell>
-              <TableCell className="tabular-stat">
-                {order.totalPrice.toLocaleString()} {t("toman")}
+              <TableCell>
+                <span className="tabular-stat">{order.totalPrice.toLocaleString()}</span>{" "}
+                {t("toman")}
               </TableCell>
               <TableCell>
                 <StatusBadge tone={ORDER_STATUS_TONE[order.status]}>

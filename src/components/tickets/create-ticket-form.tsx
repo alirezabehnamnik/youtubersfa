@@ -59,7 +59,11 @@ export function CreateTicketForm({
           control={control}
           name="departmentId"
           render={({ field }) => (
-            <Select value={field.value} onValueChange={field.onChange}>
+            <Select
+              items={Object.fromEntries(departments.map((d) => [d.id, d.name]))}
+              value={field.value}
+              onValueChange={field.onChange}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder={t("department")} />
               </SelectTrigger>

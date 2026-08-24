@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { AdvancedFilterSheet } from "@/components/channels/advanced-filter-sheet";
 import { cn } from "@/lib/utils";
 import type { DirectorySort } from "@/lib/validations/directory";
 
@@ -82,6 +83,10 @@ export function FilterBar({
 
       {hide.includes("category") ? null : (
       <Select
+        items={{
+          [ALL]: t("allCategories"),
+          ...Object.fromEntries(categories.map((c) => [c.slug, c.label])),
+        }}
         value={searchParams.get("category") ?? ALL}
         onValueChange={(value) => updateParams({ category: value })}
       >
@@ -106,6 +111,10 @@ export function FilterBar({
 
       {hide.includes("game") ? null : (
       <Select
+        items={{
+          [ALL]: t("allGames"),
+          ...Object.fromEntries(games.map((g) => [g.slug, g.label])),
+        }}
         value={searchParams.get("game") ?? ALL}
         onValueChange={(value) => updateParams({ game: value })}
       >
@@ -130,6 +139,10 @@ export function FilterBar({
 
       {hide.includes("tag") ? null : (
       <Select
+        items={{
+          [ALL]: t("allTags"),
+          ...Object.fromEntries(tags.map((tg) => [tg.slug, tg.label])),
+        }}
         value={searchParams.get("tag") ?? ALL}
         onValueChange={(value) => updateParams({ tag: value })}
       >
@@ -153,6 +166,11 @@ export function FilterBar({
       )}
 
       <Select
+        items={{
+          top: t("sortTop"),
+          subscribers: t("sortSubscribers"),
+          newest: t("sortNewest"),
+        }}
         value={(searchParams.get("sort") as DirectorySort) ?? "top"}
         onValueChange={(value) => updateParams({ sort: value })}
       >
@@ -165,6 +183,14 @@ export function FilterBar({
           <SelectItem value="newest">{t("sortNewest")}</SelectItem>
         </SelectContent>
       </Select>
+
+      <AdvancedFilterSheet
+        games={games}
+        tags={tags}
+        hide={hide.filter((h): h is "game" | "tag" => h !== "category")}
+        searchParams={searchParams}
+        updateParams={updateParams}
+      />
     </div>
   );
 }

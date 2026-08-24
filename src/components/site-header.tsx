@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
-import { Menu } from "lucide-react";
+import { Home, Menu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
@@ -45,6 +45,12 @@ export function SiteHeader() {
                 <SheetTitle>{t("brand")}</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1">
+                <SheetClose
+                  render={<Link href="/" />}
+                  className={cn(buttonVariants({ variant: "ghost" }), "h-10 justify-start")}
+                >
+                  {t("home")}
+                </SheetClose>
                 {NAV_LINKS.map((link) => (
                   <SheetClose
                     key={link.href}
@@ -60,6 +66,13 @@ export function SiteHeader() {
               </nav>
             </SheetContent>
           </Sheet>
+          <Link
+            href="/"
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
+          >
+            <Home className="size-5" />
+            <span className="sr-only">{t("home")}</span>
+          </Link>
           <Link href="/" className="font-heading text-lg font-semibold">
             {t("brand")}
           </Link>

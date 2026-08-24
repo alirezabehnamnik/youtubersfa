@@ -15,7 +15,9 @@ export default async function FavoritesPage({
   const favorites = await db.favorite.findMany({
     where: { userId: session!.user.id },
     orderBy: { createdAt: "desc" },
-    include: { youtuber: { include: { category: true } } },
+    include: {
+      youtuber: { include: { category: true, tags: { include: { tag: true } } } },
+    },
   });
 
   return (

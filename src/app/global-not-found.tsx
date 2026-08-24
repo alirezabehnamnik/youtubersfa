@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Inter, Vazirmatn } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const vazirmatn = Vazirmatn({ variable: "--font-vazirmatn", subsets: ["arabic"] });
 
 export const metadata = {
   title: "Not Found | YoutubersFa",
@@ -19,7 +18,7 @@ export const metadata = {
 // acceptable gap for a rarely-hit fallback.
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${inter.variable} ${vazirmatn.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body
         style={{
           minHeight: "100vh",

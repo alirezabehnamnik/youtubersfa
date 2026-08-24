@@ -142,7 +142,11 @@ export function YoutuberForm({
               control={control}
               name="categoryId"
               render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
+                <Select
+                  items={Object.fromEntries(categories.map((c) => [c.id, c.label]))}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder={t("category")} />
                   </SelectTrigger>
@@ -168,7 +172,11 @@ export function YoutuberForm({
               control={control}
               name="region"
               render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
+                <Select
+                  items={{ IRAN: t("regionIran"), GLOBAL: t("regionGlobal") }}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
                   <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>

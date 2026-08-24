@@ -90,7 +90,11 @@ export function ShopProductForm({
               control={control}
               name="subCategoryId"
               render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
+                <Select
+                  items={Object.fromEntries(subCategories.map((s) => [s.id, s.label]))}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder={t("subCategory")} />
                   </SelectTrigger>

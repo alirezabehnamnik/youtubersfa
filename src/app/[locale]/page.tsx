@@ -26,6 +26,13 @@ export default async function HomePage({
     category: firstValue(rawParams.category),
     game: firstValue(rawParams.game),
     tag: firstValue(rawParams.tag),
+    region: firstValue(rawParams.region),
+    vip: firstValue(rawParams.vip),
+    top: firstValue(rawParams.top),
+    minSubs: firstValue(rawParams.minSubs),
+    maxSubs: firstValue(rawParams.maxSubs),
+    minViews: firstValue(rawParams.minViews),
+    maxViews: firstValue(rawParams.maxViews),
     sort: firstValue(rawParams.sort),
     page: firstValue(rawParams.page),
   });

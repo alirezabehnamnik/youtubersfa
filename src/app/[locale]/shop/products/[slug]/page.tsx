@@ -50,8 +50,8 @@ export default async function ShopProductPage({
       ) : null}
 
       <div className="flex items-center justify-between rounded-lg border p-4">
-        <span className="tabular-stat text-xl font-semibold text-primary">
-          {product.price.toLocaleString()} {t("toman")}
+        <span className="text-xl font-semibold text-primary">
+          <span className="tabular-stat">{product.price.toLocaleString()}</span> {t("toman")}
         </span>
         {product.inventory <= 0 ? (
           <StatusBadge tone="destructive">{t("outOfStock")}</StatusBadge>

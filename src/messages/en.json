@@ -11,6 +11,7 @@
   },
   "Nav": {
     "brand": "YoutubersFa",
+    "home": "Home",
     "directory": "Directory",
     "categories": "Categories",
     "dashboard": "Dashboard",
@@ -45,7 +46,20 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {pageCount}",
-    "pagination": "Pagination"
+    "pagination": "Pagination",
+    "advancedFilters": "Filters",
+    "subscribers": "Subscribers",
+    "views": "Views",
+    "min": "Min",
+    "max": "Max",
+    "region": "Region",
+    "allRegions": "All regions",
+    "regionIran": "Iran",
+    "regionGlobal": "Global",
+    "vipOnly": "VIP only",
+    "topOnly": "Top only",
+    "apply": "Apply",
+    "reset": "Reset"
   },
   "Auth": {
     "loginTitle": "Log in",
@@ -330,5 +344,25 @@
     "range90d": "90D",
     "range1y": "1Y",
     "rangeAll": "All"
+  },
+  "Footer": {
+    "copyright": "© {year} YoutubersFa. All rights reserved.",
+    "about": "About us",
+    "contact": "Contact us"
+  },
+  "About": {
+    "title": "About YoutubersFa",
+    "subtitle": "A directory of Persian-speaking YouTube creators",
+    "body1": "YoutubersFa is a directory built to help viewers discover Persian-speaking YouTube creators across every category — gaming, tech, comedy, education, and more — and to help those creators reach a wider audience.",
+    "body2": "Every channel listed here is tracked over time: subscriber and view counts, recent uploads, and growth trends are kept up to date automatically, so you're always looking at current numbers, not a stale snapshot.",
+    "body3": "Creators can claim their channel, connect their YouTube account, and unlock extra visibility through a VIP plan. Viewers can favorite channels, rate them, and help the community find the best creators faster."
+  },
+  "Contact": {
+    "title": "Contact us",
+    "subtitle": "Reach out through any of the channels below.",
+    "telegram": "Telegram",
+    "discord": "Discord",
+    "email": "Email",
+    "unavailable": "Contact links haven't been configured yet."
   }
 }

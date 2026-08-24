@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/vazirmatn";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -64,6 +65,7 @@
 
 :root {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-vazirmatn: "Vazirmatn Variable";
   --background: oklch(0.985 0.002 286);
   --foreground: oklch(0.205 0.004 286);
   --card: oklch(1 0 0);

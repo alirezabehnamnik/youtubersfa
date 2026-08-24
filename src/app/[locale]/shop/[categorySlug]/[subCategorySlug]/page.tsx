@@ -30,8 +30,9 @@ export default async function ShopSubCategoryPage({
           >
             <h3 className="font-heading font-semibold">{product.name}</h3>
             <div className="mt-auto flex items-center justify-between">
-              <span className="tabular-stat font-semibold text-primary">
-                {product.price.toLocaleString()} {t("toman")}
+              <span className="font-semibold text-primary">
+                <span className="tabular-stat">{product.price.toLocaleString()}</span>{" "}
+                {t("toman")}
               </span>
               {product.inventory <= 0 ? (
                 <StatusBadge tone="destructive">{t("outOfStock")}</StatusBadge>

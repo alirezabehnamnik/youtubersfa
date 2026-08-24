@@ -1,10 +1,7 @@
 import { useTranslations } from "next-intl";
 import { SearchX } from "lucide-react";
-import { YoutuberCard } from "@/components/channels/youtuber-card";
+import { YoutuberCard, type YoutuberCardData } from "@/components/channels/youtuber-card";
 import { EmptyState } from "@/components/ui/empty-state";
-import type { Category, Youtuber } from "@/generated/prisma/client";
-
-type YoutuberCardData = Youtuber & { category: Category };
 
 export function YoutuberGrid({ items }: { items: YoutuberCardData[] }) {
   const t = useTranslations("Directory");

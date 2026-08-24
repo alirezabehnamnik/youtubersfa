@@ -63,7 +63,7 @@ export function GrowthChart({
         <div className="flex flex-col gap-0.5">
           <h2 className="text-sm font-medium text-muted-foreground">{t("growth")}</h2>
           <div className="flex items-baseline gap-2">
-            <span className="tabular-stat font-heading text-2xl font-semibold">
+            <span className="font-heading text-2xl font-semibold">
               {formatCompactNumber(current, locale)}
             </span>
             <span
