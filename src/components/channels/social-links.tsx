@@ -1,4 +1,4 @@
-import { Radio, Link2, Camera, AtSign } from "lucide-react";
+import { Radio, Play, Camera, ExternalLink } from "lucide-react";
 import { TrackedLink } from "@/components/channels/tracked-link";
 import { buttonVariants } from "@/components/ui/button";
 import type { Youtuber } from "@/generated/prisma/client";
@@ -10,9 +10,9 @@ const LINKS: {
   label: string;
 }[] = [
   { key: "twitchUrl", type: "TWITCH", icon: Radio, label: "Twitch" },
-  { key: "aparatUrl", type: "APARAT", icon: Link2, label: "Aparat" },
+  { key: "aparatUrl", type: "APARAT", icon: Play, label: "Aparat" },
   { key: "instagramUrl", type: "INSTAGRAM", icon: Camera, label: "Instagram" },
-  { key: "twitterUrl", type: "TWITTER", icon: AtSign, label: "Twitter" },
+  { key: "twitterUrl", type: "TWITTER", icon: ExternalLink, label: "Twitter" },
 ];
 
 export function SocialLinks({ youtuber }: { youtuber: Youtuber }) {

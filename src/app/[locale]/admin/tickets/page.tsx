@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { TICKET_STATUS_TONE } from "@/lib/status-tones";
 import {
   Table,
   TableBody,
@@ -48,7 +49,9 @@ export default async function AdminTicketsPage({
               <TableCell>{ticket.department.name}</TableCell>
               <TableCell>{ticket.assignedAdmin?.name ?? "—"}</TableCell>
               <TableCell>
-                <Badge variant="outline">{t(`status${ticket.status}`)}</Badge>
+                <StatusBadge tone={TICKET_STATUS_TONE[ticket.status]}>
+                  {t(`status${ticket.status}`)}
+                </StatusBadge>
               </TableCell>
             </TableRow>
           ))}

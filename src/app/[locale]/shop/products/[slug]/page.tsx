@@ -2,8 +2,11 @@ import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/server/auth";
 import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { getShopProductBySlug } from "@/server/queries/shop";
 import { PurchaseProductForm } from "@/components/shop/purchase-product-form";
+
+const LOW_STOCK_THRESHOLD = 5;
 
 export default async function ShopProductPage({
   params,
@@ -47,11 +50,15 @@ export default async function ShopProductPage({
       ) : null}
 
       <div className="flex items-center justify-between rounded-lg border p-4">
-        <span className="text-xl font-semibold">
+        <span className="tabular-stat text-xl font-semibold text-primary">
           {product.price.toLocaleString()} {t("toman")}
         </span>
         {product.inventory <= 0 ? (
-          <Badge variant="destructive">{t("outOfStock")}</Badge>
+          <StatusBadge tone="destructive">{t("outOfStock")}</StatusBadge>
+        ) : product.inventory <= LOW_STOCK_THRESHOLD ? (
+          <StatusBadge tone="warning">
+            {t("lowStock", { count: product.inventory })}
+          </StatusBadge>
         ) : (
           <span className="text-sm text-muted-foreground">
             {t("inStock", { count: product.inventory })}

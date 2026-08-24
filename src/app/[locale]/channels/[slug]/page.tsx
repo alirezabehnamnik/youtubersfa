@@ -5,6 +5,7 @@ import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { Users, Eye } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { getYoutuberBySlug } from "@/server/queries/youtubers";
 import { ActivityList } from "@/components/channels/activity-list";
 import { SocialLinks } from "@/components/channels/social-links";
@@ -81,9 +82,9 @@ export default async function ChannelPage({
             />
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-          {youtuber.isVip ? (
+          {youtuber.isTop ? (
             <span className="absolute end-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground shadow-sm">
-              VIP
+              TOP
             </span>
           ) : null}
         </div>
@@ -101,6 +102,9 @@ export default async function ChannelPage({
               <h1 className="font-heading text-2xl font-semibold tracking-tight">
                 {youtuber.title}
               </h1>
+              {youtuber.isVip ? (
+                <StatusBadge tone="vip" dot={false}>VIP</StatusBadge>
+              ) : null}
               <Badge variant="outline">{categoryName}</Badge>
             </div>
             <div className="flex items-center gap-4 text-sm text-muted-foreground">

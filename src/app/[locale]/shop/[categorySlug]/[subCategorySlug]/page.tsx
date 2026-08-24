@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { getShopSubCategoryBySlug } from "@/server/queries/shop";
+
+const LOW_STOCK_THRESHOLD = 5;
 
 export default async function ShopSubCategoryPage({
   params,
@@ -28,11 +30,15 @@ export default async function ShopSubCategoryPage({
           >
             <h3 className="font-heading font-semibold">{product.name}</h3>
             <div className="mt-auto flex items-center justify-between">
-              <span className="font-semibold tabular-nums text-primary">
+              <span className="tabular-stat font-semibold text-primary">
                 {product.price.toLocaleString()} {t("toman")}
               </span>
               {product.inventory <= 0 ? (
-                <Badge variant="destructive">{t("outOfStock")}</Badge>
+                <StatusBadge tone="destructive">{t("outOfStock")}</StatusBadge>
+              ) : product.inventory <= LOW_STOCK_THRESHOLD ? (
+                <StatusBadge tone="warning">
+                  {t("lowStock", { count: product.inventory })}
+                </StatusBadge>
               ) : null}
             </div>
           </Link>

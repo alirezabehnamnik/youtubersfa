@@ -2,7 +2,8 @@ import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { Plus } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Table,
   TableBody,
@@ -50,14 +51,26 @@ export default async function AdminYoutubersPage({
         <TableBody>
           {items.map((item) => (
             <TableRow key={item.id}>
-              <TableCell>{item.title}</TableCell>
+              <TableCell>
+                <div className="flex items-center gap-2">
+                  <Avatar size="sm">
+                    <AvatarImage src={item.avatarUrl ?? undefined} alt={item.title} />
+                    <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
+                      {item.title.slice(0, 2)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <span>{item.title}</span>
+                  {item.isVip ? <StatusBadge tone="vip" dot={false}>VIP</StatusBadge> : null}
+                  {item.isTop ? <StatusBadge tone="primary" dot={false}>TOP</StatusBadge> : null}
+                </div>
+              </TableCell>
               <TableCell>
                 {currentLocale === "fa" ? item.category.nameFa : item.category.nameEn}
               </TableCell>
               <TableCell>
-                <Badge variant={item.enabled ? "default" : "outline"}>
+                <StatusBadge tone={item.enabled ? "success" : "muted"}>
                   {item.enabled ? t("yes") : t("no")}
-                </Badge>
+                </StatusBadge>
               </TableCell>
               <TableCell className="flex justify-end gap-1">
                 <Link

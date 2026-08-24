@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { UPLOAD_STATUS_TONE } from "@/lib/status-tones";
 import {
   Table,
   TableBody,
@@ -9,12 +10,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { UploadLog } from "@/generated/prisma/client";
-
-const STATUS_VARIANT = {
-  PENDING: "outline",
-  SUCCESS: "default",
-  FAILED: "destructive",
-} as const;
 
 export function UploadHistory({ logs }: { logs: UploadLog[] }) {
   const t = useTranslations("Upload");
@@ -37,7 +32,9 @@ export function UploadHistory({ logs }: { logs: UploadLog[] }) {
           <TableRow key={log.id}>
             <TableCell>{log.videoName}</TableCell>
             <TableCell>
-              <Badge variant={STATUS_VARIANT[log.status]}>{t(`status${log.status}`)}</Badge>
+              <StatusBadge tone={UPLOAD_STATUS_TONE[log.status]}>
+                {t(`status${log.status}`)}
+              </StatusBadge>
               {log.errorMessage ? (
                 <p className="text-xs text-destructive">{log.errorMessage}</p>
               ) : null}

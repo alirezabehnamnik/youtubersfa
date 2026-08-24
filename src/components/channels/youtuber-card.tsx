@@ -3,6 +3,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Users, Eye, Star } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { formatCompactNumber } from "@/lib/format";
 import type { Category, Youtuber } from "@/generated/prisma/client";
 
@@ -18,7 +19,7 @@ export function YoutuberCard({ youtuber }: { youtuber: YoutuberCardData }) {
       href={`/channels/${youtuber.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-xl bg-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_oklch(0.55_0.223_27_/_0.35)]"
     >
-      <div className="relative h-20 w-full overflow-hidden bg-gradient-to-br from-primary/70 via-primary/40 to-neutral-900">
+      <div className="relative h-24 w-full overflow-hidden bg-gradient-to-br from-primary/70 via-primary/40 to-neutral-900">
         {youtuber.bannerUrl ? (
           <Image
             src={youtuber.bannerUrl}
@@ -29,9 +30,10 @@ export function YoutuberCard({ youtuber }: { youtuber: YoutuberCardData }) {
           />
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-        {youtuber.isVip ? (
-          <span className="absolute end-2 top-2 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary-foreground shadow-sm">
-            VIP
+        {youtuber.isTop ? (
+          <span className="absolute end-2 top-2 flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold tracking-wide text-primary-foreground shadow-sm">
+            <Star className="size-3 fill-current" />
+            {t("top")}
           </span>
         ) : null}
       </div>
@@ -46,27 +48,28 @@ export function YoutuberCard({ youtuber }: { youtuber: YoutuberCardData }) {
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex min-w-0 flex-col">
-            <h3 className="truncate font-heading text-base font-semibold leading-snug">
-              {youtuber.title}
-            </h3>
+            <div className="flex min-w-0 items-center gap-1.5">
+              <h3 className="truncate font-heading text-base font-semibold leading-snug">
+                {youtuber.title}
+              </h3>
+              {youtuber.isVip ? (
+                <StatusBadge tone="vip" dot={false} className="shrink-0">
+                  VIP
+                </StatusBadge>
+              ) : null}
+            </div>
             <span className="text-xs text-muted-foreground">{categoryName}</span>
           </div>
 
           <div className="mt-auto flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1">
+            <span className="tabular-stat flex items-center gap-1">
               <Users className="size-3.5" />
               {formatCompactNumber(youtuber.subscriberCount, locale)}
             </span>
-            <span className="flex items-center gap-1">
+            <span className="tabular-stat flex items-center gap-1">
               <Eye className="size-3.5" />
               {formatCompactNumber(youtuber.viewCount, locale)}
             </span>
-            {youtuber.isTop ? (
-              <span className="ms-auto flex items-center gap-1 font-medium text-primary">
-                <Star className="size-3.5 fill-current" />
-                {t("top")}
-              </span>
-            ) : null}
           </div>
         </div>
       </div>

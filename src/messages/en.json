@@ -146,6 +146,7 @@
     "title": "Shop",
     "toman": "Toman",
     "outOfStock": "Out of stock",
+    "lowStock": "Only {count} left",
     "inStock": "{count} in stock",
     "quantity": "Quantity",
     "buyNow": "Buy now",
@@ -323,6 +324,11 @@
     "unfavorite": "Remove from favorites",
     "rateUp": "Helpful",
     "rateDown": "Not helpful",
-    "growth": "Growth"
+    "growth": "Growth",
+    "range7d": "7D",
+    "range30d": "30D",
+    "range90d": "90D",
+    "range1y": "1Y",
+    "rangeAll": "All"
   }
 }

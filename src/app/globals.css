@@ -27,6 +27,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -39,6 +40,19 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-elevated-foreground: var(--elevated-foreground);
+  /* Semantic status colors — not part of shadcn's default token set, but
+     the app needs them consistently for ticket/order/request status and
+     VIP surfaces (design guide §6, §79). */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-vip: var(--vip);
+  --color-vip-foreground: var(--vip-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -50,72 +64,94 @@
 
 :root {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.985 0.002 286);
+  --foreground: oklch(0.205 0.004 286);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.205 0.004 286);
+  --elevated: oklch(1 0 0);
+  --elevated-foreground: oklch(0.205 0.004 286);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.55 0.223 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.55 0.223 27 / 0.5);
-  --chart-1: oklch(0.55 0.223 27);
+  --popover-foreground: oklch(0.205 0.004 286);
+  --primary: oklch(0.5499 0.223 26.94);
+  --primary-foreground: oklch(0.985 0.002 286);
+  --secondary: oklch(0.955 0.004 286);
+  --secondary-foreground: oklch(0.27 0.007 286);
+  --muted: oklch(0.955 0.004 286);
+  --muted-foreground: oklch(0.5 0.023 286);
+  --accent: oklch(0.95 0.012 27);
+  --accent-foreground: oklch(0.42 0.16 27);
+  --destructive: oklch(0.586 0.222 29);
+  --destructive-foreground: oklch(0.985 0.002 286);
+  --success: oklch(0.7227 0.192 149.58);
+  --success-foreground: oklch(0.18 0.03 150);
+  --warning: oklch(0.7686 0.1647 70.08);
+  --warning-foreground: oklch(0.2 0.04 70);
+  --info: oklch(0.6231 0.188 259.81);
+  --info-foreground: oklch(0.985 0.002 286);
+  --vip: oklch(0.6268 0.2325 303.9);
+  --vip-foreground: oklch(0.985 0.002 286);
+  --border: oklch(0.9 0.006 286);
+  --input: oklch(0.9 0.006 286);
+  --ring: oklch(0.5499 0.223 26.94 / 0.5);
+  --chart-1: oklch(0.5499 0.223 26.94);
   --chart-2: oklch(0.62 0.17 35);
   --chart-3: oklch(0.7 0.1 45);
   --chart-4: oklch(0.556 0 0);
   --chart-5: oklch(0.371 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.55 0.223 27);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.55 0.223 27 / 0.5);
+  --sidebar: oklch(0.97 0.003 286);
+  --sidebar-foreground: oklch(0.205 0.004 286);
+  --sidebar-primary: oklch(0.5499 0.223 26.94);
+  --sidebar-primary-foreground: oklch(0.985 0.002 286);
+  --sidebar-accent: oklch(0.955 0.004 286);
+  --sidebar-accent-foreground: oklch(0.27 0.007 286);
+  --sidebar-border: oklch(0.9 0.006 286);
+  --sidebar-ring: oklch(0.5499 0.223 26.94 / 0.5);
 }
 
 .dark {
-  --background: oklch(0.125 0 0);
-  --foreground: oklch(0.96 0 0);
-  --card: oklch(0.17 0 0);
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.17 0 0);
-  --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.6 0.223 27);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.22 0 0);
-  --secondary-foreground: oklch(0.96 0 0);
-  --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.66 0 0);
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(0.96 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.223 27 / 0.5);
+  --background: oklch(0.169 0.004 286);
+  --foreground: oklch(0.96 0.002 286);
+  --card: oklch(0.2055 0.004 286);
+  --card-foreground: oklch(0.96 0.002 286);
+  --elevated: oklch(0.235 0.005 286);
+  --elevated-foreground: oklch(0.96 0.002 286);
+  --popover: oklch(0.235 0.005 286);
+  --popover-foreground: oklch(0.96 0.002 286);
+  --primary: oklch(0.5499 0.223 26.94);
+  --primary-foreground: oklch(0.985 0.002 286);
+  --secondary: oklch(0.27 0.007 286);
+  --secondary-foreground: oklch(0.96 0.002 286);
+  --muted: oklch(0.27 0.007 286);
+  --muted-foreground: oklch(0.7 0.015 286);
+  --accent: oklch(0.28 0.035 27);
+  --accent-foreground: oklch(0.78 0.16 27);
+  --destructive: oklch(0.58 0.22 29);
+  --destructive-foreground: oklch(0.985 0.002 286);
+  --success: oklch(0.72 0.19 149.58);
+  --success-foreground: oklch(0.985 0.002 286);
+  --warning: oklch(0.77 0.16 70.08);
+  --warning-foreground: oklch(0.2 0.04 70);
+  --info: oklch(0.65 0.19 259.81);
+  --info-foreground: oklch(0.985 0.002 286);
+  --vip: oklch(0.68 0.22 303.9);
+  --vip-foreground: oklch(0.985 0.002 286);
+  --border: oklch(0.29 0.008 286);
+  --input: oklch(0.3 0.008 286);
+  --ring: oklch(0.5499 0.223 26.94 / 0.5);
   --chart-1: oklch(0.6 0.223 27);
   --chart-2: oklch(0.67 0.17 35);
   --chart-3: oklch(0.74 0.1 45);
   --chart-4: oklch(0.708 0 0);
   --chart-5: oklch(0.556 0 0);
-  --sidebar: oklch(0.15 0 0);
-  --sidebar-foreground: oklch(0.96 0 0);
-  --sidebar-primary: oklch(0.6 0.223 27);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.22 0 0);
-  --sidebar-accent-foreground: oklch(0.96 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.6 0.223 27 / 0.5);
+  --sidebar: oklch(0.155 0.004 286);
+  --sidebar-foreground: oklch(0.96 0.002 286);
+  --sidebar-primary: oklch(0.5499 0.223 26.94);
+  --sidebar-primary-foreground: oklch(0.985 0.002 286);
+  --sidebar-accent: oklch(0.27 0.007 286);
+  --sidebar-accent-foreground: oklch(0.96 0.002 286);
+  --sidebar-border: oklch(0.29 0.008 286);
+  --sidebar-ring: oklch(0.5499 0.223 26.94 / 0.5);
 }
 
 html[dir="rtl"] {
@@ -132,5 +168,41 @@ html[dir="rtl"] {
   }
   html {
     @apply font-sans;
+  }
+
+  /* Persian needs looser vertical rhythm than Latin — design guide §8. */
+  html[dir="rtl"] {
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.3;
+      letter-spacing: normal;
+    }
+    p,
+    body {
+      line-height: 1.8;
+    }
+  }
+  html[dir="ltr"] {
+    h1,
+    h2 {
+      letter-spacing: -0.02em;
+    }
+    p,
+    body {
+      line-height: 1.6;
+    }
+  }
+}
+
+@layer utilities {
+  /* Stats/prices/dates must stay visually stable inside RTL text instead
+     of having their digit order flipped by bidi resolution — design
+     guide §9. Wrap any rendered number with this. */
+  .tabular-stat {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
   }
 }

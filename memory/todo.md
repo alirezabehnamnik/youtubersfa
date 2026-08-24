@@ -1,5 +1,85 @@
 # Todo / Session Log
 
+## Session 5 — 2026-08-24, Kimi Agent design guide implementation (Phase 1-3)
+
+User got a 104-section visual design guide from Kimi Agent (I wrote the prompt
+that produced it) as a deeper follow-up to Session 4's redesign pass, and
+pasted it in for implementation. Worked through it in Kimi's own phase order,
+Phase 1-3 only this pass (Phase 4-7 — monetization/account/admin/polish —
+deferred to a follow-up session):
+
+- **Foundation** (`globals.css`): full semantic color system — added
+  `--elevated`, `--success`, `--warning`, `--info`, `--vip` (each with a
+  `-foreground` pair) and `--destructive-foreground` to the `@theme inline`
+  block, both light and `.dark`. RTL/LTR-specific typography rules
+  (`html[dir="rtl"]`/`html[dir="ltr"]` line-height/letter-spacing). New
+  `.tabular-stat` utility (`direction: ltr; unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums`) for numbers inside RTL Persian text —
+  applied throughout to prices/counts/pagination numbers.
+- **`StatusBadge`** (`src/components/ui/status-badge.tsx`) + tone maps
+  (`src/lib/status-tones.ts`, one per enum: ticket/order/request/upload
+  status) — replaces the generic shadcn `Badge` everywhere a status is
+  displayed (tickets ×4 pages, shop orders, admin requests/products/
+  youtubers, shop category/product-detail out-of-stock/low-stock). Low-stock
+  is a new tier (`LOW_STOCK_THRESHOLD = 5`, amber) added alongside the
+  existing out-of-stock (red) on both the subcategory grid and product
+  detail page — needed new `Shop.lowStock` message key in both locales.
+- **VIP/TOP badge placement** fixed per the guide's explicit rule (VIP beside
+  the creator name, TOP on the banner) on both `channels/[slug]/page.tsx`
+  and `YoutuberCard` — previously both flags were dumped on the banner.
+- **`EmptyState`** (`src/components/ui/empty-state.tsx`) — reusable
+  icon+title+description component, used for the directory's "no results"
+  (previously a bare centered `<p>`). Other ad hoc "empty" text elsewhere
+  (upload history, activity list, notification dropdown) are small inline
+  messages inside cards/tables, not page-level empties — left as-is,
+  deliberately not forced into this component.
+- **Mobile navigation drawer** (`src/components/ui/sheet.tsx`, new —
+  Base UI `Dialog` primitive re-skinned as a slide-in side panel, since no
+  Sheet component existed in this Base-UI shadcn registry) wired into
+  `site-header.tsx`: nav links move into the drawer below `md`, stay inline
+  above it. **Genuinely didn't exist before** — every nav item used to
+  always render inline with no responsive treatment at all.
+- **Directory grid**: `lg:grid-cols-3` → adds `xl:grid-cols-4 2xl:grid-cols-5`
+  (grid + skeleton, kept in sync). `YoutuberCard` banner `h-20`→`h-24`.
+- **Numbered pagination** (`pagination-control.tsx` rewritten) — was
+  Prev/Next-only, now shows page numbers with ellipsis collapsing
+  (`getPageNumbers` — first, last, current±1, `…` elsewhere). Built with
+  `Link`+`buttonVariants` directly rather than the unused shadcn
+  `ui/pagination.tsx` primitives — see gotcha below on why.
+- **`FilterBar`**: search input/select triggers bumped to pill-shaped
+  h-11/h-12 (was the default h-8 everywhere), active (non-"all") selects get
+  a `border-primary/50 text-primary` highlight.
+- **Rating button**: the "up" selected state now uses `text-success` (new
+  token) instead of `text-primary` — down still uses `text-destructive`.
+- **Social icons** (`social-links.tsx`): Aparat `Link2`→`Play`, Twitter
+  `AtSign`→`ExternalLink`, per the guide's exact icon picks (still no real
+  brand icons — see the lucide-react 1.x gotcha, unchanged).
+- **`GrowthChart` rewritten as a client component**: time-range selector
+  (7D/30D/90D/1Y/All, pill buttons) filters the existing `snapshots` array
+  client-side (no new query), current-count + growth-% header (green/red by
+  sign), gradient area fill under the line via an SVG `linearGradient`. Range
+  cutoff is computed from the **latest snapshot's `capturedAt`**, not
+  `Date.now()` — see gotcha below, this isn't just a style choice.
+- **Verification**: `tsc --noEmit` clean, `eslint src` 0 errors (same 6
+  pre-existing react-hooks/incompatible-library warnings, untouched by this
+  session), `vitest run` 22/22 passing. Live-checked via `curl` against the
+  already-running dev server: home/shop/vip/channel-detail all 200 with no
+  error markers in the HTML, confirmed the mobile-drawer trigger class and
+  the new 5-column grid classes actually appear in the rendered markup, and
+  confirmed the growth chart's new translated range labels render.
+  **Shop category/subcategory pages weren't manually browsed** — dev DB has
+  no seeded shop categories, so there was nothing to click through; the code
+  path is typecheck/lint-verified and mirrors the already-verified product-
+  detail page logic.
+
+**Deferred to a follow-up session** (per Kimi's own phase order): Phase 4
+(VIP/shop monetization surfaces), Phase 5 (account dashboard), Phase 6
+(admin panel polish beyond the `StatusBadge`/avatar swaps already done),
+Phase 7 (full RTL/LTR audit, a11y pass, motion polish). Also not yet done
+within Phase 1: a dedicated review of `Dialog`/`Toast` against the guide's
+exact spec numbers (heights/radii) — button/input/select were checked,
+dialog/toast weren't specifically re-audited this pass.
+
 ### Phase 2 (Auth + user features) — done
 
 - `src/server/auth.ts` — Auth.js v5, Credentials (bcrypt) + Google

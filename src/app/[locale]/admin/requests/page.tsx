@@ -1,5 +1,6 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { REQUEST_STATUS_TONE } from "@/lib/status-tones";
 import {
   Table,
   TableBody,
@@ -20,12 +21,6 @@ export default async function AdminRequestsPage({
   const t = await getTranslations("Admin");
   const currentLocale = await getLocale();
   const requests = await listChannelRequests();
-
-  const statusVariant = {
-    PENDING: "outline",
-    APPROVED: "default",
-    REJECTED: "destructive",
-  } as const;
 
   return (
     <div className="flex flex-col gap-6">
@@ -58,9 +53,9 @@ export default async function AdminRequestsPage({
                 {request.submitter?.email ?? request.submitterEmail ?? "—"}
               </TableCell>
               <TableCell>
-                <Badge variant={statusVariant[request.status]}>
+                <StatusBadge tone={REQUEST_STATUS_TONE[request.status]}>
                   {t(`status${request.status}`)}
-                </Badge>
+                </StatusBadge>
               </TableCell>
               <TableCell className="text-end">
                 {request.status === "PENDING" ? (

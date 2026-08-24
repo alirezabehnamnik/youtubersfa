@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/server/auth";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { TICKET_STATUS_TONE } from "@/lib/status-tones";
 import { getTicketWithMessages } from "@/server/queries/tickets";
 import { TicketMessages } from "@/components/tickets/ticket-messages";
 import { TicketReplyForm } from "@/components/tickets/ticket-reply-form";
@@ -30,7 +31,9 @@ export default async function AdminTicketDetailPage({
             {ticket.user?.name} — {ticket.department.name}
           </p>
         </div>
-        <Badge variant="outline">{t(`status${ticket.status}`)}</Badge>
+        <StatusBadge tone={TICKET_STATUS_TONE[ticket.status]}>
+          {t(`status${ticket.status}`)}
+        </StatusBadge>
       </div>
 
       <TicketAdminActions

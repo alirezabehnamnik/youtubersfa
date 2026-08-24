@@ -83,7 +83,7 @@ export function ChannelActions({
         onClick={() => onRate("UP")}
         aria-pressed={rating === "UP"}
       >
-        <ThumbsUp className={cn("size-4", rating === "UP" && "fill-current text-primary")} />
+        <ThumbsUp className={cn("size-4", rating === "UP" && "fill-current text-success")} />
         {upCount}
       </Button>
       <Button

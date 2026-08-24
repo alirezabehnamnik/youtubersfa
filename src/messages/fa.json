@@ -146,6 +146,7 @@
     "title": "فروشگاه",
     "toman": "تومان",
     "outOfStock": "ناموجود",
+    "lowStock": "تنها {count} عدد باقی مانده",
     "inStock": "{count} عدد موجود",
     "quantity": "تعداد",
     "buyNow": "خرید",
@@ -323,6 +324,11 @@
     "unfavorite": "حذف از علاقه‌مندی‌ها",
     "rateUp": "مفید بود",
     "rateDown": "مفید نبود",
-    "growth": "رشد"
+    "growth": "رشد",
+    "range7d": "۷ روز",
+    "range30d": "۳۰ روز",
+    "range90d": "۹۰ روز",
+    "range1y": "۱ سال",
+    "rangeAll": "همه"
   }
 }

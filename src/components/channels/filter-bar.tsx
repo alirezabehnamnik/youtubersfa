@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import type { DirectorySort } from "@/lib/validations/directory";
 
 type Option = { slug: string; label: string };
@@ -66,9 +67,15 @@ export function FilterBar({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("searchPlaceholder")}
-          className="flex-1"
+          className="h-12 flex-1 rounded-full px-4"
         />
-        <Button type="submit" size="icon" variant="outline" disabled={isPending}>
+        <Button
+          type="submit"
+          size="icon-lg"
+          variant="outline"
+          className="rounded-full"
+          disabled={isPending}
+        >
           <Search className="size-4" />
         </Button>
       </form>
@@ -78,7 +85,12 @@ export function FilterBar({
         value={searchParams.get("category") ?? ALL}
         onValueChange={(value) => updateParams({ category: value })}
       >
-        <SelectTrigger>
+        <SelectTrigger
+          className={cn(
+            "h-11 rounded-full px-3.5",
+            searchParams.get("category") && "border-primary/50 text-primary",
+          )}
+        >
           <SelectValue placeholder={t("category")} />
         </SelectTrigger>
         <SelectContent>
@@ -97,7 +109,12 @@ export function FilterBar({
         value={searchParams.get("game") ?? ALL}
         onValueChange={(value) => updateParams({ game: value })}
       >
-        <SelectTrigger>
+        <SelectTrigger
+          className={cn(
+            "h-11 rounded-full px-3.5",
+            searchParams.get("game") && "border-primary/50 text-primary",
+          )}
+        >
           <SelectValue placeholder={t("game")} />
         </SelectTrigger>
         <SelectContent>
@@ -116,7 +133,12 @@ export function FilterBar({
         value={searchParams.get("tag") ?? ALL}
         onValueChange={(value) => updateParams({ tag: value })}
       >
-        <SelectTrigger>
+        <SelectTrigger
+          className={cn(
+            "h-11 rounded-full px-3.5",
+            searchParams.get("tag") && "border-primary/50 text-primary",
+          )}
+        >
           <SelectValue placeholder={t("tag")} />
         </SelectTrigger>
         <SelectContent>
@@ -134,7 +156,7 @@ export function FilterBar({
         value={(searchParams.get("sort") as DirectorySort) ?? "top"}
         onValueChange={(value) => updateParams({ sort: value })}
       >
-        <SelectTrigger>
+        <SelectTrigger className="h-11 rounded-full px-3.5">
           <SelectValue placeholder={t("sort")} />
         </SelectTrigger>
         <SelectContent>

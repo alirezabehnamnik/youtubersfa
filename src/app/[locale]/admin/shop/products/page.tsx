@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Plus } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import {
   Table,
   TableBody,
@@ -55,9 +55,9 @@ export default async function AdminShopProductsPage({
               <TableCell>{product.price.toLocaleString()}</TableCell>
               <TableCell>{product.inventory}</TableCell>
               <TableCell>
-                <Badge variant={product.enabled ? "default" : "outline"}>
+                <StatusBadge tone={product.enabled ? "success" : "muted"}>
                   {product.enabled ? t("yes") : t("no")}
-                </Badge>
+                </StatusBadge>
               </TableCell>
               <TableCell className="flex justify-end gap-1">
                 <Link

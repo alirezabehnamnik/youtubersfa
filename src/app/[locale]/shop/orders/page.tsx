@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/server/auth";
 import { db } from "@/server/db";
 import { redirect } from "@/i18n/navigation";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { ORDER_STATUS_TONE } from "@/lib/status-tones";
 import {
   Table,
   TableBody,
@@ -11,13 +12,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
-const STATUS_VARIANT = {
-  PENDING: "outline",
-  PAID: "secondary",
-  FULFILLED: "default",
-  CANCELLED: "destructive",
-} as const;
 
 export default async function ShopOrdersPage({
   params,
@@ -66,13 +60,13 @@ export default async function ShopOrdersPage({
               <TableCell className="font-mono text-xs">{order.code}</TableCell>
               <TableCell>{order.product.name}</TableCell>
               <TableCell>{order.quantity}</TableCell>
-              <TableCell>
+              <TableCell className="tabular-stat">
                 {order.totalPrice.toLocaleString()} {t("toman")}
               </TableCell>
               <TableCell>
-                <Badge variant={STATUS_VARIANT[order.status]}>
+                <StatusBadge tone={ORDER_STATUS_TONE[order.status]}>
                   {t(`orderStatus${order.status}`)}
-                </Badge>
+                </StatusBadge>
               </TableCell>
             </TableRow>
           ))}

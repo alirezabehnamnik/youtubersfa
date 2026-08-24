@@ -3,7 +3,8 @@ import { Plus } from "lucide-react";
 import { auth } from "@/server/auth";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { TICKET_STATUS_TONE } from "@/lib/status-tones";
 import {
   Table,
   TableBody,
@@ -54,7 +55,9 @@ export default async function DashboardTicketsPage({
               </TableCell>
               <TableCell>{ticket.department.name}</TableCell>
               <TableCell>
-                <Badge variant="outline">{t(`status${ticket.status}`)}</Badge>
+                <StatusBadge tone={TICKET_STATUS_TONE[ticket.status]}>
+                  {t(`status${ticket.status}`)}
+                </StatusBadge>
               </TableCell>
             </TableRow>
           ))}
