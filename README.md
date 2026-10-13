@@ -26,7 +26,7 @@ Requires Node 22+, Docker (for local Postgres).
 
 ```bash
 cp .env.example .env        # fill in secrets — see below
-docker compose up -d        # starts Postgres on localhost:5433
+docker compose -f D:/Work/ReyLabs/ServerOps/local-dev/compose.yaml up -d   # shared local Postgres on localhost:5432
 npm install
 npx prisma migrate deploy
 npx prisma generate

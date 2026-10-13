@@ -1,18 +1,9 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: youtubersfa
-      POSTGRES_PASSWORD: youtubersfa
-      POSTGRES_DB: youtubersfa
-    ports:
-      - "5433:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+  # Postgres is the shared local server (ServerOps/local-dev): host devdb-postgres, or
+  # localhost:5432 from the host machine, database "youtubersfa".
 
   # Production-only services — behind a profile so a plain `docker compose
-  # up` (local dev, just needs postgres) never touches them. Run with:
+  # up` (local dev) never touches them. Run with:
   #   docker compose --profile production up --build
   web:
     profiles: ["production"]
@@ -22,15 +13,15 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      # Overrides .env's host-facing DATABASE_URL (localhost:5433, only
+      # Overrides .env's host-facing DATABASE_URL (localhost:5432, only
       # valid from outside this compose network) with the in-network
-      # address — the postgres service's own port 5432, reached by
-      # service name rather than localhost.
-      DATABASE_URL: postgresql://youtubersfa:youtubersfa@postgres:5432/youtubersfa
+      # address of the shared Postgres container.
+      DATABASE_URL: postgresql://youtubersfa:youtubersfa@devdb-postgres:5432/youtubersfa
     ports:
       - "3000:3000"
-    depends_on:
-      - postgres
+    networks:
+      - default
+      - devdb
 
   worker:
     profiles: ["production"]
@@ -40,9 +31,12 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: postgresql://youtubersfa:youtubersfa@postgres:5432/youtubersfa
-    depends_on:
-      - postgres
+      DATABASE_URL: postgresql://youtubersfa:youtubersfa@devdb-postgres:5432/youtubersfa
+    networks:
+      - default
+      - devdb
 
-volumes:
-  postgres_data:
+networks:
+  devdb:
+    name: devdb
+    external: true
