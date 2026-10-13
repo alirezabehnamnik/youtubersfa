@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = process.env.AUTH_URL ?? "http://localhost:3000";
+import { publicSiteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/*/dashboard", "/*/admin"],
+      ...(publicSiteUrl ? { allow: "/", disallow: ["/api/", "/*/dashboard", "/*/admin", "/*/shop/orders", "/*/requests/new"] } : { disallow: "/" }),
     },
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    ...(publicSiteUrl ? { sitemap: `${publicSiteUrl}/sitemap.xml` } : {}),
   };
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
@@ -18,9 +19,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/tags/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const tag = await getTagBySlug(slug);
-  return tag ? { title: tag.name } : {};
+  return tag ? { title: tag.name, description: locale === "fa" ? `کانال‌های یوتیوب درباره ${tag.name}` : `YouTube channels about ${tag.name}`, alternates: pageAlternates(locale, `/tags/${slug}`) } : {};
 }
 
 export default async function TagPage({

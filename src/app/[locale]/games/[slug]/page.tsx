@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
@@ -18,9 +19,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/games/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const game = await getGameBySlug(slug);
-  return game ? { title: game.name } : {};
+  return game ? { title: game.name, description: locale === "fa" ? `کانال‌های یوتیوب درباره ${game.name}` : `YouTube channels about ${game.name}`, alternates: pageAlternates(locale, `/games/${slug}`) } : {};
 }
 
 export default async function GamePage({

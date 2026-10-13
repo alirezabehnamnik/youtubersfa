@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
@@ -21,7 +22,7 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const category = await getCategoryBySlug(slug);
   if (!category) return {};
-  return { title: locale === "fa" ? category.nameFa : category.nameEn };
+  return { title: locale === "fa" ? category.nameFa : category.nameEn, description: locale === "fa" ? `کانال‌های یوتیوب در دسته ${category.nameFa}` : `YouTube channels in ${category.nameEn}`, alternates: pageAlternates(locale, `/categories/${slug}`) };
 }
 
 export default async function CategoryPage({

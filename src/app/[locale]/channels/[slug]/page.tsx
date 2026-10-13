@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
@@ -18,11 +19,12 @@ import { db } from "@/server/db";
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/channels/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const youtuber = await getYoutuberBySlug(slug);
   if (!youtuber) return {};
 
   return {
+    alternates: pageAlternates(locale, `/channels/${slug}`),
     title: youtuber.title,
     description: youtuber.description ?? undefined,
     openGraph: {

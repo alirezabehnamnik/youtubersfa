@@ -8,6 +8,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import { publicSiteUrl } from "@/lib/seo";
+import { PageBreadcrumbs } from "@/components/page-breadcrumbs";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,12 +34,10 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Directory" });
 
   return {
-    metadataBase: new URL(process.env.AUTH_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(publicSiteUrl ?? "http://localhost:3000"),
+    ...(!publicSiteUrl ? { robots: { index: false, follow: false } } : {}),
     title: { default: t("title"), template: `%s | ${t("title")}` },
     description: t("description"),
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
     openGraph: {
       title: t("title"),
       description: t("description"),
@@ -67,6 +67,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
+        {publicSiteUrl && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "YoutubersFa", url: publicSiteUrl, inLanguage: ["fa", "en"] }) }} />}
         <NextIntlClientProvider>
           <ThemeProvider
             attribute="class"
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
           >
             <SiteHeader />
             <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+              <PageBreadcrumbs />
               {children}
             </main>
             <SiteFooter />

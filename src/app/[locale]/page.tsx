@@ -13,6 +13,13 @@ import { FilterBar } from "@/components/channels/filter-bar";
 import { PaginationControl } from "@/components/channels/pagination-control";
 import { Skeleton } from "@/components/ui/skeleton";
 
+import { pageAlternates } from "@/lib/seo";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  return { alternates: pageAlternates(locale) };
+}
+
 export default async function HomePage({
   params,
   searchParams,

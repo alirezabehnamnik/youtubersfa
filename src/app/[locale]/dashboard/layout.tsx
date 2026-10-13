@@ -1,5 +1,7 @@
 import { DashboardNav } from "@/components/dashboard/dashboard-nav";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 export default function DashboardLayout({
   children,
 }: {
