@@ -4,7 +4,7 @@
 
 Ground-up rewrite of `d:\Work\Personal\YoutubersFa` (a Laravel 7 / Blade / MySQL
 Persian YouTube-creators directory) as a Next.js/Node.js app, at
-`D:\Work\ReyLabs\Reyteam\YouTubersFa`. The old app is a **read-only reference**
+`D:\Work\ReyLabs\Hidden\Reyteam\YouTubersFa`. The old app is a **read-only reference**
 — never edit it. Full audit findings and the approved build plan (all 8
 phases) live at `C:\Users\rayaneh_pajooh\.claude\plans\typed-finding-babbage.md`
 on this machine, and are also summarized in `memory/decisions.md` so they
