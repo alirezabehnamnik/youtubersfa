@@ -1,42 +1,79 @@
-services:
-  # Postgres is the shared local server (ServerOps/local-dev): host devdb-postgres, or
-  # localhost:5432 from the host machine, database "youtubersfa".
+# Local stack: `docker compose up --build` starts Postgres, runs migrations, then the web app
+# (http://localhost:3000) and the sync worker. Works from a fresh clone with no .env: every
+# variable has a dev default below, and a git-ignored .env can override any of them.
+# Google/YouTube/reCAPTCHA/SMTP/Zarinpal keys default to empty, so those features stay off.
+# Sample data + admin user, first time only: docker compose run --rm migrate npx prisma db seed
 
-  # Production-only services — behind a profile so a plain `docker compose
-  # up` (local dev) never touches them. Run with:
-  #   docker compose --profile production up --build
+x-app-env: &app-env
+  DATABASE_URL: postgresql://youtubersfa:${POSTGRES_PASSWORD:-youtubersfa_dev_password}@postgres:5432/youtubersfa
+  AUTH_SECRET: ${AUTH_SECRET:-dev_only_change_me_youtubersfa_auth_secret_000000000}
+  AUTH_URL: ${AUTH_URL:-http://localhost:3000}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  YOUTUBE_OAUTH_CLIENT_ID: ${YOUTUBE_OAUTH_CLIENT_ID:-}
+  YOUTUBE_OAUTH_CLIENT_SECRET: ${YOUTUBE_OAUTH_CLIENT_SECRET:-}
+  YOUTUBE_OAUTH_REDIRECT_URL: ${YOUTUBE_OAUTH_REDIRECT_URL:-http://localhost:3000/api/channel-link/callback}
+  # Dev-only 32-byte hex key (encrypts linked-channel tokens at rest). Never reuse it anywhere real.
+  CHANNEL_LINK_ENCRYPTION_KEY: ${CHANNEL_LINK_ENCRYPTION_KEY:-6aee302a10fe0eb8c51f9f3c4b26edafd312d55c66d675268b08383f88d2eb40}
+  YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+  ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
+  ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-true}
+  NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY:-}
+  RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY:-}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM: ${SMTP_FROM:-YoutubersFa <no-reply@example.com>}
+  CRON_SECRET: ${CRON_SECRET:-dev_only_change_me_youtubersfa_cron_secret}
+  CLICK_HASH_SALT: ${CLICK_HASH_SALT:-dev_only_change_me_youtubersfa_click_salt}
+  NEXT_PUBLIC_TELEGRAM_URL: ${NEXT_PUBLIC_TELEGRAM_URL:-}
+  NEXT_PUBLIC_DISCORD_URL: ${NEXT_PUBLIC_DISCORD_URL:-}
+  NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: youtubersfa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-youtubersfa_dev_password}
+      POSTGRES_DB: youtubersfa
+    volumes: ["${RUNTIME_DIR:-./.runtime}/postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U youtubersfa -d youtubersfa"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-off: applies prisma/migrations (the builder stage has the Prisma CLI and tsx).
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      target: builder
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment: *app-env
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
   web:
-    profiles: ["production"]
     build:
       context: .
       dockerfile: docker/Dockerfile.web
     restart: unless-stopped
-    env_file: .env
-    environment:
-      # Overrides .env's host-facing DATABASE_URL (localhost:5432, only
-      # valid from outside this compose network) with the in-network
-      # address of the shared Postgres container.
-      DATABASE_URL: postgresql://youtubersfa:youtubersfa@devdb-postgres:5432/youtubersfa
+    environment: *app-env
     ports:
-      - "3000:3000"
-    networks:
-      - default
-      - devdb
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
 
   worker:
-    profiles: ["production"]
     build:
       context: .
       dockerfile: docker/Dockerfile.worker
     restart: unless-stopped
-    env_file: .env
-    environment:
-      DATABASE_URL: postgresql://youtubersfa:youtubersfa@devdb-postgres:5432/youtubersfa
-    networks:
-      - default
-      - devdb
-
-networks:
-  devdb:
-    name: devdb
-    external: true
+    environment: *app-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }

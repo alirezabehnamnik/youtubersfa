@@ -20,6 +20,10 @@ PostgreSQL + Prisma 7, with Persian (RTL, primary) and English (LTR) locales.
 - **Background jobs**: `node-cron` in a standalone worker process
 - **Tests**: Vitest (unit tests for the pure logic behind payments/sync)
 
+## Docker, no .env needed
+
+`docker compose up --build` works from a fresh clone with no `.env`: Postgres runs as its own container (data in `.runtime/`), a `migrate` service applies the migrations, then the web app (http://localhost:3000) and the worker start. Every variable has a dev default in `docker-compose.yml`; Google/YouTube/reCAPTCHA/SMTP/Zarinpal keys default to empty. Sample data and an admin user: `docker compose run --rm migrate npx prisma db seed`.
+
 ## Local development
 
 Requires Node 22+, Docker (for local Postgres).
@@ -92,18 +96,10 @@ Two production Dockerfiles live in `docker/`:
 - `docker/Dockerfile.worker` — the sync worker, running `worker/index.ts`
   via `tsx` as a long-lived process.
 
-`docker-compose.yml` defines both behind a `production` profile so a plain
-`docker compose up` (local dev) never builds or starts them:
-
-```bash
-docker compose --profile production up --build
-```
-
-That brings up Postgres, the web app (port 3000), and the worker together,
-wired to talk to each other over the compose network (the `web`/`worker`
-services override `DATABASE_URL` from `.env` to point at the `postgres`
-service by name — `.env`'s own `DATABASE_URL` is host-facing, for running
-`npm run dev` directly against the same container).
+`docker-compose.yml` runs both (plus Postgres and a one-off `migrate`
+service) with a plain `docker compose up --build`, using dev defaults for
+every variable. For a real deployment, set real values in `.env` (it
+overrides the defaults); the database password comes from `POSTGRES_PASSWORD`.
 
 Before the first deploy (or after a schema change):
 
